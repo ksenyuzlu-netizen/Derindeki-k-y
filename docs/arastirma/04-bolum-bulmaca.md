@@ -5,24 +5,24 @@ Durum: taslak rapor (17 Aralık 2026). Açılan sayfa: 12. Okunabilen: 10, eksik
 
 ## 1. Nasıl yapılmış
 
-- **Üç kipin karışımı:** Tarsier oyunu gizlenme, bulmaca-platform ve kovalamaca karışımı olarak kurmuş. Anlatı tasarımcısı Mervik'e göre amaç, oyuncunun tek bir kipte uzun süre rahatlamamasıydı. Doğru dengeye kestirme yol yokmuş; sıralama uzun süre test edilip yeniden düzenlenmiş. Başlangıçtaki uzun platform bölümleri de testlerden sonra kısaltılmış (Game Developer).
-- **Düşmanın dört adımda tanıtılması:** Bir öğrenci incelemesine göre (yapımcı sözü değil) ilk oyundaki beş bölümün her biri aynı sırayla ilerliyor:
+- **Üç kipin karışımı:** Tarsier oyunu gizlenme, bulmaca-platform ve kovalamaca karışımı olarak kurmuş. Anlatı tasarımcısı Mervik'e göre amaç, oyuncunun tek bir kipte uzun süre rahatlamamasıydı. Doğru dengeye kestirme yol yokmuş; sıralama uzun süre test edilip yeniden düzenlenmiş. LittleBigPlanet deneyiminden gelen, başta planlanan çok daha ayrıntılı platform bölümleri de testlerle sadeleştirilmiş (Game Developer; denetimde düzeltildi: kaynak "uzun" değil "ayrıntılı" diyor).
+- **Düşmanın dört adımda tanıtılması:** Dalhousie Üniversitesi sunucusundaki kişisel bir blog yazısına göre (yapımcı sözü değil; yazarın öğrenci olduğu sayfada yazmıyor) ilk oyundaki beş bölümün her biri aynı sırayla ilerliyor:
   1. Düşman önce zararsız bir mesafeden gösteriliyor.
   2. Oyuncu kuralını çözmesi gereken bir odaya giriyor.
   3. Kısa güvenli alanlarla ayrılmış, giderek zorlaşan sınavlar geliyor.
   4. Bölüm bir doruk sahnesiyle bitiyor (arşiv kopyası).
 - **Bulmacanın düşmandan doğması:** Aynı incelemede iki örnek var. Kör düşmanın bölümü ses çıkaran eşyalarla dolu: ayakkabı yığınından sessizce geçmek, televizyonu açıp düşmanı başka yere çekmek. Gören düşmanın bölümünde ise saklanacak yer az olan geniş odalar, uyuyan düşmandan anahtar almak ve birden çok düşmanın düzenini izlemek var.
-- **Önce baskısız öğret, sonra baskı altında sına:** Inside'ın ilk 8 dakikası hiç yazı kullanmadan zıplamayı, saklanmayı, sürüklemeyi ve ipe tırmanmayı öğretiyor. Sürüklenecek dolap rengiyle ayrılıyor ve üstünden kuş uçarak dikkati çekiyor. Çivili tahta önce sakin bir anda sökülüyor, sonra köpekler kovalarken tekrar söktürülüyor. Köpek kovalamacasından hemen sonra ormanda bir nefes alanı geliyor (Game Developer, Inside incelemesi).
+- **Önce baskısız öğret, sonra baskı altında sına:** Inside'ın ilk 8 dakikası hiç yazı kullanmadan zıplamayı, saklanmayı, sürüklemeyi ve ipe tırmanmayı öğretiyor. Sürüklenecek eski buzdolabı yeri ve zıt rengiyle ayrılıyor ve üstünden kuş uçarak dikkati çekiyor. Çivili tahta önce sakin bir anda sökülüyor, sonra köpekler kovalarken tekrar söktürülüyor. Köpek kovalamacasından hemen sonra ormanda bir nefes alanı geliyor (Game Developer, Inside incelemesi).
 - **Yardımcı karakterle ipucu:** İkinci oyunda yapay zekâ arkadaş, daha uzun bulmacalar kurmaya izin veriyor (yapımcı Roussel, Xbox). Bir eleştirmene göre bu karakter takılınca genel ipucu veriyor. Bulmacalar küçük, kapalı alanlarda kurulduğu için oyuncu çözümün yakında olduğunu biliyor (PC Gamer).
-- **Ölümde hızlı dönüş:** İkinci oyunda ölünce neredeyse hemen yeniden başlanıyor (Roussel, Xbox).
+- **Ölümde hızlı dönüş:** İkinci oyunda ölümden sonraki yükleme, yeni akış (streaming) sistemiyle kısaltılmış. "Neredeyse anında yeniden doğma" ise yalnızca Xbox Series X|S'te, SSD sayesinde söyleniyor (Roussel, Xbox; denetimde düzeltildi).
 
 ## 2. Neden işe yarıyor
 
 - Kipler sık değiştiği için gerilim hiç tamamen düşmüyor ama aynı kip de bayatlamıyor (Mervik).
 - Uzaktan tanıtma korkuyu kuruyor. Kuralın tek odada öğretilmesi sonraki ölümleri oyuncunun kendi hatası gibi hissettiriyor. İncelemeye göre ilk oyun hiç ölmeden bitirilebiliyor, tehlike önceden görüntü ve müzikle bildiriliyor, görülünce de kaçma şansı kalıyor.
 - Carlsen (Limbo, Inside, Cocoon) şunları söylüyor:
-  - Bulmacaya öğe eklemek onu zorlaştırır ama eğlenceli yapmaz.
-  - Yeni bir kavram öğretilirken diğer öğeler gürültü yapmamalı.
+  - Bulmacaya öğe eklemek onu zorlaştırır ama eğlenceli yapmaz. (GDC Europe yazısında yok; Cocoon söyleşisi denetimde açılmadı, kontrol edilemedi.)
+  - Yeni bir kavram öğretilirken diğer öğeler gürültü yapmamalı. (Aynı durum: kontrol edilemedi.)
   - Doğru çözümün uygulanması kolay olmalı. Oyuncu doğru fikri birkaç kez beceremezse bırakır ve uzun süre geri dönmez.
   - Yanlış yollar açıkça yanlış görünmeli.
 - Tarsier oyunu korkuya değil gerilime göre tasarlamış. Ani korkutmadan ve vahşetten kaçınmış (Johnsson, Unreal).
@@ -31,7 +31,7 @@ Durum: taslak rapor (17 Aralık 2026). Açılan sayfa: 12. Okunabilen: 10, eksik
 
 - **Bulmaca sığ kalıyor:** Kovalamaca dışında kalan bulmacalar fazla kısa ve düz bulunmuş. Eleştirmen bunları çoğu zaman "angarya" olarak niteliyor (GameSpot).
 - **Düşman bayatlıyor:** Uzun boyunlu düşman fazla kullanılınca etkisini yitiriyor. Oyun düşmanı genelde doğru zamanda değiştiriyor ama birkaç yerde fazla bekletiyor (PC Gamer).
-- **Bayağı süre şikâyeti:** İlk oyun yaklaşık 2 saatte bitiyor ve en sık eleştiri bu (Game Developer). Yapımcı süreyi şişirmek istemediklerini söylüyor (Game Informer).
+- **Bayağı süre şikâyeti:** İlk oyun çoğu oyuncu için yaklaşık 2 saatte bitiyor; bu en sık eleştirilerden biri (Game Developer). EGM yorumcusu 3 saatin biraz altında bitirmiş. Mervik süreyi yalnızca uzun olsun diye şişirmek istemediklerini söylüyor (Game Developer; denetimde düzeltildi: kaynak "en sık eleştiri" değil "en sık eleştirilerden biri" diyor).
 - **Deneme-yanılma:** Derinlikli hareket ince kirişlerde öfke yaratmış. Bunun için zıplama ve kiriş hizalama yardımları eklenmiş (Game Developer). İnceleme Inside'daki bazı ölümleri önceden kestirilemez buluyor.
 - **Takılma:** Limbo'da ipucu sistemi yok; oyuncu tamamen takılabiliyor. Carlsen bunu iyi bir durum olarak görmüyor. Cocoon'da da oyuncu kavramı anlamayınca oyun duruyor; bunu çözmek için anlama anında çalan kısa bir ses eklenmiş.
 
@@ -79,7 +79,7 @@ Buradaki bütün sayılar benim önerimdir; kaynaklarda bu sayılar geçmiyor. i
 ## 5. Emin olunamayanlar
 
 - Tarsier'in kendi sözlerinde süre, nefes aralığı ya da bulmaca sayısıyla ilgili hiçbir rakam yok. Bütün sayılar benim önerimdir.
-- "Beş bölüm, dört adım" yapısı yalnızca bir öğrencinin blog yazısına dayanıyor. Asıl sayfa 403 verdi; Aralık 2024 arşiv kopyası okundu.
+- "Beş bölüm, dört adım" yapısı yalnızca bir blog yazısına dayanıyor (yazarın kim olduğu sayfada belli değil). Asıl sayfa 403 verdi; Aralık 2024 arşiv kopyası okundu.
 - Edge dergisindeki Tarsier yazısı açılmadı (PressReader).
 - Superjump'taki Mervik söyleşisinin yalnızca girişi okunabildi (ücretli içerik).
 - Game Informer söyleşisinde konuşan kişinin adı okuduğum metinde görünmüyordu; Tarsier'den biri olduğu bağlamdan anlaşılıyor.

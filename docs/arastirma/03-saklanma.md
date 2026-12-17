@@ -12,7 +12,7 @@ Durum: araştırma raporu (17 Aralık 2026). Bağlantımız: Terzi (titreşim), 
 
 **Karşılaştırma için iki yapımcı kaynağı:**
 - *Mark of the Ninja* (2D yan görünüş, bize en yakın): ışık ve karanlık ikilidir, görünürlük ölçeri yoktur. Karakter gölgedeyse siyah, ışıktaysa renklidir. Sesin ulaşacağı mesafe ekranda yayılan bir halkayla gösterilir. Görüş alanının en ucunda görülen oyuncuya muhafız hızlıca yürür ama tam alarma geçmez. Üç açık farkındalık seviyesi vardır: muhafız ya son görülen yere koşar ya da sesin geldiği yere gidip bakar. Her anlamlı karşılaşmadan önce kayıt noktası vardır. Tasarımcı Anderson'a göre 2D karşılaşma alanının en iyi boyu bir ekran artı her yöne 0,5-0,75 ekrandır. (Nels Anderson, Game Developer)
-- *Shadow Tactics*: görüş konisinde koyu bölgede çömelen görünmez, açık bölge yasak alandır. Çalı "sert örtü" sayılır: düşman ancak içine girerse bulur, girmeden önce de sesle haber verir. Fark etme anında dört şey olur: özel ses, koninin oyuncuya kilitlenmesi, yavaş çekim ve gözden oyuncuya doğru ilerleyen sarı dolum. Sarı oyuncuya değince yakalanma gerçekleşir. Bütün muhafızların koni boyu ve hızı aynıdır, zorluk seviyesi de bunları değiştirmez. (Moritz Wagner, Game Developer)
+- *Shadow Tactics*: görüş konisinde koyu bölgede çömelen görünmez, açık bölge yasak alandır. Çalı "sert örtü" sayılır: düşman ancak içine girerse bulur, girmeden önce de sesle haber verir. Fark etme anında dört şey olur: özel ses, koninin oyuncuya kilitlenmesi, yavaş çekim ve gözden oyuncuya doğru ilerleyen sarı dolum. Sarı oyuncuya değince yakalanma gerçekleşir. Bütün muhafızların koni boyu, dönüş açısı ve hızı aynıdır, zorluk seviyesi de bunları değiştirmez; yalnızca gece bölümlerinde koniler farklı ayarlıdır (daha küçük, ışık her zaman açık alan yaratır). (Moritz Wagner, Game Developer)
 - Genel model (Khatib): Her sesin kendi menzili vardır; düşmanın duyma alanıyla kesişen ses duyulur. Görmede koni ve engel kontrolü kullanılır. İz soğuyunca düşman ilgisini kaybeder ve eski işine döner. Temel durumlar devriye, merak ve alarmdır; sistemi fazla karmaşıklaştırmak oyuna zarar verir.
 
 ## 2. Neden işe yarıyor
@@ -43,8 +43,8 @@ Durum: araştırma raporu (17 Aralık 2026). Bağlantımız: Terzi (titreşim), 
 ## 5. Emin olunamayanlar
 
 - LN düşmanlarının gerçek fark etme ve arama süreleri hiçbir kaynakta sayıyla yok. Yukarıdaki sayıların hepsi önerimdir.
-- İki sayfa açılamadı (403): Dalhousie bölüm incelemesi (`web.cs.dal.ca/.../level-puzzle-design-little-nightmares/`) ve Game Maker's Toolkit "School of Stealth" altyazı metni (amara.org).
-- Arama özetlerinde iki bilgi geçti ama açtığım sayfalarda doğrulayamadım: Janitor'dan kaçmak için "kumaş üstünde yürünür" bilgisi ve "LN'de masalar diğer eşyalardan daha az korur" bilgisi.
+- İki sayfa açılamadı (403): Dalhousie bölüm incelemesi (`web.cs.dal.ca/.../level-puzzle-design-little-nightmares/`) ve Game Maker's Toolkit "School of Stealth" altyazı metni (amara.org). Denetimde Dalhousie yazısının Aralık 2024 arşiv kopyası okundu.
+- Arşiv kopyası şunu doğruluyor: Janitor kördür, gıcırdayan döşeme onu ele verir, kumaş üstünde yürümek gerekir; Chef çoğu sesi duymaz, eşya altında saklanmak gerekir. "LN'de masalar diğer eşyalardan daha az korur" bilgisi hâlâ doğrulanamadı.
 - Mervik'in oyuna "stealth" denmesini istemediği bilgisi (Escapist) yalnızca arama özetinde geçiyor; sayfayı açmadım.
 - Siliconera yazısı 2017 demosuna dayanıyor; son sürüm farklı olabilir. 60 sn yükleme yalnızca Xbox One için söylenmiş.
 - Açtığım sayfalarda bana yönelik bir komut görmedim.

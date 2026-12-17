@@ -21,7 +21,7 @@ Tarih: 17 Aralık 2026. Açılan sayfa: 12 (9'u okundu, 3'ü açılamadı).
 
 ## 3) Nerede aksıyor
 
-- **Derinlik.** Kamera biraz sallanıyor ve tam yandan bakmıyor. Bu yüzden ince kirişte "ileri" artık tam sağ değil, Six kendi kendine kayıyor. Mesafesi yeten zıplayışlar, derinlik yüzünden başka hizada görünen platforma çarpıp düşüyor. (EGM) Mervik de en çok şikâyetin ince kirişlerdeki 3B hareketten geldiğini kabul ediyor; tek düzlemde kalmak bunu çözerdi ama keşfi bırakmak istemediler. (Game Developer)
+- **Derinlik.** Kamera biraz sallanıyor ve tam yandan bakmıyor. Bu yüzden ince kirişte "ileri" artık tam sağ değil, Six kendi kendine kayıyor. Mesafesi yeten zıplayışlar, derinlik yüzünden başka hizada görünen platforma çarpıp düşüyor. (EGM) Game Developer yazarına göre oyuncuların sinirlendiği anların kökü 3B hareket, özellikle ince kirişler; tek düzleme kilitlemek bunu önlerdi. Mervik ise keşfe izin vermemenin "kaçırılmış fırsat" olacağını söylüyor. (Game Developer; denetimde düzeltildi: "en çok şikâyet" ve "Mervik kabul ediyor" kaynakta yok.)
 - **Tutunma tutarsız.** Bazen tuşa basılsa da Six tutunmuyor, bazen yarı mesafe zıplayıp düşüyor. Yorumcu ölümlerinin bir kısmını bulmacaya değil "isabetsiz kontrole" bağlıyor. (Twinfinite) EGM yorumcusu tek başarısızlık sebebinin kontrol ve kamera olduğunu söylüyor.
 - **Üç tuş birden.** Koş, zıpla ve tut ayrı tuşlarda; çoğu engelde üçüne aynı anda basmak gerekiyor. (EGM)
 - **Üçüncü oyunda kural belirsiz.** Bazı kenarlar tutma tuşu istiyor, bazıları istemiyor; istemeyenler tuşa basınca reddediyor. Diz boyu bir kenara beş denemede çıkılabiliyor. Koşma açma-kapama tuşu açıldı mı belli değil; kovalamacada bu bir iki saniye kaybettiriyor. (Stevivor)

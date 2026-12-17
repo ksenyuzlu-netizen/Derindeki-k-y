@@ -7,7 +7,7 @@ Kaynaklar: 12 sayfa açılmak istendi, 11'i okundu. "Kaynağın söylediği" ile
 - **Bebek evi kamerası:** Fikir 2012'deki "dollhouse" adlı denemeden çıkmış. Bu denemede silindir biçimli bir binanın birbirine bağlı odaları kaydırılıp döndürülerek ve yakınlaştırılarak izleniyormuş (PlayStation Blog, yapımcının yazısı).
 - **Bilerek sınırlı görüş:** Ekip kamerayı, oyuncunun çevresini tam kavrayamayacağı ve tehlikeye ne kadar yakın olduğunu bilemeyeceği kadar dar bulduğu için sevmiş. Mervik bunu "odalara uzanıp dokunabilecekmişsin gibi, ama dokunmalı mı diye de düşündüren" bir his olarak anlatıyor (Game Developer).
 - **Göstermeden korkutma:** Duvar arasında sürünürken içeri uzanan kollar örnek veriliyor. Kolların sahibi hiç görünmüyor ve bu sahneyi daha korkutucu yapıyor (Game Developer).
-- **Düz kadraj, 3B hareket:** Kamera yandan bakıyor ama karakter derinliğe doğru da yürüyebiliyor. Ekip bunu keşif için şart saymış. Tek düzleme kilitlemeyi Inside'daki gibi bir seçenek olarak görmüş ama seçmemiş (Game Developer).
+- **Düz kadraj, 3B hareket:** Kamera yandan bakıyor ama karakter derinliğe doğru da yürüyebiliyor. Ekip bunu keşif için şart saymış. Yazara göre Inside'daki gibi tek düzleme kilitlemek şikâyetleri önlerdi, ama bu Tarsier için bir seçenek değildi (Game Developer; denetimde düzeltildi).
 - **Gizli yardımcılar:** Hareketi düzeltmek için iki sistem eklenmiş. "Jump Alignment" atlayış sırasında yönü hedefe hafifçe çeviriyor. "Beam Alignment" ise kirişin yönüne kabaca basıldığında karakteri kirişin üstünde tutuyor; fazla sapınca karakter düşüyor (Game Developer).
 - **Işıkla kadraj:** Sanat yönetmeni, sahneleri "neyin görülmesi önemliyse ona göre" aydınlattıklarını söylüyor. Bunun için sabit ve hareketli ışık, hacimli sis ve alan derinliği (DOF) kullanmışlar (Unreal Engine söyleşisi). VR ekibi ise eski oyunlarda ışıkların kameranın arkasına ya da görüş dışına konduğunu anlatıyor (80.lv).
 - **Merak eden kamera:** CEO Johnsson'a göre bu bakış açısı kapana kısılmışlık hissini ve "bir sonraki odada ne var" merakını besliyor (Unreal Engine).
@@ -16,7 +16,7 @@ Kaynaklar: 12 sayfa açılmak istendi, 11'i okundu. "Kaynağın söylediği" ile
 
 ## 2) Neden işe yarıyor
 
-- **Sınırlı görüş kaygı üretir:** Kamera kenarının arkasında ne olduğunu bilmemek, oyuncunun hayal gücünü çalıştırır (Game Developer, yapımcı sözü).
+- **Sınırlı görüş kaygı üretir:** Ekip, oyuncunun çevresini tam kavrayamamasını ve tehlikeye ne kadar yakın olduğunu bilememesini sevmiş (Mervik). Görülmeyeni oyuncunun hayal gücünün tamamlaması da amaçlanmış; bu kısım yazarın aktarımı, doğrudan yapımcı sözü değil (Game Developer; denetimde düzeltildi).
 - **Kadraj küçüklüğü anlatır:** Alçak kamera her şeyi tepede yükselen dev yapılara çeviriyor ve çocukları "iki kat bodur" gösteriyor (VGC).
 - **Sabit açı yönetmenliği geri verir:** Yandan bakan kamerada yakında ekranda görünmeyen bir düşman olamaz. Tasarımcı da her nesneyi ve ışığı en iyi açıdan görüneceğini bilerek yerleştirebilir (Giant Bomb, Inside incelemesi).
 - **Kamera okunurluğu taşır:** VR ekibine göre üçüncü şahıs kamerası, bulmacada neyin önemli olduğunu oyuncuya zaten gösteriyordu. VR'da bu destek gidince yerine ışık ve "küçük set" düzeni koymak zorunda kalmışlar (80.lv).
