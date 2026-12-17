@@ -5,7 +5,7 @@ Durum: taslak rapor (17 Aralık 2026). Açılan sayfa: 12. Okunabilen: 9, açıl
 
 ## 1. Nasıl yapılmış
 
-- **Müzik az ve belli anlarda:** Besteci ve ses yönetmeni Tobias Lilja'ya göre Little Nightmares'ta müziğin çoğu yalnızca düşmanla karşılaşmalarda ve önemli hikâye anlarında çalıyor. Geri kalanı, müzikle efekt arasında duran yüksek ortam sesi (Sound Architect, arşiv).
+- **Müzik az ve belli anlarda:** Besteci ve ses yönetmeni Tobias Lilja'ya göre Little Nightmares'ta müziğin çoğu yalnızca düşmanla karşılaşmalarda ve önemli hikâye anlarında çalıyor. Geri kalanında müzikle efekt arasında duran ortam sesleri öne çıkıyor; bu ortam özellikle oyunun ilk bölümlerinde bilerek yüksek tutulmuş (Sound Architect, arşiv; denetimde netleştirildi).
 - **Her düşmanın kendi parçası, durumuna göre değişiyor:** Her düşmanın ayrı bir müziği var. Bu müzik birkaç katmandan oluşuyor ve düşmanın durumuna göre katmanlar arasında geçiş yapılıyor. Düşman kendi işine bakarken müzik sakin. Düşman fark edip kovalarken müzik sertleşiyor. Odada iki düşman varsa en saldırgan olanınki çalıyor (Lilja).
 - **Dinleme anında her şey susuyor:** Kız ses çıkarıp saklandığında ortam sesi ve müzik hızla en alta çekiliyor. Geriye düşmanın sesi, kızın sesi ve kalp atışı kalıyor. Lilja bunu gerilimi kurmanın etkili bir yolu olarak anlatıyor.
 - **Arayüz yerine müzik:** Ekranda hiçbir uyarı işareti yok. "Müzik sertleşirse başın dertte" bilgisini oyuncuya müzik veriyor (Lilja).

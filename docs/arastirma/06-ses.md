@@ -1,17 +1,17 @@
 # 6. Ses: Hangi ses oyuncuya ne söyler?
 
 Bağlantı: çan ve cevabı, değirmen taşı, üç düşmanın duyuları.
-Not: Little Nightmares'ın ses tasarımcısıyla yapılan asıl söyleşi açılamadı (aşağıda). Bu yüzden rapor, aynı türdeki üç oyunun yapımcı sözlerine dayanıyor: Limbo (Playdead), Alien: Isolation (Creative Assembly) ve Little Nightmares hakkında bir müzik incelemesi.
+Not: Little Nightmares'ın ses tasarımcısıyla yapılan söyleşinin canlı sayfası açılamadı; denetimde arşiv kopyası açıldı (bkz. 5. bölüm ve 07 raporu). Rapor çoğunlukla aynı türdeki üç oyunun yapımcı sözlerine dayanıyor: Limbo (Playdead), Alien: Isolation (Creative Assembly) ve Little Nightmares hakkında bir müzik incelemesi.
 
 ## 1) Nasıl yapılmış
 
-- **Limbo, sessize yakın dünya, gürültülü çocuk:** Ses tasarımcısı Martin Stig Andersen ortamı neredeyse sessiz bırakmış. Ortam boğuk ve tekdüze. Buna karşılık çocuğun sesi bilerek yüksek tutulmuş. Bu yüzden ayak sesi oyunun ana sesi olmuş. Ondan fazla zemin türü için ayrı ses takımı var. Her adım "topuk" ve "parmak" diye iki parçaya bölünmüş ve rastgele birleştiriliyor. Çocuk bir süre koşunca adımları kısılıyor, dinlenince eski hâline dönüyor. Ayak sesinin seviyesi 10'dan fazla etkene göre değişiyor ve toplam fark 15 dB'yi aşabiliyor.
-- **Limbo, aynı anda tek nesne ses çıkarır:** Eski filmlerdeki gibi her an yalnızca seçilmiş birkaç nesne ses çıkarıyor. Amaç oyuncunun dikkatini yönlendirmek. Ortam sesi döngü olarak çalmıyor. Küçük parçalara bölünüyor ve her seferinde farklı biçimde yeniden kuruluyor.
+- **Limbo, sessize yakın dünya, gürültülü çocuk:** Ses tasarımcısı Martin Stig Andersen ortamı neredeyse sessiz bırakmış. Ortam boğuk ve tekdüze. Buna karşılık çocuğun sesi bilerek yüksek tutulmuş. Bu yüzden ayak sesi oyunun ana sesi olmuş. On ikiden fazla zemin türü için ayrı ses takımı var. Her adım "topuk" ve "parmak" diye iki parçaya bölünmüş ve rastgele birleştiriliyor. Çocuk bir süre koşunca adımları kısılıyor, dinlenince eski hâline dönüyor. Ayak sesinin seviyesi 10'dan fazla etkene göre değişiyor ve toplam fark 15 dB'yi aşabiliyor.
+- **Limbo, her an yalnızca seçilmiş nesneler ses çıkarır:** Eski filmlerdeki gibi her an yalnızca seçilmiş birkaç nesne ses çıkarıyor. Amaç oyuncunun dikkatini yönlendirmek. Ortam sesi döngü olarak çalmıyor. Küçük parçalara bölünüyor ve her seferinde farklı biçimde yeniden kuruluyor.
 - **Alien: Isolation, düşman oyuncunun duyduğunu duyar:** Dünya akustik bölgelere ayrılmış. Yaratık sesi tam oyuncunun duyduğu gibi "duyuyor". Gürültü yapan oyuncunun yerini belli ediyor. Gürültü düşmanı başka düşmanlara saldırtmak için tuzak olarak da kullanılabiliyor.
-- **Alien: Isolation, yaklaşan tehlikede ortam çekilir:** Yaratık yaklaşınca istasyonun gıcırtı ve uğultuları kısılıyor. Böylece oyuncu kendi nefesini ve çarptığı eşyaların sesini daha çok duyuyor. Saklanırken yalnızca giysi hışırtısı ve hafif adımlar kalıyor. Ses ekibi bunun sessizliği "büyüttüğünü" ve sonraki büyük korkuyu daha etkili kıldığını söylüyor.
+- **Alien: Isolation, yaklaşan tehlikede ortam çekilir:** Yaratık yaklaşınca istasyonun gıcırtı ve uğultuları kısılıyor. Böylece oyuncu kendi nefesini ve çarptığı eşyaların sesini daha çok duyuyor. Saklanırken yalnızca giysi hışırtısı ve hafif adımlar kalıyor. Foley kayıtlarını yapan Glen Gathard (Pinewood, oyunun iç ses ekibinden değil) bunun sessizliği "büyüttüğünü" ve sonraki büyük korkuyu daha etkili kıldığını söylüyor.
 - **Alien: Isolation, düşmanın durum dili:** Yaratığın şüphelendiğinde, hedefi gördüğünde ve izini kaybettiğinde çıkardığı sesler birbirinden farklı. Oyuncu bu "dili" öğreniyor. Yürürken pençe ve ayak sesi iki parça. Yaratık yavaşladıkça iki parçanın arası açılıyor. Hızı belli bir eşiği geçince koşma sesleri çalıyor.
 - **Alien: Isolation, ses gerçek yerden gelir:** Havalandırmadaki sesler başta rastgele çalınmış ama ekip bunu "doğru olmadı" diye bırakmış. Sonunda ses, görünmeyen yaratığın gerçek konumundan çalınmış. Uzaktaki sesin hem tizleri hem pesleri kısılıyor, ses inceliyor. Yaklaştıkça daha geniş bir alandan geliyormuş gibi duyuluyor.
-- **Little Nightmares:** İncelemeye göre Tobias Lilja hem müziği hem ses efektlerini yapmış, bu yüzden ikisi arasında sınır yok. Metal parçalar, sis düdüğü ve yaylı yankı birimi çalgı olarak kullanılmış. Lilja insan sesini de "her çalgı gibi bir çalgı" olarak görüyor.
+- **Little Nightmares:** Ses ekibi üç kişi: ses yönetmeni Tobias Lilja müziğin ve ortam seslerinin çoğunu, Christian Vasselbring foley'i ve teknik uygulamayı yapmış; efektleri paylaşmışlar (Sound Architect söyleşisi, arşiv). Lilja hem müzik hem efekt üzerinde çalıştığı için ikisini bilerek birbirine karıştırmış. Ses çıkarıp saklanınca "dinleme" durumuna geçiliyor: ortam sesi ve müzik hızla en alta çekiliyor, düşmanın ve kızın sesleri, kızın kalp atışı dahil, öne çıkıyor (Lilja). Metal parçalar, sis düdüğü ve yaylı yankı birimi çalgı olarak kullanılmış. Lilja insan sesini de "her çalgı gibi bir çalgı" olarak görüyor.
 
 ## 2) Neden işe yarıyor
 
@@ -39,9 +39,9 @@ Not: Little Nightmares'ın ses tasarımcısıyla yapılan asıl söyleşi açıl
 
 ## 5) Emin olunamayanlar
 
-- Little Nightmares ses tasarımcısıyla söyleşi (thesoundarchitect.co.uk) açılamadı. Sitenin sertifika hatası vardı, arşiv kopyası da açılmadı. "Gürültü yapınca ortam sesi kısılır, kalp atışı öne çıkar" bulgusu bu yüzden Little Nightmares için doğrulanamadı. Ortamın kısılması Alien: Isolation'da doğrulandı.
-- **Kalp atışı:** Okunan hiçbir kaynakta bulunamadı. 3. kuralda kalp atışı kullanılmadı. İstenirse denenip ayrıca ölçülmeli.
-- Little Nightmares'ta ses efektlerini kimin yaptığı kaynaklar arasında çelişiyor. Bir kaynak yalnızca Lilja'yı, başka bir kaynak ek ses tasarımcılarını sayıyor (bu ikincisi yalnızca arama özetinde görüldü).
+- Little Nightmares ses tasarımcısıyla söyleşinin (thesoundarchitect.co.uk) canlı sayfası sertifika hatası veriyor. Araştırmacı arşiv kopyasını açamamıştı; denetimde şu kopya açıldı: https://web.archive.org/web/20220117002007/https://www.thesoundarchitect.co.uk/littlenightmaresinterview/ . Bu kopyaya göre "gürültü yapınca ortam sesi kısılır, kalp atışı öne çıkar" bulgusu **doğru**, ama yalnızca kız ses çıkarıp saklı kaldığında ("dinleme" durumu); müzik de kısılıyor (denetimde düzeltildi).
+- **Kalp atışı:** İlk sürümde "hiçbir kaynakta bulunamadı" yazıyordu; bu **yanlıştı**. Lilja söyleşisinde dinleme anında kızın kalp atışı öne çıkıyor. Inside'da da bir sahnede ritmi kalp atışı tutuyor (07 raporu, Kill Screen). 3. kural düşman yaklaşmasına göre yazıldı; ses çıkarıp saklanma anı için 07 raporunun 3. kuralına bakılmalı.
+- Little Nightmares'ta ses efektlerini kimin yaptığı: Sound Architect söyleşisi ekibi Lilja, Christian Vasselbring ve Christian Björklund olarak sayıyor; çelişki bu kaynakla çözüldü (denetim).
 - Lilja'nın podcast dökümünün yalnızca ilk 4 dakikası okunabildi, gerisi üyelik istiyor. O sayfada yapay zekâ araçlarına yönelik bir yönlendirme cümlesi vardı, uyulmadı.
 - Little Nightmares 2'nin ses sistemi (ayak sesi, düşman durumları) için yapımcı kaynağı bulunamadı.
 - Önerilen sayıların hiçbiri iPhone hoparlöründe denenmedi.
@@ -53,5 +53,6 @@ Not: Little Nightmares'ın ses tasarımcısıyla yapılan asıl söyleşi açıl
 - Alien: Isolation ses ekibi (Bullock, Magee, Payne; yapımcıların kendi sözü): https://www.audiotechnology.com/features/listen-or-die
 - Alien: Isolation ses yönetmeni Jeff van Dyck: https://www.pcgamer.com/the-audio-of-alien-isolation/
 - Little Nightmares müzik ve ses incelemesi: https://gamemusic.net/little-nightmares-original-soundtrack-2/
+- Tobias Lilja söyleşisi, The Sound Architect (yapımcının kendi sözü, arşiv kopyası; denetimde eklendi): https://web.archive.org/web/20220117002007/https://www.thesoundarchitect.co.uk/littlenightmaresinterview/
 - Eleştiri, fazla sesin korkuyu söndürmesi: https://www.avclub.com/alien-isolation-fills-up-the-quiet-space-that-keeps-re-1798273762
 - Tobias Lilja podcast'i (yalnızca ilk kısmı okundu): https://www.audioscrape.com/podcast/video-gamers-podcast/episode/composing-fear--tobias-lilja-on-little-nightmares--game-audio--gaming-podcast

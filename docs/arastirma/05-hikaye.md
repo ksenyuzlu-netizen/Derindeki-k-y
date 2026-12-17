@@ -7,7 +7,7 @@ Not: Örnekler yöntemi anlatmak içindir. Little Nightmares'a ait eşya, sahne 
 
 - **Tek ayrıntı, çok anlam (Little Nightmares 1).** Anlatı yönetmeni Dave Mervik'e göre en korkutucu şey aşçının boşta dururken parmaklarını yüzünün altına sokması. Böylece "yüzeyin altı" teması tek bir hareketle verilir. Yan yana iki tuvalet de "fazla söylememenin" örneği: Mervik'e göre bundan fazlası gerekmez. Ana karakterin adı da soru sordurmak için seçilmiş. (Kaynak 1)
 - **Bir eylemle karakter değişimi (LN1).** Six, kendisine yiyecek uzatan küçük yaratığı yer. Oyunun sonunda o yaratıklar onun gidişini sessizce izler. Oyunda hiç konuşma ya da yazı yok, yakalanınca ekran kararıyor. (Kaynak 7, 10)
-- **Önce güven, sonra kırılma (LN2).** Six, Mono'yu defalarca kurtarır: TV camından çeker, atlarken bileğinden yakalar. Mono da ona yağmurluğu verir. Son kovalamacada ise Six kolunu geri çeker. Yazarın yorumuna göre, daha önceki kurtarmalar olmasa bu an bu kadar vurmazdı. (Kaynak 4)
+- **Önce güven, sonra kırılma (LN2).** Six, Mono'yu defalarca kurtarır: TV camından çeker, atlarken bileğinden yakalar. Mono da ona yağmurluğu verir. Son kovalamacada ise Six kolunu geri çeker. Yazar, bu kurtarmaların kolayca unutulduğunu ve o ana kadar Six'in böyle bir şey yapacağına dair işaret olmadığını yazıyor. "Kurtarmalar olmasa bu an bu kadar vurmazdı" yorumu kaynağın değil, bu raporun yorumu (denetimde düzeltildi). (Kaynak 4)
 - **Tek eşya, iki zaman (LN2).** İlk oyunun başındaki bavul, ikinci oyunun sonunda ezilmiş hâlde görünüyor. Bu tek eşya bile zaman çizgisi tartışması başlatmış. (Kaynak 4)
 - **Kapatılmış yüz (Statik, aynı stüdyo).** CEO Johnsson'a göre doktorun yüzü sansürlü olduğu için tek söz olmadan gerilim ve hikâye doğuyor. Stüdyonun genel yöntemi de bu: çok şey bilerek dışarıda bırakılıyor, boşluğu oyuncu dolduruyor. (Kaynak 3)
 - **Kumanda hikâyenin parçası (Brothers).** Josef Fares sonu ve kontrol düzenini ilk günden biliyormuş. Büyük kardeş sol elle, küçük kardeş sağ elle yönetiliyor. Abi ölünce oyuncu sol elinin boşta kaldığını bedeniyle hissediyor ve finalde abinin tuşuna basıyor. Anlaşılmayan bir dil kullanılmasının nedeni de oyuncunun daha dikkatli bakması. (Kaynak 5)
@@ -18,7 +18,7 @@ Not: Örnekler yöntemi anlatmak içindir. Little Nightmares'a ait eşya, sahne 
 
 - **Oyuncu etkin olur.** Mervik ekibin "başkasının oyununda seyirci olmaktan yorulduğunu" söylüyor; oyuncu gördüğünü kendisi çözmeli. Smith ise bunu insanın parçaları bir bütüne tamamlama ihtiyacıyla açıklıyor (kapanma yasası; McCloud'un deyişiyle önemli olan kareler arasında olandır). Kendi çözdüğü anlam oyuncuya kişisel gelir. (Kaynak 1, 6)
 - **Duygu ellerden de gelir.** Fares'e göre finalde basılan tuş, hikâyedeki kaybı bedene taşıyor. (Kaynak 5)
-- **Önceden kurulan bağ dönüşü sert yapar.** LN2'de Six'in önceki kurtarmaları ihaneti ağırlaştırıyor. (Kaynak 4)
+- **Önceden kurulan bağ dönüşü sert yapar.** LN2'de Six'in önceki kurtarmaları ihaneti ağırlaştırıyor. (Bu raporun yorumu; Kaynak 4 bunu bu biçimde söylemiyor.)
 - **Mekanikle önceden haber vermek, dönüşü inandırıcı yapar.** Murthy'nin önerisi: bir yetenek ara ara bozulursa, sonradan tamamen gittiğinde oyuncu buna hazırlıklıdır. (Kaynak 9)
 
 ## 3) Nerede aksıyor
