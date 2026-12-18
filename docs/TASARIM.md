@@ -119,9 +119,9 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 
 - Sokak boyunca gerili ipler vardır: çamaşır ipleri, kumaş askıları, evden eve geçen bez şeritler.
 - Çınar'ın değdiği, üstünden geçtiği ya da tutunduğu ip titrer. **1** titreşimde Terzi başını o yöne çevirir (Kuşku). **3 sn** içinde **2.** titreşim gelirse oraya yürür (Av) (Ö23).
-- Yerdeki sesi, ışığı ve Çınar'ı görmez; ipe değmeyen Çınar'ı fark etmez.
+- Yerdeki sesi ve ışığı umursamaz; gözü hep elindeki işte ve iplerdedir, Çınar'a bakmaz (oyunda "görmez" sayılır). İpe değmeyen Çınar'ı fark etmez. Kör gibi oynanmaz: el yordamıyla havayı ya da yeri aramaz, kollarını öne uzatmaz.
 - **Çan ve Terzi:** Terzi çanı kulağıyla değil, iplerle duyar. Bezsiz çan gerili bir ipe 4 m'den yakın çalınırsa ip vızıldar; bu, tek başına 2 titreşim sayılır ve Terzi oraya yürür. İpe 4 m'den uzakta çalınan çanı Terzi hissetmez. Böylece çan, Terzi'yi istenen yere çekmek için kullanılabilir.
-- Terzi parmaklarıyla ipleri yoklar; yoklarken ipe asılı küçük eşyalar sallanır (görsel uyarı).
+- Terzi parmak ucunu ipe bastırıp dinler; o ipe asılı küçük eşyalar sallanır (görsel uyarı).
 - Yürüyüşü: kısa ve sık adımlarla süzülür (adım aralığı 0,3 sn, Ö35; devriyede adım boyu yaklaşık 0,36 m). Bu yürüyüş hazır animasyonla değil, kodla yapılır; ayak kayması olmasın.
 
 ### 5.3 Değirmenci (Bölüm 3): çok iyi duyar, taş dönerken duyamaz
@@ -142,7 +142,8 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 - Fener ışığı bir koni çizer. Koninin dışında hiç görmez (Ö26).
 - Koninin merkezindeki Çınar'ı 0,8 sn, kenardakini 1,2 sn sonra yakalar (Ö26). Bu sürede koniden çıkan kurtulur.
 - Koninin yumuşak kenarı en fazla %10, içi dışından en az 4 kat parlak; yarı aydınlık yok (Ö93).
-- Duyması zayıftır: yalnız düşmeyi (6 m) ve bezsiz çanı (bütün meydan) duyar; duyduğu yere feneri çevirir.
+- Duyması zayıftır: yalnız düşmeyi (6 m) ve bezsiz çanı (bütün meydan) duyar; duyduğu yere döner ve sopayı o yöne uzatır.
+- Fener hep sopanın ucunda, başın üstünde asılıdır ve yürürken sabit ritimle sallanır; el feneri gibi doğrultulmaz (özgünlük, bkz. 12).
 - Kuşkuda feneri kaldırır (Ö20).
 
 ### 5.5 Set (Bölüm 5): yükselen su ve üçü birden
@@ -204,3 +205,17 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Kovalamaca başına ortalama ölüm | ≤ 3 (5 yeni oyuncu) | Kullanıcı denemesi (Ö62) |
 | Kare hızı | 60 fps hedef | iPhone'da açılıp kapanan gösterge |
 | Konsol hatası | 0 | Konsol denetimi |
+
+## 12. Özgünlük sınırları
+
+Özgünlük denetiminden (18 Aralık 2026) çıkan, bütün belgeler ve 3-4. aşamalar için bağlayıcı kurallar:
+
+- Hiçbir dev kör gibi el yordamıyla aramaz, kollarını öne uzatıp havayı yoklamaz (LN1 temizlikçisi).
+- Terzi'de şapka, başlık, uzun palto yok; kukla, manken, dikilmiş canlı, makara odası yok (LN2 uzun ince adam, LN3 kuklacı).
+- Değirmenci'de bezle sarılı baş, göz yarığı, beyaz hamur rengi, önlük, mutfak eşyası yok (LN1 aşçılar, LN2 torba).
+- Bekçi'nin feneri el feneri gibi doğrultulmaz; silah ve çuval yok (LN2 avcı).
+- Limbo işaretleri yok: orman açılışı, parlayan gözlü siyah çocuk silueti, sonda iki çocuğun yüz yüze gelmesi.
+- Uzak ışık küçük ve sallanan bir fenerdir; kule ya da işaret ışığı değildir (LN2 sinyal kulesi).
+- Kapanıştaki yaşlı kadın hiç suya girmez ve düşman değildir.
+- Ana ezgi bestelenince Little Nightmares'ın üç ana ezgisiyle kulakla karşılaştırılır (`docs/SES.md`).
+

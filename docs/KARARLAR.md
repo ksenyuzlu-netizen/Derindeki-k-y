@@ -34,3 +34,22 @@ docs/               Belgeler
 ## Yayın notu
 
 GitHub Pages'i açmak deponun ayarını değiştirir ve oyunu herkese açık bir bağlantıda yayınlar. Bu yüzden kullanıcının onayı istenir. Yayın, o oturumun geliştirme dalından yapılır; başka dala gönderme gerekirse ayrıca izin istenir.
+
+## Özgünlük denetimi (18 Aralık 2026)
+
+Denetçi kopya bulmadı; öğeler birleşince tanınan düşmanları andıran yerleri işaretledi. Hepsi belgelerde düzeltildi, kurallar `docs/TASARIM.md` 12. bölümde.
+
+| No | Bulgu | Yakınlık | Sonuç |
+| --- | --- | --- | --- |
+| 1 | Camdaki gölge parmaklarıyla yokluyor (LN1 temizlikçi) | Yüksek | Düzeltildi: kısa sık adım, kolunda kumaş çilesi, el yordamı yok |
+| 2 | SAHNELER'de Terzi'nin tuttuğu yelek kırmızı kalmış (Inside) | Yüksek | Düzeltildi: çam yeşili |
+| 3 | Terzi kör + uzun parmak + dokunarak bulma (LN1 temizlikçi) | Orta | Düzeltildi: kör gibi oynanmaz; gözü işinde, Çınar'a bakmaz; titreşim kuralı aynı |
+| 4 | Terzi'nin başlığı ve uzun önlüğü (LN2 uzun ince adam) | Orta | Düzeltildi: başlık yok, iğneli topuz, kısa önlük, düzensiz omuz |
+| 5 | Dikişçi düşman (LN3 eki, kuklacı) | Orta | Düzeltildi: kukla, manken, makara odası yok. Daha güçlü seçenek (Terzi yerine Urgancı) kullanıcıya soruldu |
+| 6 | Değirmenci: sarılı baş, göz yarığı, beyaz un (LN1 aşçılar, LN2 torba) | Orta | Düzeltildi: yemeni, kısık göz, ıslak gri hamur |
+| 7 | Bekçi: gece, fener, kırsal (LN2 avcı) | Orta | Düzeltildi: fener sopanın ucunda asılı, doğrultulmaz; kenarsız börk, köşeli omuz |
+| 8 | Konu: kardeşini arayan çocuk, ölen kendisi (Limbo) | Orta | Hikâye onaylı, değişmedi; Limbo işaretleri yasaklandı |
+| 9 | Yeşil giysi (LN3 Alone) | Düşük | Düzeltildi: yeleğe koçboynuzu motif şeridi |
+| 10–14 | Çanla düşman çekmek, su, uzak ışık, kıyıda biten son, meslek adlı bölümler | Düşük | 12: uzak ışık sallanan fener yapıldı; ötekiler tür ortaklığı, değişiklik yok |
+| Ezgi | Re5-Re5-La4-Do5-Re5 | Düşük | Bestelenince kulakla karşılaştırılacak |
+

@@ -154,6 +154,8 @@ Kovalama bitince ≤3 sn'lik rahatlama vuruşu (MZK-VUR-02). Aynı korkutucu vur
 
 ### 3.3 Ana ezgi (Ö85, Ö86)
 
+Özgünlük denetimi (18 Aralık 2026): bilinen bir esere benzetilemedi, yakınlık düşük; kalıp halk müziğinde yaygın. Bestelenince Little Nightmares'ın üç ana ezgisiyle (Six's Theme, Six's Music Box, LN2 Main Theme) kulakla karşılaştırılacak.
+
 **Öneri:** 5 nota, Re minör çevresinde, yavaş:
 
 | Nota | 1 | 2 | 3 | 4 | 5 |

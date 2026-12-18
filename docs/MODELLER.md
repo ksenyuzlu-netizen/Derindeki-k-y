@@ -16,40 +16,40 @@ Hiçbir şey üretilmedi. Üretim 4. aşamada, kredi hesabı gösterilip onay al
 | | Çınar | Terzi | Değirmenci | Bekçi | Abla (yaşlı kadın) |
 | --- | --- | --- | --- | --- | --- |
 | Boy | 1,1 m (1 Ç) | 4,2 m (3,8 Ç) | 3,4 m (3,1 Ç) | 3,8 m (3,5 Ç); fener başın ~0,8 m üstünde | ~1,6 m (normal yetişkin) |
-| Siluet biçimi | Küçük çan: bol yelek aşağı doğru genişler | İğne: ince, dikey, tepesi daralan başlık | Değirmen taşı: yuvarlak, geniş | Geniş tabanlı üçgen kepenek, tepede parlak fener | Hafif kambur, şallı, elinde çan |
+| Siluet biçimi | Küçük çan: bol yelek aşağı doğru genişler | İğne: ince, dikey; başlık yok, saç tepede iğneli topuz; omuzlar çile ve kumaş toplarıyla düzensiz genişler | Değirmen taşı: yuvarlak, geniş | Geniş tabanlı üçgen kepenek, tepede parlak fener | Hafif kambur, şallı, elinde çan |
 | En/boy (Ö33) | ~1:2,2 (öneri) | ~1:4 (en ~1,05 m) | ~1:1,5 (en ~2,3 m) | ~1:2,5 (taban ~1,5 m) | ~1:3 (öneri) |
 | Tek abartı (Ö34, ≥2 kat) | Yok; yelek bol | Parmaklar (kol normal boy) | Eller | Sopanın ucundaki fener | Yok |
-| Giysi, malzeme | Dizine inen el örgüsü yün yelek, keten gömlek, paçası kıvrık yün pantolon, yün çorap, deri çarık | Dar tunik, uzun önlük, omzunda iplik çileleri, göğüs kayışında iğneler, parmak uçlarında pirinç yüksük | Kat kat ham kenevir bezi, ip kuşak, her yeri un tozlu | Sert, geniş keçe kepenek (dizde biter, bacaklar görünür), keçe börk, dolama tozluk | Koyu yün hırka, uzun etek, örgü şal, başörtüsü |
-| Renk | Yelek **çam yeşili**, doygunluk ~%55 (Ö91: ≥%50, sarı değil); geri kalanı soluk. Çanın ipi kırmızı | Kül mavisi, kirli beyaz; doygunluk ≤%25 | Bej, kül gri | Koyu kahve keçe; fener **turuncu** (oyundaki tek turuncu ışık) | Soluk gri-mavi, toprak; çan ipi solmuş kırmızı |
-| Yüz (Ö37) | Sade, küçük hatlı; ifade yok | Daralan başlıktan sarkan iplik perdesiyle tamamen örtülü | Un kabuğu altında, yalnız kısık göz yarıkları gölgede | Börk ve yüksek yaka gölgesinde | Kapanışta ay ışığında kısmen görünür (Ö70: karenin en parlak noktası) |
+| Giysi, malzeme | Dizine inen el örgüsü yün yelek, keten gömlek, paçası kıvrık yün pantolon, yün çorap, deri çarık | Dar tunik, dizin üstünde biten kısa önlük (ince bacaklar görünür), omuzlarında iplik çileleri ve kumaş topları, göğüs kayışında iğneler, parmak uçlarında pirinç yüksük | Kat kat ham kenevir bezi, ip kuşak; un beyaz değil, yıllarca suda kalmış gibi ıslak, gri bir hamur kabuğu | Sert, geniş keçe kepenek, köşeli omuz uçları belirgin (dizde biter, bacaklar görünür), alçak ve yuvarlak keçe börk (kenarsız), dolama tozluk | Koyu yün hırka, uzun etek, örgü şal, başörtüsü |
+| Renk | Yelek **çam yeşili**, doygunluk ~%55 (Ö91: ≥%50, sarı değil), göğsünde el örgüsü koçboynuzu motif şeridi; geri kalanı soluk. Çanın ipi kırmızı | Kül mavisi, kirli beyaz; doygunluk ≤%25 | Islak gri, kül, bej | Koyu kahve keçe; fener **turuncu** (oyundaki tek turuncu ışık) | Soluk gri-mavi, toprak; çan ipi solmuş kırmızı |
+| Yüz (Ö37) | Sade, küçük hatlı; ifade yok | Topuzdan sarkan iplik perdesiyle örtülü; gözü hep elindeki işte, Çınar'a bakmaz | Başı açık, saçı yalnız bir yemeniyle örtülü; yüz gri hamur kabuğu altında, gözler kendiliğinden kısık (göz yarığı, bez sargı yok) | Börk ve yüksek yaka gölgesinde | Kapanışta ay ışığında kısmen görünür (Ö70: karenin en parlak noktası) |
 | Üçgen / doku | ≤15.000 hedef / 1024² | ≤20.000 / 1024² | ≤20.000 / 1024² | ≤18.000 / 1024² (fener ayrı) | ≤12.000 / 1024² (yalnız sinematik) |
 
 **Yelek neden yeşil:** sarı yasak; kırmızı *Inside*'ın kahramanını andırır ve çanın ipine ayrılırsa S4, S5, S11 öne çıkar. Yeşil üstünde kırmızı ip tam zıt renktir. Kullanıcı isterse değişir.
 
 **Özgünlük notları:**
 - Çınar: başlık, şapka, palto, yağmurluk yok; çıplak ayak yok (çarık).
-- Terzi: LN2'deki uzun ince adama benzememesi için şapka ve palto yok, baş hep dik. LN1'deki kör temizlikçiye benzememesi için kollar normal boy, havayı ya da yeri el yordamıyla aramaz; yalnız iplere dokunur, adımı hızlı ve hafiftir.
-- Değirmenci: iri gövde LN1 aşçılarını andırmasın diye önlük, mutfak eşyası, bıçak yok; yüzüne dokunmaz, kaşımaz.
-- Bekçi: başında çuval ya da torba yok, silah yok.
+- Terzi: LN2'deki uzun ince adama benzememesi için şapka, başlık ve palto yok; önlük kısa, bacaklar görünür, omuz çizgisi düzensiz; baş hep dik. LN3'ün dikişçi düşmanına benzememesi için kukla, manken, dikilmiş canlı, makara odası yok. LN1'deki kör temizlikçiye benzememesi için kollar normal boy, havayı ya da yeri el yordamıyla aramaz; yalnız iplere dokunur, adımı hızlı ve hafiftir.
+- Değirmenci: iri gövde LN1 aşçılarını andırmasın diye önlük, mutfak eşyası, bıçak yok; beyaz un ve hamur rengi yok (ıslak gri); başı bezle sarılı değil, göz yarığı yok (LN2 torbası); yüzüne dokunmaz, kaşımaz.
+- Bekçi: başında çuval ya da torba yok, silah yok. LN2'nin fenerli avcısına benzememesi için fener hep sopanın ucunda, başın üstünde asılı ve sabit ritimle sallanır; elde tutulup el feneri gibi doğrultulmaz. Börk kenarsız ve alçak.
 - Abla: maske yok.
 
 ### Meshy istem taslakları
 
 Çınar:
 ```
-Stylized hand-crafted 3D game character, a 7-year-old village child, small and sturdy. An oversized knee-length hand-knitted wool vest that belonged to the child's grandfather, deep pine green, baggy and worn, over a plain off-white linen shirt with rolled sleeves. Dark wool trousers rolled at the ankle, thick wool socks, simple leather peasant shoes. Short messy dark hair, simple soft face with small features, calm. Matte materials, slightly muddy hems. Full body, A-pose, facing forward, hands empty.
+Stylized hand-crafted 3D game character, a 7-year-old village child, small and sturdy. An oversized knee-length hand-knitted wool vest that belonged to the child's grandfather, deep pine green with a hand-knitted ram's-horn motif band across the chest, baggy and worn, over a plain off-white linen shirt with rolled sleeves. Dark wool trousers rolled at the ankle, thick wool socks, simple leather peasant shoes. Short messy dark hair, simple soft face with small features, calm. Matte materials, slightly muddy hems. Full body, A-pose, facing forward, hands empty.
 ```
 Terzi:
 ```
-Stylized 3D game character, an extremely tall and very slender village tailor, body shaped like a sewing needle, height about four times the width. A narrow tapered cloth cap; a curtain of hanging threads falls from it and fully covers the face. Narrow tunic and long straight work apron in ash blue and dirty white. Skeins of thread over the shoulders, sewing needles pinned along a chest strap. Arms of normal length, fingers twice normal length and thin, each tipped with a brass thimble. Upright posture, head level. Full body, A-pose, facing forward.
+Stylized 3D game character, an extremely tall and very slender village tailor, body shaped like a sewing needle, height about four times the width. No hat or cap: hair pulled into a high bun pierced with long pins; a curtain of hanging threads falls from the bun and covers the face. Narrow tunic and a short work apron ending above the knee, thin legs visible, in ash blue and dirty white. Skeins of thread and rolls of cloth piled unevenly on both shoulders, sewing needles pinned along a chest strap. Arms of normal length, fingers twice normal length and thin, each tipped with a brass thimble. Upright posture, head level. Full body, A-pose, facing forward.
 ```
 Değirmenci:
 ```
-Stylized 3D game character, a huge broad village miller with a round body shaped like a millstone, height about one and a half times the width, short thick legs. Enormous hands, about twice normal size, palms white with flour. Layered heavy undyed hemp-cloth clothes tied with rope belts, everything dusted with fine flour. Head wrapped in thick wool cloth, the face hidden under a crust of flour dust with narrow squinting eye slits in shadow. Muted beige and grey. Full body, A-pose, facing forward, hands empty.
+Stylized 3D game character, a huge broad village miller with a round body shaped like a millstone, height about one and a half times the width, short thick legs. Enormous hands, about twice normal size, palms white with flour. Layered heavy undyed hemp-cloth clothes tied with rope belts, everything caked with wet grey dough-like flour as if it had been under water for years. Bare head, hair covered only by a simple kerchief; heavy-lidded naturally squinting eyes, face crusted with grey flour paste. No apron. Muted wet grey and beige. Full body, A-pose, facing forward, hands empty.
 ```
 Bekçi:
 ```
-Stylized 3D game character, a tall village night watchman in a stiff wide shepherd's felt cloak that flares from narrow shoulders into a broad triangle ending at the knees, height about two and a half times the base width. Dark brown matte felt. Tall felt cap pulled low and a high collar, face lost in deep shadow. Legs in wrapped felt leggings visible below the cloak. Full body, A-pose, facing forward, hands empty.
+Stylized 3D game character, a tall village night watchman in a stiff wide shepherd's felt cloak with pronounced squared shoulder points, flaring into a broad triangle ending at the knees, height about two and a half times the base width. Dark brown matte felt. Low round brimless felt cap and a high collar, face in shadow. Holds a long wooden pole with a lantern hanging from its top, above the head. Legs in wrapped felt leggings visible below the cloak. Full body, A-pose, facing forward, hands empty.
 ```
 Abla:
 ```

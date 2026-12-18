@@ -60,7 +60,7 @@ Düşman yok. Öğretilenler: yürüme, koşma, zıplama, tutunma, itme, eğilme
 | 1:30–2:40 | Batık çit, sığ su | N | Çınar durur, çanı kulağına götürür (beden dili ipucu). Oyuncu çan tuşunu basılı tutar, bez açılır; dokunur, çan çalar. 2 sn sonra sağdan cevap; o yöndeki suda halkalar. | Zorunlu çalış 1 | B2 |
 | 2:40–3:30 | Yarı gömülü evler | B | Zıplama ve otomatik tutunma: devrilmiş baca, çatı kenarı. Düşme ölümü yok (yükseklik < 2,5 Ç). | — | |
 | 3:30–4:30 | Bir avlu | B | Devrilmiş kapıyı itip çamurdan geçit yapmak (tek eşya, Ö46). Eşikte iki çift çizme. | — | B3 |
-| 4:30–5:30 | Büyük ev, pencereler | G (zararsız) | İlk tehlike sezgisi (oynanışın 3. dakikasından sonra, Ö13): Çınar pencerelerin önünden geçerken arkada dev bir gölge geçer: uzun, ince, parmakları önünde yoklayan (Terzi; Bölüm 2'de tanınacak). Çınar donar (kontrol 2 sn alınır). Gölge gider. | — | Kontrol alma 1/5 |
+| 4:30–5:30 | Büyük ev, pencereler | G (zararsız) | İlk tehlike sezgisi (oynanışın 3. dakikasından sonra, Ö13): Çınar pencerelerin önünden geçerken arkada dev bir gölge geçer: uzun, ince, kısa ve sık adımlarla süzülen, kolunda bir kumaş çilesi taşıyan (Terzi; Bölüm 2'de tanınacak). Kollar öne uzanmaz, el yordamıyla aramaz. Çınar donar (kontrol 2 sn alınır). Gölge gider. | — | Kontrol alma 1/5 |
 | 5:30–6:30 | Çatal: iki sokak | B | Bez açılır, çalınır; cevap soldan. Sağ yol 2 sn içinde çıkmaz olduğunu belli eder (Ö60). Bölümün tek derinliğe zıplaması burada (Ö6). | Zorunlu çalış 2 | |
 | 6:30–7:30 | Sokağın girişi | N | Duvarda tebeşir çizimi. İlk gerili ip görünür; Çınar'ın omzu değince hafifçe sallanır (Bölüm 2'nin habercisi). Son çalış: cevap aşağıdan, sokağın içinden. | Zorunlu çalış 3 | B4, S2 (2. kez) |
 
@@ -70,7 +70,7 @@ Yeni duyu: titreşim. Yeni çan kullanımı: çan tehlikeyi çağırır. Dört a
 
 | Dakika | Yer | Kip | Ne olur | Çan | İpucu |
 | --- | --- | --- | --- | --- | --- |
-| 0:00–0:45 | Sokak başı, yüksek bir sundurma | G (uzaktan tanıtım, ≤45 sn) | Aşağıda, erişilemez bir avluda Terzi (≥3 sn siluet, Ö36): uzun ince beden, parmakları iplerde. Bir kedi ipe atlar, ip titrer; Terzi başını çevirir, iki parmağıyla ipi yoklar, kediyi ipten alıp uzağa bırakır. | — | |
+| 0:00–0:45 | Sokak başı, yüksek bir sundurma | G (uzaktan tanıtım, ≤45 sn) | Aşağıda, erişilemez bir avluda Terzi (≥3 sn siluet, Ö36): uzun ince beden, gözü elindeki işte, parmak uçları gergin bir ipin üstünde. Bir kedi ipe atlar, ip titrer; Terzi başını çevirir, parmak ucunu ipe bastırıp dinler, kediyi ipten alıp uzağa bırakır. | — | |
 | 0:45–2:30 | İplerin altındaki dar avlu | S (kural odası) | Kural öğretilir: iplerin altından eğilerek geçmek güvenli, ipe değmek tehlikeli. Terzi başka uçta. Oyuncu ipe değerse Terzi başını çevirir; ikinci titreşim gelmezse geri döner (≥1 kaçış şansı). | — | |
 | 2:30–3:00 | Kapalı bir kiler | N | Güvenli alan. | — | |
 | 3:00–4:30 | Çamaşırlı sokak | S + B (sınav 1) | Yol iplerle kesilmiş. Bir sandığı ipten uzağa itip üstünden geçmek. | — | |

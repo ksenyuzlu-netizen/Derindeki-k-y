@@ -11,7 +11,7 @@ Ses olayları kısa adla yazıldı; ayrıntısı `docs/SES.md`'de.
 
 - Kadrajın en parlak noktası yol ya da kullanılacak nesnedir; ikinci en parlak ≤%60, süs ışığı ≤2 (Ö89). Sahneleşmiş anlarda en parlak nokta ipucudur (Ö70).
 - Üç vurgu rengi (Ö91): **fener turuncu** `#E8842A` yalnız Bekçi'nin feneri; **güvenli yol gümüş-mavi** `#A9BDCF` (ay ışığı, kuru zemin, doğru kapı); **Çınar**: yelek çam yeşili `#2F5A3C` (doygunluk ~%55, `docs/MODELLER.md` ile aynı), çan ipi kırmızı `#B3392D`. S4, S5, S11'deki ipler aynı kırmızı ailedendir; yeşil yelek üstünde zıt renk olarak öne çıkar.
-- Uzak ışık (S2) ve finaldeki kadının feneri **soluk sıcak beyaz** `#EADCBF`. Turuncu değildir, vurgu rengi sayılmaz, hep küçüktür.
+- Uzak ışık (S2) ve finaldeki kadının feneri **soluk sıcak beyaz** `#EADCBF`. Turuncu değildir, vurgu rengi sayılmaz, hep küçüktür. Elde taşınan bir fener gibi hafifçe sallanır; kule ya da işaret ışığı gibi sabit durmaz (finaldeki kadının feneriyle bağlanır).
 - Ortam doygunluğu ≤%25. Oynanıştaki en koyu ton `#161819` (≥%8, Ö92). Saf siyah yalnız ön plan siluetinde ve devlerin siluetinde.
 - **Sis:** oynanış düzleminde yok (Ö94). Yalnız arka plan katmanı %40–60 soluklaşır; sis katmanla yapılır, hacimli sis yok.
 - Kadrajda gölge atan ışık 1 (Ö99); öteki gölgeler leke. Çınar'ın ve tutunulacak her şeyin altında gölge lekesi (Ö96).
@@ -94,7 +94,7 @@ Açılış (SH-1.1) ve kapanış (SH-5.7) bu beşe dahil değil; ikisinde kontro
 ### SH-2.2 Terzi'nin giysisi (4:30–5:30, köşe) — S3, insan anı
 - **Süre/K:** 5–10 sn (Ö38); K alınmaz.
 - **Kamera:** Dükkân kesit kadrajda; Çınar kumaş yığınının ardında. Çınar saklandıkça kamera sabit (≥3 sn).
-- **Işık:** En parlak: Terzi'nin havada tuttuğu çocuk yeleği, Çınar kırmızısı ve aynı kesim. Asılı öteki giysiler soluk gri.
+- **Işık:** En parlak: Terzi'nin havada tuttuğu çocuk yeleği, çam yeşili, Çınar'ınkiyle aynı kesim ve motif. Asılı öteki giysiler soluk gri.
 - **Ses:** dikiş-çekme, kumaş-hışırtı, dev-nefes-terzi (yavaş). Müzik yok.
 - **Söyler:** Terzi kalanlar için hâlâ dikiyor; yelek Çınar'ın boyunda.
 - **Test:** "Terzi'nin tuttuğu giysi neye benziyor?" → "Çınar'ın yeleğine."
