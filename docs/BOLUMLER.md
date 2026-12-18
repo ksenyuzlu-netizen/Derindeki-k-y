@@ -77,7 +77,7 @@ Yeni duyu: titreşim. Yeni çan kullanımı: çan tehlikeyi çağırır. Dört a
 | 4:30–5:30 | Terzi dükkânı (iç) | B (sınav 2) | Çanın yeni kullanımı burada öğretilir (Ö48): Bezi açıp gerili ipin yanında çalmak, Terzi'yi o ipin ucuna çeker; Çınar diğer kapıdan geçer. Önce Terzi uzaktayken baskısız denenir. | Zorunlu çalış 4 | S3 (köşede) |
 | 5:30–6:00 | Dükkânın çatı arası | N | Güvenli alan; uzak ışık yukarıda. | — | S2 (3. kez) |
 | 6:00–7:00 | Köprü gibi gerili kumaş şeritler | K (kovalamaca 1, 25 sn) | Çınar kumaşın üstünden geçmek zorunda; titreşim Terzi'yi hemen getirir. Kovalamacanın ilk saniyesinde kayıt noktası. Doğru yol ışıklı bir pencere. | — | |
-| 7:00–8:30 | Arka sokaklar | S + B (sınav 3) | İki çalış gerekir: ilki Terzi'yi sola çeker, ikincisi cevapla doğru kapıyı gösterir. Bezi açık bırakıp koşan oyuncu çanı çınlatır (bedel öğrenilir). | Zorunlu çalış 5 ve 6 | |
+| 7:00–8:30 | Arka sokaklar | S + B (sınav 3) | İki çalış gerekir: ilki Terzi'yi sola çeker, ikincisi cevapla doğru kapıyı gösterir. | Zorunlu çalış 5 ve 6 | |
 | 8:30–9:00 | Su kenarı | N | Kopuk ipler, tek kırmızı ip. | — | S4 (köşede) |
 | 9:00–10:00 | Sokağın sonu, iplerle örülü kemer | K (doruk, kovalamaca 2, 35 sn) | Terzi iplerin hepsini birden çeker; sokak sallanır. Çınar kemerin altından değirmen arkına kayar. Ortada (20. sn) kayıt noktası. | Zorunlu çalış 7 (kaçış başında, Terzi'yi ters yöne çekmek) | Kontrol alma 2/5 (kayış, 2 sn) |
 
@@ -88,14 +88,14 @@ Yeni duyu: duyma. Yeni çan kullanımı: taş dönerken güvenle çalmak. Oyunun
 | Dakika | Yer | Kip | Ne olur | Çan | İpucu |
 | --- | --- | --- | --- | --- | --- |
 | 0:00–0:40 | Değirmen arkı, dışarıdan | G (uzaktan tanıtım) | Pencereden Değirmenci görünür: yuvarlak, iri. Taş durur; bir sıçan tahtada koşar; Değirmenci iri elini kulağına götürür, döner, sıçanı avucuyla örter. Taş yeniden döner. | — | |
-| 0:40–2:30 | Un ambarı | S (kural odası) | Taş döngüsü: 12 sn döner, 8 sn durur; durmadan 1,5 sn önce gıcırtı (Ö25). Taş dönerken koşmak güvenli; durunca yürümek bile riskli (3 m). | — | |
+| 0:40–2:30 | Un ambarı | S (kural odası) | Taş döngüsü: 12 sn döner, 8 sn durur; durmadan 1,5 sn önce gıcırtı (Ö25). Taş dönerken koşmak güvenli; durunca yürümek bile riskli (3 m). Bezi açık bırakıp koşmanın bedeli burada öğrenilir: çan çınlar, Değirmenci 9 m'den duyar. | — | |
 | 2:30–3:00 | Merdiven altı | N | Güvenli alan. | — | |
 | 3:00–4:30 | Çark odası | B (sınav 1) | Su kapağını açıp taşı çalıştırmak: döngü yerine oyuncunun kurduğu bir gürültü penceresi (15 sn). | — | |
 | 4:30–6:00 | Çuvallar arası | S + B (sınav 2) | Çanın yeni kullanımı: taş dönerken çalınan çanı Değirmenci duymaz, ama abla cevap verir. Önce baskısız, sonra Değirmenci yakınken (Ö48). | Zorunlu çalış 8 ve 9 | |
 | 6:00–6:30 | Duvar dibi | N | Güvenli alan. Çivi sırası. | — | S5 (köşede) |
 | 6:30–8:00 | Üst kat kirişleri | S + B (sınav 3) | Kirişlerde derinlik kilitli (Ö4). Taş durunca kirişte düşmek 12 m'den duyulur; Çınar taş durmadan önce bir sığınağa varmalı. | Zorunlu çalış 10 (durmuş taşta, bilerek: Değirmenci'yi aşağı çekmek) | |
 | 8:00–8:40 | Değirmenci'nin köşesi | N + insan anı | Değirmenci tek başına unu suya serper. Çınar gizli izler. | — | S6 (zorunlu) |
-| 8:40–9:20 | Çark odası, çıkış | K (kovalamaca 1, müziksiz, 30 sn) | Taşın mili kırılır, taş durur; tam sessizlik. Değirmenci her sesi duyar. Kovalamaca yalnız ayak ve nefes sesiyle (Ö88). | — | |
+| 8:40–9:20 | Çark odası, çıkış | K (kovalamaca 1, müziksiz, 30 sn) | Taşın mili kırılır, taş durur; tam sessizlik. Değirmenci her sesi duyar. Kovalamaca müziksiz: yalnız Çınar'ın ayak ve nefes sesi ile Değirmenci'nin adımları (Ö88). | — | |
 | 9:20–11:00 | Değirmenin altı, su kanalları | K (doruk, kovalamaca 2, 40 sn) | Taş durmuş olsa da dış su çarkı döner; çarkın gürültüsü taşınki gibi duymayı keser (aynı kural, Ö30). Çınar çarkın kepçelerine tutunup yukarı taşınır. Değirmenci elleriyle çarkı durdurmaya çalışır. Ortada kayıt noktası. Çınar meydanın kuyusuna çıkar. | Zorunlu çalış 11 (doruk başında, dış çark dönerken) | Kontrol alma 3/5 (çarkın tepesinde 3 sn) |
 
 ## Bölüm 4: Bekçinin Gecesi (10–13 dk) — Yalnızlık

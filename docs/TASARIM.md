@@ -46,7 +46,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Zıplama yönü yardımı | Hedefe yatay uzaklık 0,3 Ç'den kısaysa yön hedefe döner | Ö5 |
 | İtme-çekme | Hafif eşyada hız %70, ağırda %40; tek itme en fazla 6 sn | Ö9 |
 | Çamur | Diz boyu: hız %60, zıplama %50. Bel boyu: zıplama yok, hız %40 | Ö10 |
-| Düşme | 2,5 Ç'den yüksekten düşüş ölüm; 1,5–2,5 Ç arası 0,4 sn sendeleme | Gri kutuda ayarlanacak |
+| Düşme | 2,5 Ç'den yüksekten düşüş ölüm; 1,5–2,5 Ç arası 0,4 sn sendeleme. 1,5 Ç ve üstü düşüş "düşme" sesi sayılır (Değirmenci 12 m, Bekçi 6 m'den duyar) | Gri kutuda ayarlanacak |
 
 ### 2.3 Derinlik
 
