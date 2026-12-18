@@ -198,3 +198,5 @@ Birim fiyatlar 12 raporundan, denetimde doğrulandı: denetim 1, model + 2K doku
 5. **Bekçi'nin feneri** sopanın ucunda, ama S8'de ipe bağlanıp kuyuya sarkıtılıyor. Fener sopadan ayrılabilir parça olarak planlandı.
 6. **Bekçi'nin huzursuz hareketi (09-7: feneri yüzüne tutar)** ile Ö37 (yüz örtülü) çatışabilir. Bu belgede yüz, börk ve yaka gölgesinde kalacak biçimde çözüldü.
 7. **Hayvanlar:** BOLUMLER'de kedi, sıçan, baykuş ve kuş var; HİKAYE ve TASARIM'da yok. PLAN "basit şekillerden karakter koyma" dediği için modelleri buraya eklendi (4 model, 106 kredi tek deneme).
+
+**Çözüm (18 Aralık 2026, ana oturum):** 1: Set'te devler parça parça çoğalır, son parçada üçü birden (TASARIM 5.5, BOLUMLER). 2: Terzi'nin kısa, sık adımlı yürüyüşü kodla yapılır (TASARIM 5.2). 4: gölge Terzi'nin. 3, 5, 6, 7 bu belgedeki gibi kalır.

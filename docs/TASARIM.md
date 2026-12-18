@@ -94,6 +94,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 - Oyuncu oynarken kesme yok; oda değişimi 0,8–1,2 sn kayışla (Ö17).
 - Kontrolün alındığı an bütün oyunda en fazla 5 kez, her biri en fazla 3 sn (Ö19). Bu beş an `docs/SAHNELER.md` içinde listelenir.
 - Kovalamacada kamera Çınar'ı ve kovalayanı birlikte gösterir (Ö59).
+- Çınar durunca ya da saklanınca kamera izlemeyi bırakır ve sabitlenir. Zorunlu yoldaki sır ipucu karelerinde kamera en az 3 sn sabit kalır (Ö70).
 - Düşman kadraja girmeden en az 2 sn önce ses, gölge ya da ışıkla haber verilir (Ö58).
 
 ## 5. Düşmanlar
@@ -132,7 +133,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Düşme, eşya devirme | 12 m |
 | Bezsiz çan | Bütün oda (en az 20 m) |
 
-- Taş dönerken bütün duyma mesafeleri 0 m (Ö25). Taş durmadan 1,5 sn önce yavaşlama gıcırtısı duyulur.
+- Taş ya da dış su çarkı dönerken bütün duyma mesafeleri 0 m (Ö25). Taş ya da çark durmadan 1,5 sn önce yavaşlama gıcırtısı duyulur.
 - Görüşü zayıftır: yalnız önündeki 2 m'lik alanı görür. Un tozu yüzünden gözlerini kısar (beden dili).
 - Kuşkuda elini kulağına götürür (Ö20).
 

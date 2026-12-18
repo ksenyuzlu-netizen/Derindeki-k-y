@@ -25,7 +25,7 @@ Kural: en az 10 ipucu, her bölümde en az 2, zorunlu yolda en fazla 3 (Ö65). *
 | No | Bölüm | İpucu | Yer | Ne ima eder |
 | --- | --- | --- | --- | --- |
 | S1 | 1 | Çamurda devlerin ve kuşların izleri kalır; Çınar'ın ayak izleri hemen suyla dolup kaybolur. | K (yan yol) | Çınar bu dünyaya ait değil. |
-| S2 | 1 | Yukarıda, gölün kıyısında uzak, titrek bir fener ışığı görünür ve kaybolur (her bölümde en az 2 kez, Ö74). | Z (açılış) | Yukarıda biri var. |
+| S2 | 1 | Yukarıda, gölün kıyısında uzak, titrek, soluk beyaz bir ışık görünür ve kaybolur (her bölümde en az 2 kez, Ö74; yerleri `docs/SAHNELER.md` içindeki tabloda). Turuncu değildir; turuncu yalnız Bekçi'nin feneri. | Z (açılış) | Yukarıda biri var. |
 | S3 | 2 | Terzi'nin dükkânında, ipe asılı onlarca giysi arasında Çınar'ın yeleğinin aynısı, çocuk boyunda ve yeni dikilmiş. Terzi onu havada, olmayan bir çocuğun omzuna tutar (insan anı). | K | Terzi, kalanların giysisini hâlâ dikiyor; Çınar da kalanlardan. |
 | S4 | 2 | Sokağın sonunda, sudan çıkan ipler yukarı doğru gerili; hepsi kopuk. Yalnız biri kırmızı ve kopmamış, yukarıya kadar uzanıyor. | K | Ablanın çanı ile Çınar arasındaki bağ. |
 | S5 | 3 | Değirmen duvarında bir sıra çivi: çoğu boş (gidenler), bazılarında keçi çanı asılı (kalanlar). Bir çivide yalnız kırmızı bir ip parçası var, çanı yok. | K | Çınar'ın yeri kalanların arasında. |
@@ -42,7 +42,7 @@ Zorunlu yolda olanlar S2, S6, S7, S10 → 4. Ö65'e göre en fazla 3 olmalı: **
 
 | No | Dakika | An |
 | --- | --- | --- |
-| B1 | 0:00–0:40 | Açılış: Çınar kıyıda, çanını göğsüne bastırır; aşağıdan gelen çan sesine aynı ezgiyle karşılık verir. |
+| B1 | 0:00–0:40 | Açılış: Çınar kıyıda, çanını göğsüne bastırır; bezi aralayıp aşağıdan gelen çan sesine yalnız 2 notayla karşılık verir ve geri sarar (zorunlu çalışlara sayılmaz; ezginin tamamı ilk kez finalde, Ö86). |
 | B2 | 1:30–2:40 | İlk çalış ve ilk cevap (ilk 3 dk, Ö68). |
 | B3 | 3:30–4:30 | Bir evin eşiğinde iki çift çizme: biri Çınar'ın boyunda, biri daha büyük. Oyuncu yanlarında durursa Çınar kendiliğinden büyüğün yanına çömelir (beden dili; kontrol alınmaz). |
 | B4 | 6:30–7:30 | Bir duvarda tebeşirle çizilmiş iki çocuk, ikisinin boynunda çan (yazı yok, yalnız çizim). |
@@ -75,7 +75,7 @@ Yeni duyu: titreşim. Yeni çan kullanımı: çan tehlikeyi çağırır. Dört a
 | 2:30–3:00 | Kapalı bir kiler | N | Güvenli alan. | — | |
 | 3:00–4:30 | Çamaşırlı sokak | S + B (sınav 1) | Yol iplerle kesilmiş. Bir sandığı ipten uzağa itip üstünden geçmek. | — | |
 | 4:30–5:30 | Terzi dükkânı (iç) | B (sınav 2) | Çanın yeni kullanımı burada öğretilir (Ö48): Bezi açıp gerili ipin yanında çalmak, Terzi'yi o ipin ucuna çeker; Çınar diğer kapıdan geçer. Önce Terzi uzaktayken baskısız denenir. | Zorunlu çalış 4 | S3 (köşede) |
-| 5:30–6:00 | Dükkânın çatı arası | N | Güvenli alan; uzak fener ışığı yukarıda. | — | S2 (3. kez) |
+| 5:30–6:00 | Dükkânın çatı arası | N | Güvenli alan; uzak ışık yukarıda. | — | S2 (3. kez) |
 | 6:00–7:00 | Köprü gibi gerili kumaş şeritler | K (kovalamaca 1, 25 sn) | Çınar kumaşın üstünden geçmek zorunda; titreşim Terzi'yi hemen getirir. Kovalamacanın ilk saniyesinde kayıt noktası. Doğru yol ışıklı bir pencere. | — | |
 | 7:00–8:30 | Arka sokaklar | S + B (sınav 3) | İki çalış gerekir: ilki Terzi'yi sola çeker, ikincisi cevapla doğru kapıyı gösterir. Bezi açık bırakıp koşan oyuncu çanı çınlatır (bedel öğrenilir). | Zorunlu çalış 5 ve 6 | |
 | 8:30–9:00 | Su kenarı | N | Kopuk ipler, tek kırmızı ip. | — | S4 (köşede) |
@@ -95,8 +95,8 @@ Yeni duyu: duyma. Yeni çan kullanımı: taş dönerken güvenle çalmak. Oyunun
 | 6:00–6:30 | Duvar dibi | N | Güvenli alan. Çivi sırası. | — | S5 (köşede) |
 | 6:30–8:00 | Üst kat kirişleri | S + B (sınav 3) | Kirişlerde derinlik kilitli (Ö4). Taş durunca kirişte düşmek 12 m'den duyulur; Çınar taş durmadan önce bir sığınağa varmalı. | Zorunlu çalış 10 (durmuş taşta, bilerek: Değirmenci'yi aşağı çekmek) | |
 | 8:00–8:40 | Değirmenci'nin köşesi | N + insan anı | Değirmenci tek başına unu suya serper. Çınar gizli izler. | — | S6 (zorunlu) |
-| 8:40–9:20 | Çark odası, çıkış | K (kovalamaca 1, müziksiz, 30 sn) | Taş kırılır ve durur; tam sessizlik. Değirmenci her sesi duyar. Kovalamaca yalnız ayak ve nefes sesiyle (Ö88). | — | |
-| 9:20–11:00 | Değirmenin altı, su kanalları | K (doruk, kovalamaca 2, 40 sn) | Çınar çarkın kepçelerine tutunup yukarı taşınır. Değirmenci elleriyle çarkı durdurmaya çalışır. Ortada kayıt noktası. Çınar meydanın kuyusuna çıkar. | Zorunlu çalış 11 (doruk başında, taş yeniden dönerken) | Kontrol alma 3/5 (çarkın tepesinde 3 sn) |
+| 8:40–9:20 | Çark odası, çıkış | K (kovalamaca 1, müziksiz, 30 sn) | Taşın mili kırılır, taş durur; tam sessizlik. Değirmenci her sesi duyar. Kovalamaca yalnız ayak ve nefes sesiyle (Ö88). | — | |
+| 9:20–11:00 | Değirmenin altı, su kanalları | K (doruk, kovalamaca 2, 40 sn) | Taş durmuş olsa da dış su çarkı döner; çarkın gürültüsü taşınki gibi duymayı keser (aynı kural, Ö30). Çınar çarkın kepçelerine tutunup yukarı taşınır. Değirmenci elleriyle çarkı durdurmaya çalışır. Ortada kayıt noktası. Çınar meydanın kuyusuna çıkar. | Zorunlu çalış 11 (doruk başında, dış çark dönerken) | Kontrol alma 3/5 (çarkın tepesinde 3 sn) |
 
 ## Bölüm 4: Bekçinin Gecesi (10–13 dk) — Yalnızlık
 
@@ -110,7 +110,7 @@ Yeni duyu: ışık. Yeni çan kullanımı: çalıp feneri başka yöne çevirtme
 | 4:00–5:30 | Ahırlar | S + B (sınav 1) | Bir kapağı açıp ay ışığını kapatmak: yolu karanlıkta bırakmak. | — | |
 | 5:30–6:30 | Kuyu başı | N + insan anı | Bekçi feneri kuyuya sarkıtır, bekler. Çınar arkasından geçebilir ya da izleyebilir. | — | S8 (köşede) |
 | 6:30–8:00 | Meydanın ortası | S + B (sınav 2) | Çanın yeni kullanımı: meydanın bir ucunda çalınan çan Bekçi'nin fenerini o yöne çevirir; Çınar karanlık kalan taraftan geçer. Önce Bekçi uzakken (Ö48). | Zorunlu çalış 12 ve 13 | |
-| 8:00–9:00 | Su birikintileri | N | Güvenli alan; uzak fener ışığı yukarıda. | — | S9 (köşede), S2 |
+| 8:00–9:00 | Su birikintileri | N | Güvenli alan; uzak ışık yukarıda. | — | S9 (köşede), S2 |
 | 9:00–10:30 | Çan kulesinin dibi | S + B (sınav 3) | Fener, kulenin pencerelerinden dönen bir ışık gibi tarıyor; döngüyü izleyip karanlık anlarda ilerlemek. | Zorunlu çalış 14 (yönü bulmak için, Bekçi'yi de çağırarak) | |
 | 10:30–11:30 | Meydandan sete giden yol | K (doruk, kovalamaca 1, 35 sn) | Bekçi feneri yüksek tutar ve koşar. Çınar gölgeden gölgeye; ortada kayıt noktası. Yol setin dibinde biter. | — | |
 
@@ -120,14 +120,15 @@ Yeni kural yok (Ö45). Su yükselir; üç parça, her biri en fazla 40 sn, arala
 
 | Dakika | Yer | Kip | Ne olur | Çan | İpucu |
 | --- | --- | --- | --- | --- | --- |
-| 0:00–0:40 | Setin dibi | N | Duvar yükselir; üstünde onlarca su çizgisi. Uzaktan bir gürleme; su geri gelmeye başlıyor. | — | S10 (zorunlu) |
-| 0:40–1:20 | Setin dibi, iplerle bağlı iskele | K (parça 1, 40 sn) | Su yükselir. Yol, Terzi'nin iplerinden yapılmış iskele: ipe değmeden tırmanmak. Terzi aşağıda, ipleri yoklar. | — | |
-| 1:20–1:50 | Taş bir çıkıntı | N | Kayıt; nefes. | — | |
-| 1:50–2:30 | Setin içindeki su kanalları | K (parça 2, 40 sn) | Kanaldaki türbin döner ve durur (değirmen taşı gibi): Değirmenci kanalın öbür ucunda dinler. Kanalın üstünde Terzi'nin ipleri gerili; ipe değmeden, türbin dönerken koşmak. | Zorunlu çalış 15 (türbin dönerken, yönü bulmak için) | |
-| 2:30–3:00 | Bakım boşluğu | N | Kayıt; nefes. | — | |
-| 3:00–3:40 | Setin yüzü, merdivenler | K (parça 3, 40 sn, üçü birden) | Bekçi'nin feneri yukarıdan tarar; merdivenlerde Terzi'nin ipleri; aşağıda Değirmenci, türbin durunca dinler. Karanlıkta, ipe değmeden, türbinin gürültüsünde tırmanmak. Su Çınar'ın ayaklarına ulaşır. | — | |
-| 3:40–5:00 | Setin üst ucuna yakın son çıkıntı | Final (oynanış) | Yol biter; duvarın son kısmı tırmanılamaz. Su yükselir. Üç dev, çıkıntının altında suyun içinde durur, saldırmaz, Çınar'a bakar. Çınar koşmayı bırakır. Oyuncu bezi açar ve çalar; çan bu kez susmaz, uzun çalar. Kontrol burada alınır (5/5). | **Final çalışı** | |
-| 5:00–6:30 | Göl kıyısı, yukarıda | Kapanış sinematiği | Yukarıda, kıyıda yaşlı bir kadın, elinde solmuş kırmızı ipli bir çan. Uzun yıllardır çaldığı çana ilk kez aşağıdan cevap gelir. Başını kaldırır. | Çınar'ın çanı aşağıdan | S11 |
+| 0:00–1:00 | Çekilmiş göl yatağı, setin önü | N | Çınar meydandan sete doğru çamurlu düzlükte yürür. Set uzakta, karanlık bir duvar. Yukarıda uzak ışık iki kez görünüp kaybolur. | — | S2 |
+| 1:00–1:40 | Setin dibi | N | Duvar yükselir; üstünde onlarca su çizgisi. Uzaktan bir gürleme; su geri gelmeye başlıyor. | — | S10 (zorunlu) |
+| 1:40–2:20 | Setin dibi, iplerle bağlı iskele | K (parça 1, 40 sn) | Su yükselir. Yol, Terzi'nin iplerinden yapılmış iskele: ipe değmeden tırmanmak. Terzi aşağıda, ipleri yoklar. | — | |
+| 2:20–2:50 | Taş bir çıkıntı | N | Kayıt; nefes. | — | |
+| 2:50–3:30 | Setin içindeki su kanalları | K (parça 2, 40 sn) | Kanaldaki türbin döner ve durur (değirmen taşı gibi): Değirmenci kanalın öbür ucunda dinler. Kanalın üstünde Terzi'nin ipleri gerili; ipe değmeden, türbin dönerken koşmak. | Zorunlu çalış 15 (türbin dönerken, yönü bulmak için) | |
+| 3:30–4:00 | Bakım boşluğu | N | Kayıt; nefes. | — | |
+| 4:00–4:40 | Setin yüzü, merdivenler | K (parça 3, 40 sn, üçü birden) | Bekçi'nin feneri yukarıdan tarar; merdivenlerde Terzi'nin ipleri; aşağıda Değirmenci, türbin durunca dinler. Karanlıkta, ipe değmeden, türbinin gürültüsünde tırmanmak. Su Çınar'ın ayaklarına ulaşır. | — | |
+| 4:40–6:00 | Setin üst ucuna yakın son çıkıntı | Final (oynanış) | Yol biter; duvarın son kısmı tırmanılamaz. Su yükselir. Üç dev, çıkıntının altında suyun içinde durur, saldırmaz, Çınar'a bakar. Çınar koşmayı bırakır. Oyuncu bezi açar ve çalar; çan bu kez susmaz, uzun çalar. Kontrol burada 3 sn alınır (5/5), ardından kesmeden kapanış sinematiğine geçilir. | **Final çalışı** | |
+| 6:00–7:30 | Göl kıyısı, yukarıda | Kapanış sinematiği | Yukarıda, kıyıda yaşlı bir kadın, elinde solmuş kırmızı ipli bir çan. Uzun yıllardır çaldığı çana ilk kez aşağıdan cevap gelir. Başını kaldırır. | Çınar'ın çanı aşağıdan | S11 |
 
 Final kanıtları (Ö72, her biri en az 2):
 - **Aşağıda kalan Çınar:** (1) S9'daki yansımanın finalde tam görünmesi: su Çınar'ı örterken yeleği ve saçı aynı biçimde dalgalanır; (2) kapanışta cevap, suyun altından, kıyıdan değil gölün ortasından gelir.
