@@ -78,14 +78,14 @@ Kısmalar toplanmaz; en büyüğü uygulanır. Düşman sesi, Çınar'ın sesler
 
 ### 2.3 Devler
 
-Her devin 3 durum sesi (Ö78) durum değişiminden ≤0,2 sn sonra başlar (Ö20); 3 kişilik testte Bölüm 2 bitmeden ayırt edilmeli. Adımlar dev kadraja girmeden ≥2 sn önce duyulur (Ö58). Adım aralığı Terzi 0,3, Değirmenci 0,9, Bekçi 0,6 sn (Ö35). Dev sesi başka sesi kısmaz; yaklaşması K-1 ve K-3'ü tetikler. Hepsi C (+S).
+Her devin 3 durum sesi (Ö78) durum değişiminden ≤0,2 sn sonra başlar (Ö20); 3 kişilik testte Bölüm 2 bitmeden ayırt edilmeli. Adımlar dev kadraja girmeden ≥2 sn önce duyulur (Ö58). Adım aralığı Urgancı 0,3, Değirmenci 0,9, Bekçi 0,6 sn (Ö35). Dev sesi başka sesi kısmaz; yaklaşması K-1 ve K-3'ü tetikler. Hepsi C (+S).
 
 | Kimlik ve ad | Ne zaman | Ne duyulur, ne söyler | Süre | Görsel eş |
 | --- | --- | --- | --- | --- |
-| SES-TRZ-01 Terzi adımı | Her 0,3 sn | Hızlı, hafif çift tık | 0,1 sn | Uzun gölge |
-| SES-TRZ-02 Terzi sakin | 3–5 sn'de bir | Parmak uçları ipte kayar, asılı eşya şıkırdar | 1 sn | Eşyalar sallanır |
-| SES-TRZ-03 Terzi kuşku | 1. titreşim | Tek ip "tıng", burundan kesik nefes: 3 sn kıpırdama | 0,6 sn | Başını çevirir |
-| SES-TRZ-04 Terzi av | 2. titreşim | Bütün ipler vızıldar: geliyor | Av boyunca | İplerin hepsi sallanır |
+| SES-URG-01 Urgancı adımı | Her 0,3 sn | Hızlı, hafif çift tık | 0,1 sn | Uzun gölge |
+| SES-URG-02 Urgancı sakin | 3–5 sn'de bir | Parmak uçları ipte kayar, asılı eşya şıkırdar | 1 sn | Eşyalar sallanır |
+| SES-URG-03 Urgancı kuşku | 1. titreşim | Tek ip "tıng", burundan kesik nefes: 3 sn kıpırdama | 0,6 sn | Başını çevirir |
+| SES-URG-04 Urgancı av | 2. titreşim | Bütün ipler vızıldar: geliyor | Av boyunca | İplerin hepsi sallanır |
 | SES-DEĞ-01 Değirmenci adımı | Her 0,9 sn | Ağır; tahtalar iner | 0,4 sn | Tahta esner |
 | SES-DEĞ-02 Değirmenci sakin | Sürekli | Düzenli ağır nefes, elek şıkırtısı | Döngü | Un savrulur |
 | SES-DEĞ-03 Değirmenci kuşku | Ses duyunca | Nefes kesilir, 0,5 sn sessizlik, tek derin içe çekiş: dinliyor | 1 sn | Elini kulağına götürür |
@@ -95,7 +95,7 @@ Her devin 3 durum sesi (Ö78) durum değişiminden ≤0,2 sn sonra başlar (Ö20
 | SES-BKÇ-03 Bekçi kuşku | Düşme ya da çan duyunca | Halka sıkışır, kısa metal gıcırtı: bakıyor | 0,5 sn | Feneri kaldırır |
 | SES-BKÇ-04 Bekçi av | Çınar ışıkta görülünce | Halka hızla şakırdar, koşu | Av boyunca | Koni sarsılır |
 | SES-DEV-01 Yakalama | Dev Çınar'ı kavrayınca | Kumaş kavranır, kesik nefes; çığlık, kemik, kan sesi yok | ≤1 sn | El kapanır, kararma |
-| SES-GLG-01 Camdaki gölge (Terzi) | B1 4:30, gölgeden 2 sn önce | İçeriden boğuk 0,3 sn'lik adım ve tahta gıcırtısı | 6 sn | Camda geçen gölge |
+| SES-GLG-01 Camdaki gölge (Urgancı) | B1 4:30, gölgeden 2 sn önce | İçeriden boğuk 0,3 sn'lik adım ve tahta gıcırtısı | 6 sn | Camda geçen gölge |
 
 ### 2.4 İşaret, mekanizma, sahne sesleri
 
@@ -103,8 +103,8 @@ Bu sesler kısılmaz (Tutarsızlık 1).
 
 | Kimlik ve ad | Ne zaman | Oyuncuya ne söyler | Süre | Görsel eş | Üretim |
 | --- | --- | --- | --- | --- | --- |
-| SES-İP-01 İp titreşimi | Çınar ipe değince, geçince, tutununca | Terzi bunu hisseder | 0,4–1 sn; perde ip uzunluğuna göre | İp ve asılı eşya sallanır | S |
-| SES-İP-02 İp vızıltısı | Bezsiz çan gerili ipe 4 m'den yakın | Terzi oraya gelecek | 1,5 sn | İp titrer, toz döker | S |
+| SES-İP-01 İp titreşimi | Çınar ipe değince, geçince, tutununca | Urgancı bunu hisseder | 0,4–1 sn; perde ip uzunluğuna göre | İp ve asılı eşya sallanır | S |
+| SES-İP-02 İp vızıltısı | Bezsiz çan gerili ipe 4 m'den yakın | Urgancı oraya gelecek | 1,5 sn | İp titrer, toz döker | S |
 | SES-TAŞ-01 Taş dönüşü | Taş dönerken | Değirmenci duyamaz: koş, çal (oyuncu için maske değil, Tutarsızlık 2) | 12 sn döngü | Taş, un tozu | C+S |
 | SES-TAŞ-02 Gıcırtı | Taş ya da çark durmadan 1,5 sn önce | Sığınağa git | 1,5 sn, görüntüyle aynı kare | Taş yavaşlar | C |
 | SES-TAŞ-03 Durma / -04 Kalkış | Taş durunca / dönünce | Her ses duyulur / gürültü başladı | 0,5 / 1 sn | Taş durur / döner | C |
@@ -118,7 +118,7 @@ Bu sesler kısılmaz (Tutarsızlık 1).
 | SES-SU-02 Su yükselmesi | B5 parçaları ve final | Su yaklaştıkça yüksek ve tiz | Sürekli | Su çizgisi | C+S |
 | SES-SU-03 Su altı | Su başı aşınca | 2 sn'de başını çıkar; bütün sesler 400 Hz alçak geçirenden | ≤2 sn | Kabarcık | S |
 | SES-YRD-01 Yardım işareti | 60 ve 120 sn ilerleme yoksa | Buraya bak | 1 sn | Kuş havalanır, su damlar, bez kıpırdar | C |
-| SES-SAH-01 Sahne sesleri | SAHNELER'deki tek seferlikler: kedi, sıçan, baykuş, dikiş, un, makara, kepçe | Devin duyusu, insan anı | 1–10 sn | Sahnenin kendisi | C |
+| SES-SAH-01 Sahne sesleri | SAHNELER'deki tek seferlikler: kedi, sıçan, baykuş, ip bükme, un, makara, kepçe | Devin duyusu, insan anı | 1–10 sn | Sahnenin kendisi | C |
 
 ### 2.5 Ortam, ölüm, kayıt, arayüz
 
@@ -138,7 +138,7 @@ Aşağıdaki ortamlar hafif boğuk (6 kHz üstü kısık), ORT-07 açık: ikinci
 
 ### 3.1 Ne zaman çalar (Ö83)
 
-Müzik yalnız bir dev 20 m içinde ya da ekrandayken ve ezginin yazılı anlarında çalar; insan anlarında, K-6'da ve SAHNELER'de "müzik yok" yazan yerlerde çalmaz. Üst sınır: B1 12 sn (gölge vuruşu 4 + Terzi sakin katmanı 8), B2 3,5 dk, B3 3 dk, B4 2,5 dk, B5 2,5 dk. Toplam ~11,7 dk: 42 dk'lık oynayışın %28'i.
+Müzik yalnız bir dev 20 m içinde ya da ekrandayken ve ezginin yazılı anlarında çalar; insan anlarında, K-6'da ve SAHNELER'de "müzik yok" yazan yerlerde çalmaz. Üst sınır: B1 12 sn (gölge vuruşu 4 + Urgancı sakin katmanı 8), B2 3,5 dk, B3 3 dk, B4 2,5 dk, B5 2,5 dk. Toplam ~11,7 dk: 42 dk'lık oynayışın %28'i.
 
 ### 3.2 Dev katmanları (Ö84, Ö87)
 
@@ -146,7 +146,7 @@ Müzik yalnız bir dev 20 m içinde ya da ekrandayken ve ezginin yazılı anlar�
 
 | Dev | Ritim | Sakin (S) | Şüphe (Ş) | Kovalama (K) |
 | --- | --- | --- | --- | --- |
-| Terzi | Adım, 0,3 sn | Tek ipin yavaş çekilişi | İki ip arasında sürtülen yakın aralık | Çok ip, hızlı sürtme, kumaş vuruşu |
+| Urgancı | Adım, 0,3 sn | Tek ipin yavaş çekilişi | İki ip arasında sürtülen yakın aralık | Çok ip, hızlı sürtme, kumaş vuruşu |
 | Değirmenci | Taşın ya da çarkın dönüşü; K'de adım, 0,9 sn | Ark suyu, taşın alçak uğultusu | Tahta vuruşu, nefes ritmi | Ağır tahta ve çuval vuruşu |
 | Bekçi | Adım, 0,6 sn | Fener halkasının perdeli uzun gıcırtısı | Zincir şıkırtısı, kuyu yankısı | Sopa vuruşu, zincir, hızlı halka |
 
@@ -194,15 +194,15 @@ Kısmalar (1.2) kendiliğinden uygulanır. "Duruma göre": devin S/Ş/K katmanla
 | 1 | 0:40–4:30 | ORT-01 | Yok; ilk çalış ve cevap 1:30–2:40 |
 | 1 | 4:30–5:30 | ORT-01; gölgede 0,3 sn'de −18 dB, 4 sn'de döner (SH-1.4); sonra K-6: 15 sn | MZK-VUR-01 (4 sn) |
 | 1 | 5:30–6:30 | ORT-01 | Yok; çalış 2 |
-| 1 | 6:30–7:30 | ORT-01 → ORT-02 | TRZ-S uzaktan 8 sn; çalış 3 |
-| 2 | 0:00–2:30 | ORT-02 | TRZ duruma göre (kedide Ş) |
+| 1 | 6:30–7:30 | ORT-01 → ORT-02 | URG-S uzaktan 8 sn; çalış 3 |
+| 2 | 0:00–2:30 | ORT-02 | URG duruma göre (kedide Ş) |
 | 2 | 2:30–3:00 | ORT-06 kiler, K-6: 15 sn | Yok |
-| 2 | 3:00–4:30 | ORT-02 | TRZ duruma göre |
-| 2 | 4:30–5:30 | ORT-06 dükkân | TRZ duruma göre; insan anında yok |
+| 2 | 3:00–4:30 | ORT-02 | URG duruma göre |
+| 2 | 4:30–5:30 | ORT-06 atölye | URG duruma göre; insan anında yok |
 | 2 | 5:30–6:00 | ORT-06 çatı arası | MZK-EZG-2 |
-| 2 | 6:00–7:00 | ORT-02 | TRZ-K (kovalamaca 1), sonunda VUR-02 |
-| 2 | 7:00–9:00 | ORT-02, su kenarı | TRZ duruma göre; 8:30'dan sonra yok |
-| 2 | 9:00–10:00 | ORT-02 → ark suyu | TRZ-K; kaymada kesilir, ark suyu kalır |
+| 2 | 6:00–7:00 | ORT-02 | URG-K (kovalamaca 1), sonunda VUR-02 |
+| 2 | 7:00–9:00 | ORT-02, su kenarı | URG duruma göre; 8:30'dan sonra yok |
+| 2 | 9:00–10:00 | ORT-02 → ark suyu | URG-K; kaymada kesilir, ark suyu kalır |
 | 3 | 0:00–2:30 | ORT-03 + TAŞ | DEĞ duruma göre (sıçanda Ş) |
 | 3 | 2:30–3:00 | ORT-06 merdiven altı, K-6: 12 sn | Yok |
 | 3 | 3:00–6:00 | ORT-03 + TAŞ, TAŞ-05 | DEĞ duruma göre |
@@ -218,9 +218,9 @@ Kısmalar (1.2) kendiliğinden uygulanır. "Duruma göre": devin S/Ş/K katmanla
 | 4 | 9:00–10:30 | ORT-04 + FNR-02 | BKÇ duruma göre |
 | 4 | 10:30–11:30 | ORT-04 | BKÇ-K, sonunda VUR-02 |
 | 5 | 0:00–1:40 | ORT-05; 1:00'da SU-01 | Yok |
-| 5 | 1:40–2:20 | ORT-05 + SU-02 | TRZ-Ş, avda K |
+| 5 | 1:40–2:20 | ORT-05 + SU-02 | URG-Ş, avda K |
 | 5 | 2:20–2:50 | ORT-05 | Yok |
-| 5 | 2:50–3:30 | ORT-05 + SU-02 + TÜR-01 | En tehlikelinin Ş'si (Değirmenci ya da Terzi), avda K |
+| 5 | 2:50–3:30 | ORT-05 + SU-02 + TÜR-01 | En tehlikelinin Ş'si (Değirmenci ya da Urgancı), avda K |
 | 5 | 3:30–4:00 | ORT-06 bakım boşluğu, K-6: 12 sn | MZK-EZG-5 (K-6'dan sonra) |
 | 5 | 4:00–4:40 | ORT-05 + SU-02 + TÜR-01 | Üçü birden: en tehlikelinin Ş'si, avda K |
 | 5 | 4:40–6:00 | SU-02, devlerin yavaş nefesi | Kovalama müziği 4–6 sn'de söner; ÇAN-07 + MZK-EZG-TAM |
@@ -245,7 +245,7 @@ Oyun her olayı kaydeder: zaman, kimlik, başladı/bitti, konum, yol, kazanç. B
 
 1. **Ö76'ya ek (onay gerekir):** Ö76 yalnız düşman, Çınar, nefes ve kalbi kısılmaz sayıyor. Taş, çark, ip, su ve cevap oyunun kuralını taşıdığı için burada da kısılmıyor.
 2. **Taş maskesi:** 06 raporu "taş bütün sesleri bastırsın" diyor; BOLUMLER B3 4:30 taş dönerken cevabın duyulmasını istiyor. Seçim: taş yalnız Değirmenci için maske; alçak perdede, cevap üstünde duyulur.
-3. **Bölüm 2'de çınlamanın bedeli yok:** BOLUMLER B2 7:00–8:30 "bezi açık koşan çanı çınlatır (bedel öğrenilir)" diyor; TASARIM 5.2'ye göre Terzi çınlamayı hissetmez. Bedel ilk kez Bölüm 3'te (9 m) gerçek. Terzi ipe yakın çınlamayı hissetmeli ya da not Bölüm 3'e taşınmalı.
+3. **Bölüm 2'de çınlamanın bedeli yok:** BOLUMLER B2 7:00–8:30 "bezi açık koşan çanı çınlatır (bedel öğrenilir)" diyor; TASARIM 5.2'ye göre Urgancı çınlamayı hissetmez. Bedel ilk kez Bölüm 3'te (9 m) gerçek. Urgancı ipe yakın çınlamayı hissetmeli ya da not Bölüm 3'e taşınmalı.
 4. **Müziksiz kovalamaca:** BOLUMLER B3 "yalnız ayak ve nefes sesiyle" diyor; Ö76–Ö78 ve SH-3.3'e göre Değirmenci'nin adımı da duyulur. Öyle okundu.
 5. **"Düşme" sınırı yok:** TASARIM 5.3–5.4 düşmenin kaç Ç'den sayıldığını söylemiyor. Burada 1,5 Ç ve üstü.
 6. **Final ve Ö76:** SH-5.6 finalde dev seslerini indiriyor; Ö76 düşman sesini hiç kısmıyor. Tehlike olmadığı için tek istisna sayıldı.

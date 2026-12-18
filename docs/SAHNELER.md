@@ -21,7 +21,7 @@ Ses olayları kısa adla yazıldı; ayrıntısı `docs/SES.md`'de.
 | Bölüm | Ana ışık (gölge atan) | Palet | Arka plan sisi |
 | --- | --- | --- | --- |
 | 1. Çekilen Su | Alçak ay, arkadan-yandan; ıslak çatı kenarlarında parıltı | gök `#2E353C`, çamur `#4F4A40`, basılabilir çamur `#7A776C`, su `#23292D` | %50: göl yatağı, uzak kıyı |
-| 2. Terzinin Sokağı | Ay, evlerin arasından şerit şerit; iplerde kenar ışığı | duvar `#4B4845`, kumaş `#8E877B`, ip `#3A3531` | %40: dar sokak |
+| 2. Urgancının Sokağı | Ay, evlerin arasından şerit şerit; iplerde kenar ışığı | duvar `#4B4845`, kenevir `#8E877B`, ip `#3A3531` | %40: dar sokak |
 | 3. Değirmen | Çatı deliklerinden ay huzmesi; un tozu yalnız arka katmanda | un `#C9C4B8`, tahta `#5C5145`, taş `#6A6761` | %40 içeride, %50 dışarıda |
 | 4. Bekçinin Gecesi | Bekçi'nin feneri; ay bulut arkasında, gölgesiz | gece `#1B1E22`, meydan taşı `#3A3D40`, fener `#E8842A` | %60 |
 | 5. Set | Yüksekten ay, duvarı yalayarak; 3. parçada fener | beton `#6E716F`, su `#3E4A50`, gök `#3F4650` | %60: aşağıdaki köy |
@@ -32,7 +32,7 @@ Ses olayları kısa adla yazıldı; ayrıntısı `docs/SES.md`'de.
 | No | Sahne | Süre |
 | --- | --- | --- |
 | 1 | SH-1.4 Camda gölge | 2 sn |
-| 2 | SH-2.4 Terzi'nin kemeri, Çınar'ın kayması | 2 sn |
+| 2 | SH-2.4 Urgancı'nın kemeri, Çınar'ın kayması | 2 sn |
 | 3 | SH-3.4 Çarkın tepesi | 3 sn |
 | 4 | SH-4.2 Boy çentikleri | 3 sn |
 | 5 | SH-5.6 Final çalışı | 3 sn |
@@ -81,33 +81,33 @@ Açılış (SH-1.1) ve kapanış (SH-5.7) bu beşe dahil değil; ikisinde kontro
 - **Söyler:** İki çocuk, iki çan: Çınar ve ablası. İleride ipler var.
 - **Test:** "Çizimde kimler var?" → "Çınar ve kardeşi, ikisinin de çanı var."
 
-## 4. Bölüm 2: Terzinin Sokağı
+## 4. Bölüm 2: Urgancının Sokağı
 
-### SH-2.1 Terzi'nin tanıtımı (0:00–0:45) — S2
-- **Süre/K:** ~20 sn; Terzi ≥3 sn tam siluet (Ö36); K alınmaz.
+### SH-2.1 Urgancı'nın tanıtımı (0:00–0:45) — S2
+- **Süre/K:** ~20 sn; Urgancı ≥3 sn tam siluet (Ö36); K alınmaz.
 - **Kamera:** Çınar yüksek sundurmada, kadrajın sol üst üçte birinde; erişilemez avlu sağ altta. Kamera 8° aşağı bakar ve sundurma boyunca sabit kalır.
-- **Işık:** Avlunun arka duvarı aydınlık; Terzi önünde siyah siluet (fark ≥%30, Ö39). En parlak: kedinin bastığı ip. S2, damların üstünde 2 sn.
-- **Ses:** kedi-iniş, ip-titreşim, dev-kuşku-terzi (baş çevirme), dev-adım-terzi (0,3 sn aralık), kedi-bırakma.
-- **Söyler:** Terzi görmez, ipi hisseder. Zalim değil; kediyi bırakır.
-- **Test:** "Terzi kediyi nasıl buldu?" → "İp titredi."
+- **Işık:** Avlunun arka duvarı aydınlık; Urgancı önünde siyah siluet (fark ≥%30, Ö39). En parlak: kedinin bastığı ip. S2, damların üstünde 2 sn.
+- **Ses:** kedi-iniş, ip-titreşim, dev-kuşku-urganci (baş çevirme), dev-adım-urganci (0,3 sn aralık), kedi-bırakma.
+- **Söyler:** Urgancı gözünü ipten ayırmaz, ipi hisseder; geriye yürür. Zalim değil; kediyi bırakır.
+- **Test:** "Urgancı kediyi nasıl buldu?" → "İp titredi."
 
-### SH-2.2 Terzi'nin giysisi (4:30–5:30, köşe) — S3, insan anı
+### SH-2.2 Urgancı'nın çan ipleri (4:30–5:30, köşe) — S3, insan anı
 - **Süre/K:** 5–10 sn (Ö38); K alınmaz.
-- **Kamera:** Dükkân kesit kadrajda; Çınar kumaş yığınının ardında. Çınar saklandıkça kamera sabit (≥3 sn).
-- **Işık:** En parlak: Terzi'nin havada tuttuğu çocuk yeleği, çam yeşili, Çınar'ınkiyle aynı kesim ve motif. Asılı öteki giysiler soluk gri.
-- **Ses:** dikiş-çekme, kumaş-hışırtı, dev-nefes-terzi (yavaş). Müzik yok.
-- **Söyler:** Terzi kalanlar için hâlâ dikiyor; yelek Çınar'ın boyunda.
-- **Test:** "Terzi'nin tuttuğu giysi neye benziyor?" → "Çınar'ın yeleğine."
+- **Kamera:** Atölye kesit kadrajda; Çınar urgan kangallarının ardında. Çınar saklandıkça kamera sabit (≥3 sn).
+- **Işık:** En parlak: Urgancı'nın havada, bir çocuğun boynu yüksekliğinde tuttuğu yeni kırmızı çan ipi. Duvardaki öteki çan ipleri çürümüş, soluk gri.
+- **Ses:** ip-bükme, kenevir-hışırtı, dev-nefes-urganci (yavaş). Müzik yok.
+- **Söyler:** Urgancı kalanlar için hâlâ çan ipi büküyor; yeni ip Çınar'ın boyunda ve Çınar'ın ipiyle aynı kırmızı.
+- **Test:** "Urgancı'nın tuttuğu ip kimin için?" → "Çınar için / Çınar boyunda bir çocuk için."
 
 ### SH-2.3 Kovalamaca 1'in başı (6:00) — bkz. Tablo 7
 
-### SH-2.4 Terzi'nin kemeri, doruk (9:00–10:00) — Kontrol 2/5
+### SH-2.4 Urgancı'nın kemeri, doruk (9:00–10:00) — Kontrol 2/5
 - **Süre/K:** 35 sn kovalamaca; K 2 sn (Çınar'ın arka kayması).
-- **Kamera:** Çınar ve Terzi hep birlikte (Ö59). K anında kamera kaymayı yana izler, yükselmez; 2 sn içinde sallanma ≤3°. Sonda değirmen arkı kadraja girer; kontrol arkın başında döner.
-- **Işık:** En parlak: kemerin altındaki açıklık, gümüş-mavi. Terzi kemerin üstünde arka ışıklı siluet. Ark suyu mat, koyu.
+- **Kamera:** Çınar ve Urgancı hep birlikte (Ö59). K anında kamera kaymayı yana izler, yükselmez; 2 sn içinde sallanma ≤3°. Sonda değirmen arkı kadraja girer; kontrol arkın başında döner.
+- **Işık:** En parlak: kemerin altındaki açıklık, gümüş-mavi. Urgancı kemerin üstünde arka ışıklı siluet. Ark suyu mat, koyu.
 - **Ses:** Başta çan-çalış (zorunlu 7) ve ip-vızıltı; ip-çekme-toplu, sokak-sallanma, kayma-çamur. Kovalama müziği kaymada kesilir, su-ark kalır.
-- **Söyler:** Terzi'den kurtuldun; önde değirmen var.
-- **Test:** "Bölüm nasıl bitti?" → "Terzi ipleri çekti, Çınar kayıp kaçtı."
+- **Söyler:** Urgancı'dan kurtuldun; önde değirmen var.
+- **Test:** "Bölüm nasıl bitti?" → "Urgancı ipleri çekti, Çınar kayıp kaçtı."
 
 ## 5. Bölüm 3: Değirmen
 
@@ -171,7 +171,7 @@ Ortak: Kovalayan kadrajın arka kenarından ≥%10 içeride, önde %25 boşluk; 
 
 | Kimlik | An | Haber (≥2 sn önce, Ö58) | Kamera | Doğru yol | Ses |
 | --- | --- | --- | --- | --- | --- |
-| SH-2.3 | B2 6:00, 25 sn | Kumaş şerit ilk adımda titrer; Terzi başını çevirir | Kumaş köprü kadrajın ortasında; Terzi arka kenarda yükselir | Işıklı pencere, gümüş-mavi | ip-titreşim, dev-av-terzi, kovalama müziği 0,5 sn'de |
+| SH-2.3 | B2 6:00, 25 sn | Halat köprü ilk adımda titrer; Urgancı başını çevirir | Halat köprü kadrajın ortasında; Urgancı arka kenarda yükselir | Işıklı pencere, gümüş-mavi | ip-titreşim, dev-av-urganci, kovalama müziği 0,5 sn'de |
 | SH-3.3 | B3 8:40, 30 sn, müziksiz | taş-kırılma, ardından 2 sn tam sessizlik; Değirmenci elini kulağına götürür | Alçak hat, tavan kirişleri kadrajda | Kapı aralığı, gümüş-mavi | Müzik yok (Ö88); yalnız adım-çınar, nefes-çınar, dev-adım-değirmenci (0,9 sn) |
 | SH-4.4 | B4 10:30, 35 sn | Bekçi feneri kaldırır; koni 2 sn önce yolu tarar | Kamera hafif yükselir; koni ve gölge şeritleri birlikte okunur | Gölge şeritlerinin kenarında ince ay çizgisi | dev-av-bekçi, fener-gıcırtı, kovalama müziği |
 
@@ -203,7 +203,7 @@ Ortak: Her biri 40 sn, aralarında kayıt (Ö56). Kamera yalnız yukarı kayar; 
 
 | Kimlik | Dk | Dev ve kural | Kamera | Işık | Ses |
 | --- | --- | --- | --- | --- | --- |
-| SH-5.2 | 0:40 | Terzi aşağıda, iplerden iskele | İskele ortada, Terzi alt kenarda | En parlak: ipsiz basamaklar | ip-titreşim, dev-kuşku-terzi, su-yükselme |
+| SH-5.2 | 0:40 | Urgancı aşağıda, iplerden iskele | İskele ortada, Urgancı alt kenarda | En parlak: ipsiz basamaklar | ip-titreşim, dev-kuşku-urganci, su-yükselme |
 | SH-5.3 | 1:50 | Değirmenci kanalın ucunda, türbin döner-durur | Yatay kanal, iki ucu kadrajda | En parlak: türbin döndükçe açılan geçit | türbin-dönüş, türbin-gıcırtı (1,5 sn önce), çan-çalış (zorunlu 15) |
 | SH-5.4 | 3:00 | Bekçi'nin feneri yukarıdan tarar | Merdivenler ortada, koni üstten girer | Fener tek gölge atan ışık; yol karanlıkta, ince ay kenarı | fener-gıcırtı, su-ayak, dev-av-bekçi |
 
@@ -242,11 +242,11 @@ Ortak: Her biri 40 sn, aralarında kayıt (Ö56). Kamera yalnız yukarı kayar; 
 1. **B1 (açılış):** Çınar "aynı ezgiyle karşılık verir" ama çan bezle sarılı (TASARIM 3: sarılıyken ses yok). Ana ezgi de ilk kez finalde tam çalmalı (Ö86). Bu belgede: Çınar bezi aralar, yalnız 2 notayı çalar, sarar; 15 zorunlu çalışa sayılmaz.
 2. **S2 sayısı (Ö74):** BOLUMLER'de Bölüm 2'de 1, Bölüm 3'te 0, Bölüm 4'te 1, Bölüm 5'te 0 görünüş var; her bölümde ≥2 olmalı. Eksikler 8. bölümdeki tabloyla tamamlandı; BOLUMLER'e işlenmeli.
 3. **S2 rengi:** BOLUMLER "fener ışığı" diyor; Ö91'e göre turuncu yalnız Bekçi'nin feneri. Bu belgede soluk sıcak beyaz.
-4. **Camda gölge (B1 4:30):** Hangi dev olduğu yazmıyor. "Ağır adımlar", Terzi'nin 0,3 sn'lik adımıyla (Ö35) uyuşmuyor. Öneri: Terzi oranında (1:4) siluet, adım yerine uzun tahta gıcırtısı.
+4. **Camda gölge (B1 4:30):** Hangi dev olduğu yazmıyor. "Ağır adımlar", Urgancı'nın 0,3 sn'lik adımıyla (Ö35) uyuşmuyor. Öneri: Urgancı oranında (1:4) siluet, adım yerine uzun tahta gıcırtısı.
 5. **Bölüm 3:** 8:40'ta "taş kırılır ve durur"; 9:20'deki doruk "taş yeniden dönerken" diyor. Kırık taşın nasıl döndüğü belirsiz. Ayrıca dönen dış çark Değirmenci'nin duymasını da kesiyor mu, yazmıyor (Ö30).
 6. **Bölüm 5 süresi:** Tablo 6:30 dk'da bitiyor; hedef 7–10 dk (Ö41).
 7. **Final:** K ≤3 sn (Ö19), ama final çalışı, tam ezgi, suyun Çınar'ı örtmesi ve 3 sn sessizlik 3 sn'yi aşıyor. Bu belgede 3 sn'den sonra kesmesiz kapanış sinematiğine geçiliyor.
 8. **Ö70 ve TASARIM 4:** Zorunlu ipuçlarında kamera ≥3 sn sabit olmalı; TASARIM 4'te kamera hep Çınar'ı izliyor. Bu belgede Çınar durunca ya da saklanınca kamera sabitleniyor; TASARIM 4'e eklenmeli.
 9. **Çınar'ın rengi:** HIKAYE ve BOLUMLER yeleğin rengini vermiyor. Bu belgede, ipler kırmızı olduğu için Çınar kırmızısı seçildi. Kırmızı giysili küçük çocuk Inside'daki çocuğu hatırlatabilir; özgünlük denetçisi bakmalı, `MODELLER.md` ile eşitlenmeli.
 
-**Çözüm (18 Aralık 2026, ana oturum):** 1, 2, 3, 6, 7 BOLUMLER'e işlendi (açılışta 2 nota, S2 tablosu bu belgede, uzak ışık soluk beyaz, Bölüm 5 7:30 dk, finalde 3 sn sonra kesmeden kapanış). 4: gölge Terzi'nin, adım sesi yerine tahta gıcırtısı. 5: taşın mili kırılır; doruktaki gürültü dış su çarkından, aynı kural (TASARIM 5.3). 8: TASARIM 4'e eklendi. 9: yelek çam yeşili, MODELLER ile eşitlendi.
+**Çözüm (18 Aralık 2026, ana oturum):** 1, 2, 3, 6, 7 BOLUMLER'e işlendi (açılışta 2 nota, S2 tablosu bu belgede, uzak ışık soluk beyaz, Bölüm 5 7:30 dk, finalde 3 sn sonra kesmeden kapanış). 4: gölge Urgancı'nın, adım sesi yerine tahta gıcırtısı. 5: taşın mili kırılır; doruktaki gürültü dış su çarkından, aynı kural (TASARIM 5.3). 8: TASARIM 4'e eklendi. 9: yelek çam yeşili, MODELLER ile eşitlendi.

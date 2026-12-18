@@ -3,7 +3,7 @@
 | Aşama | Çıktı | Kullanıcının onayı | Durum |
 | --- | --- | --- | --- |
 | 1. Araştırma | 12 rapor ve tek kural listesi | Özeti okur | Bitti, onaylandı (18 Aralık 2026) |
-| 2. Tasarım belgesi | Hikâye, bölümler, sahneler, ses, modeller | Planı onaylar | Bitti, onay bekliyor |
+| 2. Tasarım belgesi | Hikâye, bölümler, sahneler, ses, modeller | Planı onaylar | Bitti, onaylandı (18 Aralık 2026) |
 | 3. Gri kutu | Süssüz 2 dakikalık deneme bölümü | Oynar: kontrol elinde iyi mi? | Başlamadı |
 | 4. Değirmen | 5 dakikalık, her şeyi bitmiş bölüm | Oynar: bütün oyun bu kalitede olsun mu? | Başlamadı |
 | 5. Kalan dört bölüm | Her biri ayrı oturumda, tek tek | Her bölümü bir kez oynar | Başlamadı |
@@ -84,7 +84,7 @@ Sonunda `elestirmen` ajanı ekran görüntülerini `docs/SAHNELER.md` ile karş�
 
 ## 5. Kalan dört bölüm
 
-Sıra: Çekilen Su, Terzinin Sokağı, Bekçinin Gecesi, Set. Her oturumda yalnızca bir bölüm. Değirmen'in adımları ve kalitesi örnek alınır.
+Sıra: Çekilen Su, Urgancının Sokağı, Bekçinin Gecesi, Set. Her oturumda yalnızca bir bölüm. Değirmen'in adımları ve kalitesi örnek alınır.
 
 **Bitiş şartı (her bölüm):** yeni ve eski bütün testler geçiyor, kullanıcı bölümü oynayıp onaylamış.
 

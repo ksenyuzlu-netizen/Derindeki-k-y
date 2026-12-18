@@ -2,6 +2,8 @@
 
 Dayanak: `docs/HIKAYE.md`, `docs/arastirma/denetim.md`, raporlar 01–12. Tarih: 17 Aralık 2026.
 
+> Not (18 Aralık 2026): Bölüm 2'nin devi sonradan Terzi yerine Urgancı oldu (`docs/HIKAYE.md`). Bu özetteki "Terzi" kuralları Urgancı için geçerlidir.
+
 **Bütün sayılar araştırmacıların önerisidir; Little Nightmares ekibinin sayıları değildir, iPhone'da denenip ayarlanacaktır.**
 
 - Denetimdeki tek **[desteksiz]** iddia (11: "ses bulmacası atlanamıyor") kullanılmadı. "Kontrol edilemedi" kalan kaynaklar kesin bilgi sayılmadı.

@@ -10,7 +10,7 @@ Kipler: **G** gerilim/gizlenme, **B** bulmaca, **S** saklanma, **K** kovalamaca,
 | Bölüm | Süre | Duygu | Yeni düşman duyusu | Yeni çan kullanımı | Kovalamaca | Zorunlu bezsiz çalış |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1. Çekilen Su | 6–8 dk | Merak | Yok | Çalınca abla cevap verir, yön gösterir | 0 | 3 |
-| 2. Terzinin Sokağı | 9–12 dk | Tedirginlik | Titreşim | Çan düşmanı çağırır (ipe yakın çalınırsa) | 2 | 4 |
+| 2. Urgancının Sokağı | 9–12 dk | Tedirginlik | Titreşim | Çan düşmanı çağırır (ipe yakın çalınırsa) | 2 | 4 |
 | 3. Değirmen | 10–13 dk | Gerilim | Duyma | Taşın gürültüsünde güvenli çalış | 2 | 4 |
 | 4. Bekçinin Gecesi | 10–13 dk | Yalnızlık | Işık (fener) | Çalıp feneri başka yöne çevirtmek | 1 | 3 |
 | 5. Set | 7–10 dk | Kaçış, kabulleniş | Yok (Ö45) | Yok; final çalışı | 3 parça | 1 + final |
@@ -26,7 +26,7 @@ Kural: en az 10 ipucu, her bölümde en az 2, zorunlu yolda en fazla 3 (Ö65). *
 | --- | --- | --- | --- | --- |
 | S1 | 1 | Çamurda devlerin ve kuşların izleri kalır; Çınar'ın ayak izleri hemen suyla dolup kaybolur. | K (yan yol) | Çınar bu dünyaya ait değil. |
 | S2 | 1 | Yukarıda, gölün kıyısında uzak, titrek, soluk beyaz bir ışık görünür ve kaybolur (her bölümde en az 2 kez, Ö74; yerleri `docs/SAHNELER.md` içindeki tabloda). Turuncu değildir; turuncu yalnız Bekçi'nin feneri. | Z (açılış) | Yukarıda biri var. |
-| S3 | 2 | Terzi'nin dükkânında, ipe asılı onlarca giysi arasında Çınar'ın yeleğinin aynısı, çocuk boyunda ve yeni dikilmiş. Terzi onu havada, olmayan bir çocuğun omzuna tutar (insan anı). | K | Terzi, kalanların giysisini hâlâ dikiyor; Çınar da kalanlardan. |
+| S3 | 2 | Urgancı'nın atölyesinde duvar boyunca çivilere asılı çan ipleri, her biri bir çocuğun boyun yüksekliğinde. Çoğu çürümüş; biri yeni bükülmüş ve kırmızı, Çınar'ın boyunda. Urgancı yeni ipi havada, olmayan bir çocuğun boynuna asar gibi tutar (insan anı). | K | Urgancı, kalanların çan ipini hâlâ büküyor; Çınar da kalanlardan. |
 | S4 | 2 | Sokağın sonunda, sudan çıkan ipler yukarı doğru gerili; hepsi kopuk. Yalnız biri kırmızı ve kopmamış, yukarıya kadar uzanıyor. | K | Ablanın çanı ile Çınar arasındaki bağ. |
 | S5 | 3 | Değirmen duvarında bir sıra çivi: çoğu boş (gidenler), bazılarında keçi çanı asılı (kalanlar). Bir çivide yalnız kırmızı bir ip parçası var, çanı yok. | K | Çınar'ın yeri kalanların arasında. |
 | S6 | 3 | Değirmenci, avucundaki unu suya serper ve suyun yüzüne bakar (insan anı). Un, yüzeyde değil, yukarıya doğru yükselir. | Z (doruktan önce) | Su yüzü "yukarı"; aşağıdakiler yukarıya bakıyor. |
@@ -34,6 +34,7 @@ Kural: en az 10 ipucu, her bölümde en az 2, zorunlu yolda en fazla 3 (Ö65). *
 | S8 | 4 | Bekçi kuyu başında oturur, feneri ipe bağlayıp kuyuya sarkıtır ve bekler (insan anı). Kuyunun dibinde fener değil, gökyüzü görünür. | K | "Aşağısı" aslında gölün altı; yukarısı başka bir dünya. |
 | S9 | 4 | Durgun suda Çınar'ın yansıması: saçları ve yeleği suyun içindeymiş gibi yavaşça dalgalanır; devlerin yansıması durgundur. | K | Çınar suyun altında. |
 | S10 | 5 | Set duvarında yatay su çizgileri; Çınar tırmanırken onlarcasını geçer. | Z | Yıllar geçti. |
+| S12 | 2–4 | Üç köşede (B2 su kenarı S4'ün yanı, B3 çivi duvarı S5'in yanı, B4 kuyu başı S8'in yanı) çalınan çanın cevabı yatay yön vermez, tam tepeden gelir; yukarı çıkılamaz. | K | Abla yukarıda, aşağıda değil. |
 | S11 | 5 | Finalde kıyıdaki yaşlı kadının çanı Çınar'ınkinin eşi; ipi aynı kırmızı ama solmuş. | Final | Abla yaşıyor, yıllar geçmiş (Ö71: tek eşya, iki hâl). |
 
 Zorunlu yolda olanlar S2, S6, S7, S10 → 4. Ö65'e göre en fazla 3 olmalı: **S2 açılış sinematiğinde olduğu için oynanıştan sayılmaz**; oynanışta zorunlu yolda 3 ipucu kalır.
@@ -60,26 +61,26 @@ Düşman yok. Öğretilenler: yürüme, koşma, zıplama, tutunma, itme, eğilme
 | 1:30–2:40 | Batık çit, sığ su | N | Çınar durur, çanı kulağına götürür (beden dili ipucu). Oyuncu çan tuşunu basılı tutar, bez açılır; dokunur, çan çalar. 2 sn sonra sağdan cevap; o yöndeki suda halkalar. | Zorunlu çalış 1 | B2 |
 | 2:40–3:30 | Yarı gömülü evler | B | Zıplama ve otomatik tutunma: devrilmiş baca, çatı kenarı. Düşme ölümü yok (yükseklik < 2,5 Ç). | — | |
 | 3:30–4:30 | Bir avlu | B | Devrilmiş kapıyı itip çamurdan geçit yapmak (tek eşya, Ö46). Eşikte iki çift çizme. | — | B3 |
-| 4:30–5:30 | Büyük ev, pencereler | G (zararsız) | İlk tehlike sezgisi (oynanışın 3. dakikasından sonra, Ö13): Çınar pencerelerin önünden geçerken arkada dev bir gölge geçer: uzun, ince, kısa ve sık adımlarla süzülen, kolunda bir kumaş çilesi taşıyan (Terzi; Bölüm 2'de tanınacak). Kollar öne uzanmaz, el yordamıyla aramaz. Çınar donar (kontrol 2 sn alınır). Gölge gider. | — | Kontrol alma 1/5 |
+| 4:30–5:30 | Büyük ev, pencereler | G (zararsız) | İlk tehlike sezgisi (oynanışın 3. dakikasından sonra, Ö13): Çınar pencerelerin önünden geçerken arkada dev bir gölge geçer: uzun, ince, kısa ve sık adımlarla süzülen, geriye doğru yürüyen, kolunda bir ip kangalı taşıyan (Urgancı; Bölüm 2'de tanınacak). Kollar öne uzanmaz, el yordamıyla aramaz. Çınar donar (kontrol 2 sn alınır). Gölge gider. | — | Kontrol alma 1/5 |
 | 5:30–6:30 | Çatal: iki sokak | B | Bez açılır, çalınır; cevap soldan. Sağ yol 2 sn içinde çıkmaz olduğunu belli eder (Ö60). Bölümün tek derinliğe zıplaması burada (Ö6). | Zorunlu çalış 2 | |
 | 6:30–7:30 | Sokağın girişi | N | Duvarda tebeşir çizimi. İlk gerili ip görünür; Çınar'ın omzu değince hafifçe sallanır (Bölüm 2'nin habercisi). Son çalış: cevap aşağıdan, sokağın içinden. | Zorunlu çalış 3 | B4, S2 (2. kez) |
 
-## Bölüm 2: Terzinin Sokağı (9–12 dk) — Tedirginlik
+## Bölüm 2: Urgancının Sokağı (9–12 dk) — Tedirginlik
 
 Yeni duyu: titreşim. Yeni çan kullanımı: çan tehlikeyi çağırır. Dört adım (Ö42).
 
 | Dakika | Yer | Kip | Ne olur | Çan | İpucu |
 | --- | --- | --- | --- | --- | --- |
-| 0:00–0:45 | Sokak başı, yüksek bir sundurma | G (uzaktan tanıtım, ≤45 sn) | Aşağıda, erişilemez bir avluda Terzi (≥3 sn siluet, Ö36): uzun ince beden, gözü elindeki işte, parmak uçları gergin bir ipin üstünde. Bir kedi ipe atlar, ip titrer; Terzi başını çevirir, parmak ucunu ipe bastırıp dinler, kediyi ipten alıp uzağa bırakır. | — | |
-| 0:45–2:30 | İplerin altındaki dar avlu | S (kural odası) | Kural öğretilir: iplerin altından eğilerek geçmek güvenli, ipe değmek tehlikeli. Terzi başka uçta. Oyuncu ipe değerse Terzi başını çevirir; ikinci titreşim gelmezse geri döner (≥1 kaçış şansı). | — | |
+| 0:00–0:45 | Sokak başı, yüksek bir sundurma | G (uzaktan tanıtım, ≤45 sn) | Aşağıda, erişilemez uzun bir avluda Urgancı (≥3 sn siluet, Ö36): uzun ince beden, geriye doğru yürüyerek uzun bir urgan büker, gözü elindeki ipte, parmak uçları gergin ipin üstünde. Bir kedi ipe atlar, ip titrer; Urgancı başını çevirir, parmak ucunu ipe bastırıp dinler, kediyi ipten alıp uzağa bırakır. | — | |
+| 0:45–2:30 | İplerin altındaki dar avlu | S (kural odası) | Kural öğretilir: iplerin altından eğilerek geçmek güvenli, ipe değmek tehlikeli. Urgancı başka uçta. Oyuncu ipe değerse Urgancı başını çevirir; ikinci titreşim gelmezse geri döner (≥1 kaçış şansı). | — | |
 | 2:30–3:00 | Kapalı bir kiler | N | Güvenli alan. | — | |
 | 3:00–4:30 | Çamaşırlı sokak | S + B (sınav 1) | Yol iplerle kesilmiş. Bir sandığı ipten uzağa itip üstünden geçmek. | — | |
-| 4:30–5:30 | Terzi dükkânı (iç) | B (sınav 2) | Çanın yeni kullanımı burada öğretilir (Ö48): Bezi açıp gerili ipin yanında çalmak, Terzi'yi o ipin ucuna çeker; Çınar diğer kapıdan geçer. Önce Terzi uzaktayken baskısız denenir. | Zorunlu çalış 4 | S3 (köşede) |
-| 5:30–6:00 | Dükkânın çatı arası | N | Güvenli alan; uzak ışık yukarıda. | — | S2 (3. kez) |
-| 6:00–7:00 | Köprü gibi gerili kumaş şeritler | K (kovalamaca 1, 25 sn) | Çınar kumaşın üstünden geçmek zorunda; titreşim Terzi'yi hemen getirir. Kovalamacanın ilk saniyesinde kayıt noktası. Doğru yol ışıklı bir pencere. | — | |
-| 7:00–8:30 | Arka sokaklar | S + B (sınav 3) | İki çalış gerekir: ilki Terzi'yi sola çeker, ikincisi cevapla doğru kapıyı gösterir. | Zorunlu çalış 5 ve 6 | |
+| 4:30–5:30 | Urgancı'nın atölyesi (iç) | B (sınav 2) | Çanın yeni kullanımı burada öğretilir (Ö48): Bezi açıp gerili ipin yanında çalmak, Urgancı'yı o ipin ucuna çeker; Çınar diğer kapıdan geçer. Önce Urgancı uzaktayken baskısız denenir. | Zorunlu çalış 4 | S3 (köşede) |
+| 5:30–6:00 | Atölyenin çatı arası | N | Güvenli alan; uzak ışık yukarıda. | — | S2 (3. kez) |
+| 6:00–7:00 | Avlunun üstünde gerili halat köprü | K (kovalamaca 1, 25 sn) | Çınar halatın üstünden geçmek zorunda; titreşim Urgancı'yı hemen getirir. Kovalamacanın ilk saniyesinde kayıt noktası. Doğru yol ışıklı bir pencere. | — | |
+| 7:00–8:30 | Arka sokaklar | S + B (sınav 3) | İki çalış gerekir: ilki Urgancı'yı sola çeker, ikincisi cevapla doğru kapıyı gösterir. | Zorunlu çalış 5 ve 6 | |
 | 8:30–9:00 | Su kenarı | N | Kopuk ipler, tek kırmızı ip. | — | S4 (köşede) |
-| 9:00–10:00 | Sokağın sonu, iplerle örülü kemer | K (doruk, kovalamaca 2, 35 sn) | Terzi iplerin hepsini birden çeker; sokak sallanır. Çınar kemerin altından değirmen arkına kayar. Ortada (20. sn) kayıt noktası. | Zorunlu çalış 7 (kaçış başında, Terzi'yi ters yöne çekmek) | Kontrol alma 2/5 (kayış, 2 sn) |
+| 9:00–10:00 | Sokağın sonu, iplerle örülü kemer | K (doruk, kovalamaca 2, 35 sn) | Urgancı iplerin hepsini birden çeker; sokak sallanır. Çınar kemerin altından değirmen arkına kayar. Ortada (20. sn) kayıt noktası. | Zorunlu çalış 7 (kaçış başında, Urgancı'yı ters yöne çekmek) | Kontrol alma 2/5 (kayış, 2 sn) |
 
 ## Bölüm 3: Değirmen (10–13 dk) — Gerilim
 
@@ -122,11 +123,11 @@ Yeni kural yok (Ö45). Su yükselir; üç parça, her biri en fazla 40 sn, arala
 | --- | --- | --- | --- | --- | --- |
 | 0:00–1:00 | Çekilmiş göl yatağı, setin önü | N | Çınar meydandan sete doğru çamurlu düzlükte yürür. Set uzakta, karanlık bir duvar. Yukarıda uzak ışık iki kez görünüp kaybolur. | — | S2 |
 | 1:00–1:40 | Setin dibi | N | Duvar yükselir; üstünde onlarca su çizgisi. Uzaktan bir gürleme; su geri gelmeye başlıyor. | — | S10 (zorunlu) |
-| 1:40–2:20 | Setin dibi, iplerle bağlı iskele | K (parça 1, 40 sn) | Su yükselir. Yol, Terzi'nin iplerinden yapılmış iskele: ipe değmeden tırmanmak. Terzi aşağıda, ipleri yoklar. | — | |
+| 1:40–2:20 | Setin dibi, iplerle bağlı iskele | K (parça 1, 40 sn) | Su yükselir. Yol, Urgancı'nın iplerinden yapılmış iskele: ipe değmeden tırmanmak. Urgancı aşağıda, ipleri yoklar. | — | |
 | 2:20–2:50 | Taş bir çıkıntı | N | Kayıt; nefes. | — | |
-| 2:50–3:30 | Setin içindeki su kanalları | K (parça 2, 40 sn) | Kanaldaki türbin döner ve durur (değirmen taşı gibi): Değirmenci kanalın öbür ucunda dinler. Kanalın üstünde Terzi'nin ipleri gerili; ipe değmeden, türbin dönerken koşmak. | Zorunlu çalış 15 (türbin dönerken, yönü bulmak için) | |
+| 2:50–3:30 | Setin içindeki su kanalları | K (parça 2, 40 sn) | Kanaldaki türbin döner ve durur (değirmen taşı gibi): Değirmenci kanalın öbür ucunda dinler. Kanalın üstünde Urgancı'nın ipleri gerili; ipe değmeden, türbin dönerken koşmak. | Zorunlu çalış 15 (türbin dönerken, yönü bulmak için) | |
 | 3:30–4:00 | Bakım boşluğu | N | Kayıt; nefes. | — | |
-| 4:00–4:40 | Setin yüzü, merdivenler | K (parça 3, 40 sn, üçü birden) | Bekçi'nin feneri yukarıdan tarar; merdivenlerde Terzi'nin ipleri; aşağıda Değirmenci, türbin durunca dinler. Karanlıkta, ipe değmeden, türbinin gürültüsünde tırmanmak. Su Çınar'ın ayaklarına ulaşır. | — | |
+| 4:00–4:40 | Setin yüzü, merdivenler | K (parça 3, 40 sn, üçü birden) | Bekçi'nin feneri yukarıdan tarar; merdivenlerde Urgancı'nın ipleri; aşağıda Değirmenci, türbin durunca dinler. Karanlıkta, ipe değmeden, türbinin gürültüsünde tırmanmak. Su Çınar'ın ayaklarına ulaşır. | — | |
 | 4:40–6:00 | Setin üst ucuna yakın son çıkıntı | Final (oynanış) | Yol biter; duvarın son kısmı tırmanılamaz. Su yükselir. Üç dev, çıkıntının altında suyun içinde durur, saldırmaz, Çınar'a bakar. Çınar koşmayı bırakır. Oyuncu bezi açar ve çalar; çan bu kez susmaz, uzun çalar. Kontrol burada 3 sn alınır (5/5), ardından kesmeden kapanış sinematiğine geçilir. | **Final çalışı** | |
 | 6:00–7:30 | Göl kıyısı, yukarıda | Kapanış sinematiği | Yukarıda, kıyıda yaşlı bir kadın, elinde solmuş kırmızı ipli bir çan. Uzun yıllardır çaldığı çana ilk kez aşağıdan cevap gelir. Başını kaldırır. | Çınar'ın çanı aşağıdan | S11 |
 

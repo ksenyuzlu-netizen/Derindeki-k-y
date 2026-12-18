@@ -9,7 +9,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Ölçü | Değer | Not |
 | --- | --- | --- |
 | Çınar'ın boyu (1 Ç) | 1,1 m | Hareket birimi Ç, ses birimi m; ikisi bu satırla bağlanır. |
-| Devlerin boyu | 3,4–4,2 m (3,1–3,8 Ç) | Ö18: en az 3 kat. Terzi 4,2 m, Değirmenci 3,4 m, Bekçi 3,8 m. |
+| Devlerin boyu | 3,4–4,2 m (3,1–3,8 Ç) | Ö18: en az 3 kat. Urgancı 4,2 m, Değirmenci 3,4 m, Bekçi 3,8 m. |
 | Oynanış derinliği | Oda tabanında en fazla 3 m | Kiriş, kenar, boru: derinlik kilitli (Ö4). |
 | Ekran | Yatay, 16:9 ile 19.5:9 arası | Dik tutulunca oyun durur (Ö103). |
 | Kare hızı | 60 fps hedef, 10 sn ortalaması < 50 ise 30 fps | Ö98. |
@@ -75,11 +75,12 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Bez açık, yürürken | Ses yok. |
 | Bez açık, koşarken ya da zıplarken | Çan kendiliğinden hafifçe çınlar: ses düzeyi "koşma" sayılır (9 m). Bezi açık bırakmanın bedeli budur. |
 | Çalmak | Bez açıkken Çan tuşuna dokunmak. Çalış 0,8 sn sürer; art arda çalış en az 1,5 sn arayla. |
-| Ablanın cevabı | Çalıştan 1,5–3 sn sonra, doğru yönden, boğuk bir çan sesi (Ö80). Cevap ana ezginin ilk 2 notasıdır (Ö85). |
-| Düşmana etkisi | Bezsiz çalış, o odadaki düşmanı 1 sn içinde çanın çalındığı yere döndürür (Ö27). Terzi için bkz. 5.2. |
+| Ablanın cevabı | Çalıştan 1,5–3 sn sonra, boğuk bir çan sesi (Ö80). Yatayda doğru yönden gelir ama hep yukarıdan, su yüzü tarafından duyulur (ses kaynağı Çınar'ın en az 6 m üstünde). Cevap ana ezginin ilk 2 notasıdır (Ö85). |
+| Düşmana etkisi | Bezsiz çalış, o odadaki düşmanı 1 sn içinde çanın çalındığı yere döndürür (Ö27). Urgancı için bkz. 5.2. |
 | Müzik | Çalış anında müzik susar, cevap bitene kadar (en fazla 4 sn) dönmez (Ö85). |
 
 - Cevabın gösterdiği yön: bir sonraki zorunlu geçidin yönü. Çatalda doğru kolu gösterir.
+- Sır ipucu (S12): Bölüm 2–4'te en az 3 yerde cevap yatay yön vermez, tam tepeden gelir ve oraya çıkılamaz (`docs/BOLUMLER.md`).
 - Cevabın görsel eşi: çalıştan sonra o yöndeki su birikintisinde halkalar oluşur ve yön tarafındaki bir ip, bez ya da yaprak hafifçe kıpırdar (Ö82).
 - Bölüm 1'de çan yalnız yön gösterir. Tehlike çağırması Bölüm 2'de öğretilir (Ö49).
 - Oyuncu finale kadar çanı en az 15 kez bezsiz çalmış olur; bölümler bunu zorunlu çalışlarla sağlar (Ö67).
@@ -115,13 +116,14 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Rastgelelik | Yok; her denemede aynı rota | Ö57 |
 | Sahnede kalma | Bir dev tek başına en fazla 12 dk; iki dev Bölüm 5'ten önce aynı odada buluşmaz | Ö40 |
 
-### 5.2 Terzi (Bölüm 2): görmez, iplerin titreşimini hisseder
+### 5.2 Urgancı (Bölüm 2): görmez, iplerin titreşimini hisseder
 
-- Sokak boyunca gerili ipler vardır: çamaşır ipleri, kumaş askıları, evden eve geçen bez şeritler.
-- Çınar'ın değdiği, üstünden geçtiği ya da tutunduğu ip titrer. **1** titreşimde Terzi başını o yöne çevirir (Kuşku). **3 sn** içinde **2.** titreşim gelirse oraya yürür (Av) (Ö23).
+- Sokak eski bir urgan yoludur: boyunca bükülmekte olan uzun urganlar, evden eve geçen halatlar ve çamaşır ipleri gerilidir.
+- Urgancı devriyede sokağın bir ucundan ötekine **geriye doğru yürüyerek** ip büker; gözü hep elindeki ipte, sırtı gittiği yöne dönüktür.
+- Çınar'ın değdiği, üstünden geçtiği ya da tutunduğu ip titrer. **1** titreşimde Urgancı başını o yöne çevirir (Kuşku). **3 sn** içinde **2.** titreşim gelirse oraya yürür (Av) (Ö23).
 - Yerdeki sesi ve ışığı umursamaz; gözü hep elindeki işte ve iplerdedir, Çınar'a bakmaz (oyunda "görmez" sayılır). İpe değmeyen Çınar'ı fark etmez. Kör gibi oynanmaz: el yordamıyla havayı ya da yeri aramaz, kollarını öne uzatmaz.
-- **Çan ve Terzi:** Terzi çanı kulağıyla değil, iplerle duyar. Bezsiz çan gerili bir ipe 4 m'den yakın çalınırsa ip vızıldar; bu, tek başına 2 titreşim sayılır ve Terzi oraya yürür. İpe 4 m'den uzakta çalınan çanı Terzi hissetmez. Böylece çan, Terzi'yi istenen yere çekmek için kullanılabilir.
-- Terzi parmak ucunu ipe bastırıp dinler; o ipe asılı küçük eşyalar sallanır (görsel uyarı).
+- **Çan ve Urgancı:** Urgancı çanı kulağıyla değil, iplerle duyar. Bezsiz çan gerili bir ipe 4 m'den yakın çalınırsa ip vızıldar; bu, tek başına 2 titreşim sayılır ve Urgancı oraya yürür. İpe 4 m'den uzakta çalınan çanı Urgancı hissetmez. Böylece çan, Urgancı'yı istenen yere çekmek için kullanılabilir.
+- Urgancı parmak ucunu ipe bastırıp dinler; o ipe asılı küçük eşyalar sallanır (görsel uyarı).
 - Yürüyüşü: kısa ve sık adımlarla süzülür (adım aralığı 0,3 sn, Ö35; devriyede adım boyu yaklaşık 0,36 m). Bu yürüyüş hazır animasyonla değil, kodla yapılır; ayak kayması olmasın.
 
 ### 5.3 Değirmenci (Bölüm 3): çok iyi duyar, taş dönerken duyamaz
@@ -148,7 +150,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 
 ### 5.5 Set (Bölüm 5): yükselen su ve üçü birden
 
-- Yeni kural yok (Ö45); yalnız öğrenilmiş kurallar birleşir. Hikâyedeki "hepsi birden" son parçada olur: 1. parçada Terzi, 2. parçada Değirmenci ile Terzi'nin ipleri, 3. parçada üçü birden (Bekçi'nin feneri tarar, yolda ipler var, türbinin sesi Değirmenci'yi örter ya da açar). Her dev kendi duyusunu kullanır; kurallar değişmez (Ö30).
+- Yeni kural yok (Ö45); yalnız öğrenilmiş kurallar birleşir. Hikâyedeki "hepsi birden" son parçada olur: 1. parçada Urgancı, 2. parçada Değirmenci ile Urgancı'nın ipleri, 3. parçada üçü birden (Bekçi'nin feneri tarar, yolda ipler var, türbinin sesi Değirmenci'yi örter ya da açar). Her dev kendi duyusunu kullanır; kurallar değişmez (Ö30).
 - Su, parça başına sabit hızla yükselir (her denemede aynı, Ö57). Su Çınar'ın başını 2 sn aşarsa ölüm (kararma).
 
 ## 6. Saklanma
@@ -211,7 +213,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 Özgünlük denetiminden (18 Aralık 2026) çıkan, bütün belgeler ve 3-4. aşamalar için bağlayıcı kurallar:
 
 - Hiçbir dev kör gibi el yordamıyla aramaz, kollarını öne uzatıp havayı yoklamaz (LN1 temizlikçisi).
-- Terzi'de şapka, başlık, uzun palto yok; kukla, manken, dikilmiş canlı, makara odası yok (LN2 uzun ince adam, LN3 kuklacı).
+- Urgancı'da şapka, başlık, uzun palto yok; dikiş, kukla, manken, dikilmiş canlı, makara odası yok (LN2 uzun ince adam, LN3 kuklacı).
 - Değirmenci'de bezle sarılı baş, göz yarığı, beyaz hamur rengi, önlük, mutfak eşyası yok (LN1 aşçılar, LN2 torba).
 - Bekçi'nin feneri el feneri gibi doğrultulmaz; silah ve çuval yok (LN2 avcı).
 - Limbo işaretleri yok: orman açılışı, parlayan gözlü siyah çocuk silueti, sonda iki çocuğun yüz yüze gelmesi.

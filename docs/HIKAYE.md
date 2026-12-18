@@ -1,6 +1,7 @@
 # Hikâye: Derindeki Köy
 
 Durum: kullanıcı onayladı (17 Aralık 2026).
+Değişiklik (18 Aralık 2026, kullanıcı onayı): Bölüm 2'nin devi Terzi yerine Urgancı (ip büken) oldu; özgünlük denetiminin önerisi. Ablanın cevabı yatayda doğru yönü gösterir ama hep yukarıdan, su yüzü tarafından duyulur.
 
 ## Konu
 
@@ -21,7 +22,7 @@ Yani yardım istemek her seferinde tehlikeyi de çağırır.
 | Bölüm | Yer | Düşman ve duyusu | Duygu |
 | --- | --- | --- | --- |
 | 1. Çekilen Su | Çamurlu kıyı, ilk evler | Yok; yalnızca camda geçen dev bir gölge | Merak |
-| 2. Terzinin Sokağı | İplerle örülü evler | Terzi: görmez, iplerin titreşimini hisseder | Tedirginlik |
+| 2. Urgancının Sokağı | İplerle örülü evler | Urgancı: görmez, iplerin titreşimini hisseder | Tedirginlik |
 | 3. Değirmen | Su değirmeni, dönen taşlar | Değirmenci: çok iyi duyar, taş dönerken duyamaz | Gerilim |
 | 4. Bekçinin Gecesi | Köy meydanı, kuyu | Bekçi: feneriyle görür, karanlıkta kördür | Yalnızlık |
 | 5. Set | Baraj duvarı | Yükselen su ve hepsi birden | Kaçış, kabulleniş |
