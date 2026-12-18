@@ -10,7 +10,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | --- | --- | --- |
 | Çınar'ın boyu (1 Ç) | 1,1 m | Hareket birimi Ç, ses birimi m; ikisi bu satırla bağlanır. |
 | Devlerin boyu | 3,4–4,2 m (3,1–3,8 Ç) | Ö18: en az 3 kat. Urgancı 4,2 m, Değirmenci 3,4 m, Bekçi 3,8 m. |
-| Oynanış derinliği | Oda tabanında en fazla 3 m | Kiriş, kenar, boru: derinlik kilitli (Ö4). |
+| Oynanış derinliği | Oda tabanında 6–7,8 m (oda düzeni, bkz. 13) | Kiriş, kenar, boru: derinlik kilitli (Ö4). |
 | Ekran | Yatay, 16:9 ile 19.5:9 arası | Dik tutulunca oyun durur (Ö103). |
 | Kare hızı | 60 fps hedef, 10 sn ortalaması < 50 ise 30 fps | Ö98. |
 
@@ -51,10 +51,10 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 
 ### 2.3 Derinlik
 
-- Oda tabanında çubuk yukarı-aşağı derinliğe yürütür; derinlik en fazla 3 m.
+- Oda tabanında çubuk serbestçe x-z yönünde yürütür: çubuğun ne kadar itildiği hız kademesini (sessiz, yürüme, koşma), yönü gidiş yönünü seçer; derinlikte de aynı hızlar geçerlidir. Ölü bölge dairesel (%15): küçük çapraz itişin iki bileşeni de korunur.
 - Gri kutu değişikliği (18 Aralık 2026): çubuk aşağı yalnızca derinlik demektir, eğilme değildir. Eğilme kendiliğinden olur; sessiz gitmek için çubuk az itilir.
 - Kiriş, kenar, boru ve bütün zıplama hatlarında derinlik kilitlidir. Bu yerlerde derinlik hatası yüzünden düşme sayısı testte 0 (Ö4).
-- Derinliğe doğru zıplama bölüm başına en fazla 1, yalnızca düşman yokken; kovalamacada hiç yok (Ö6).
+- Zıplayışta derinlik değişmez (Ö6 = 0): zıplarken Çınar o anki derinliğe ya da üstünde durduğu hatta kilitlenir. Kenardan yürüyerek düşerken derinlik hızı sürer.
 - Atlayışta derinlik hizalama: zıplama başlarken hedef kenar aynı hatta değilse ama 0,4 m içindeyse Çınar hedefin hattına kayar.
 
 ### 2.4 Bağlam duruşları
@@ -90,7 +90,8 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 ## 4. Kamera
 
 - Yandan bakan, perspektif kamera. Dikey görüş açısı 30°. Çınar ekran yüksekliğinin %10–14'ü (Ö18); bu, Çınar'ın derinliğinde yaklaşık 8–11 m'lik görüş yüksekliği demek.
-- Kadraj "bebek evi" gibidir: her oda önceden yerleştirilmiş bir kamera hattına sahiptir; kamera o hat üstünde Çınar'ı izler.
+- Kadraj "bebek evi" gibidir: her oda önceden yerleştirilmiş bir kamera hattına sahiptir; kamera o hat üstünde Çınar'ı izler. Kameraya yakın duvarlar kesilir (görünmez).
+- Derinlikte kamera Çınar'ı yarı hızla izler: kamZ = odanın merkezi + 17 m + 0,5 × (Çınar'ın z'si − merkez); ölü bölge ±0,6 m. Aşağı eğim odaya göre 4–5°, taş odasında 10°.
 - Çınar'ın gittiği yönde ekranın %20–25'i kadar önde durur (Ö15). Yatay ölü bölge ekranın %15'i (Ö16).
 - Atlayış, kiriş ve tutunma alanlarında kamera yandan en fazla 5° sapar, sallanma ±1° (Ö14). Atlayışta dikey kıpırdamaz, inişten 0,3–0,5 sn sonra oturur (Ö16).
 - İniş noktası ekran kenarından en az %15 içeride görünür (Ö15). İniş noktaları alt köşelerdeki başparmak alanlarına (%20) düşmez (Ö18).
@@ -138,7 +139,8 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Bezsiz çan | Bütün oda (en az 20 m) |
 
 - Taş ya da dış su çarkı dönerken bütün duyma mesafeleri 0 m (Ö25). Taş ya da çark durmadan 1,5 sn önce yavaşlama gıcırtısı duyulur.
-- Görüşü zayıftır: yalnız önündeki 2 m'lik alanı görür. Un tozu yüzünden gözlerini kısar (beden dili).
+- Görüşü zayıftır: yalnız baktığı yönde önündeki 2,25 m'yi, yanlara 1 m genişlikte görür; katılar, sandıklar ve kapalı kapılar görüşü keser. Un tozu yüzünden gözlerini kısar (beden dili).
+- Yalnız kendi odasında (taş odası; kovalamacada kaçış yolu) görür ve duyar. Dış çarkın gürültü alanında da duyamaz.
 - Kuşkuda elini kulağına götürür (Ö20).
 
 ### 5.4 Bekçi (Bölüm 4): feneriyle görür, karanlıkta kördür
@@ -223,3 +225,19 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 - Kapanıştaki yaşlı kadın hiç suya girmez ve düşman değildir.
 - Ana ezgi bestelenince Little Nightmares'ın üç ana ezgisiyle kulakla karşılaştırılır (`docs/SES.md`).
 
+
+## 13. Gri kutu: oda düzeni (Aralık 2026)
+
+Düz koridor yerine altı odalı düzen onaylandı (`docs/harita/yerlesim.json`). Yukarıdaki kurallardan farklı ya da yeni olanlar:
+
+| Konu | Kural |
+| --- | --- |
+| Odalar | O1 arkın kıyısı, O2 un ambarı, O4 çark kuyusu (üst kiriş, alt sahanlık), O3 taş odası, O5 çark odası, O6 kaçış yolu (üç kol). Oda derinliği 6–7,8 m. |
+| Geçişler | O1 → D1 → O2 → sandık, raf, asma kat → O4 → kiriş → su kolu → D3 → O2 → ark ağzı (D2) → O3 → D5 → O5 → savak kolu → O3 → savak → O6. |
+| Kollar | İki kol: su kolu (O4) ark kapağını (D2) açar; savak kolu (O5) taşı kalıcı durdurur, savak kapağını açar ve Değirmenci'yi nöbete çağırır. |
+| Değirmenci | Devriye (bekleme ve bakma yönleriyle), kuşku, arama, av, nöbet. Kol çekilince 0,2 sn kuşku, 1,6 m/sn ile nöbet yerine yürür. Yakalama yatay 1,45 m içinde, yalnız Çınar bir odanın içindeyken (kapı şeridinde değil), avın 0,7. saniyesinden sonra. |
+| Saklanma | Taş odasında dört yer: kemer (H0, sert), çuvallar (H1, sert), asılı bez (H2, yumuşak), sandıklar (H3, sert). |
+| Çanın cevabı | Cevap bir hedef noktadan gelir: o andaki ilerlemeye göre (hangi kol çekildi) bir sonraki geçit. Ses kaynağı hedefin üstünde, Çınar'dan en az 6 m yukarıda. |
+| Kovalamaca | Savak kapağından çıkınca başlar. Dev yolu izler; arada 8 m'den fazla açılırsa 3,6 m/sn, değilse 3,0 m/sn koşar. Yol sonunda dış çarkın gürültü alanına giren Çınar'ı kaybeder ve durur. Bot ortalaması ≈ 23,5 sn. |
+| Kayıt | Kayıt anahtarı `derindeki-koy-kayit-v2`; kapılar, kollar, sandıklar, taş ve çanın bezi kaydedilir. Alçak kemerde doğan Çınar eğik doğar. |
+| Tırmanma | Tırmanış, tutunurken boş olduğu denetlenen yerde biter (dar kenarlarda duvara girmez). |

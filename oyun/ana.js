@@ -26,7 +26,8 @@ let ses = null;
 let calisiyor = false;
 let son = 0;
 let birikim = 0;
-const onceki = { px: d.oyuncu.x, py: d.oyuncu.y, pz: d.oyuncu.z, ex: d.dusman.x };
+const onceki = { px: d.oyuncu.x, py: d.oyuncu.y, pz: d.oyuncu.z, ex: d.dusman.x, ez: d.dusman.z };
+const oncekiAl = () => { onceki.px = d.oyuncu.x; onceki.py = d.oyuncu.y; onceki.pz = d.oyuncu.z; onceki.ex = d.dusman.x; onceki.ez = d.dusman.z; };
 
 // kare hızı göstergesi
 const fpsEl = $('fps');
@@ -122,12 +123,12 @@ function kare(simdi) {
   let n = 0;
   const enCok = 8 * hiz;
   while (birikim >= ADIM && n < enCok) {
-    onceki.px = d.oyuncu.x; onceki.py = d.oyuncu.y; onceki.pz = d.oyuncu.z; onceki.ex = d.dusman.x;
+    oncekiAl();
     const g = bot ? bot.girdi(d) : girdi.oku();
     adim(d, g);
     if (ses) ses.isle(d);
     if (d.kayitYaz && depo) kayitYaz(depo, d.anlik);
-    if (d.olaylar.some((o) => o.tur === 'dogus')) { onceki.px = d.oyuncu.x; onceki.py = d.oyuncu.y; onceki.pz = d.oyuncu.z; onceki.ex = d.dusman.x; }
+    if (d.olaylar.some((o) => o.tur === 'dogus')) oncekiAl();
     birikim -= ADIM;
     n++;
   }

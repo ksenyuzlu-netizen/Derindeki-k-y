@@ -252,3 +252,72 @@ Oyun her olayı kaydeder: zaman, kimlik, başladı/bitti, konum, yol, kazanç. B
 7. **Camdaki gölge:** SAHNELER çözüm notu "adım yerine tahta gıcırtısı", SH-1.4 ise ikisini birden yazıyor; burada ikisi birden. SH-1.4 müzik anmıyor; bu belge 07 raporundaki 4 sn'lik vuruşu koydu.
 
 **Çözüm (18 Aralık 2026, ana oturum):** 1 ve 2 bu belgedeki gibi kabul edildi (kural sesleri kısılmaz; taş yalnız Değirmenci için maske). 3: çınlamanın bedeli Bölüm 3'ün kural odasına taşındı (BOLUMLER). 4: müziksiz kovalamacada Değirmenci'nin adımları da duyulur (BOLUMLER). 5: TASARIM 2.2'ye eklendi (1,5 Ç ve üstü). 6: finalde tehlike olmadığı için tek istisna kabul edildi. 7: bu belgedeki gibi kalır.
+
+## 7. Gri kutu sesleri (oda düzeni)
+
+Durum: gri kutu (18 Aralık 2026). Kaynak: `oyun/ses.js`. Hepsi kodla sentez (S); dışarıdan ses dosyası yok. Sayılar ilk ayardır; iPhone hoparlöründe ve kulaklıkta denenecek. SES-GRİ-* kimlikleri yalnız gri kutuda kullanılır; asıl seslerle değişecek.
+
+### 7.1 Konum ve oda kuralları
+
+- **Mesafe 3B** (x, y, z). Dinleyici Çınar'dır. 4 m'de yol düzeyi; uzaklık iki katına çıktıkça −6 dB. Dış çark: 6 m'de tam, daha dik düşer ((6/r)^1,5), 28 m dışında kapanır.
+- **Sağ-sol** yalnız x farkından: dx/10, en çok ±0,8.
+- **Derinlik:** kaynak dinleyiciden derindeyse (daha eksi z) hafif boğuk: 2,5 m derinde 9 kHz, 10 m'de 3,6 kHz üstü kısık.
+- **Uzaklık:** 12 m'den sonra tiz kısılır, 15 m ve ötesinde 1,5 kHz (Ö79).
+- **Başka oda:** kaynağın odası `odaBul(bolum, x, z)` ile bulunur (duvar ve kapı şeridinde dinleyicinin odası sayılır). Başka odadaki ses duvar arkasından gelir: 700 Hz alçak geçiren, −6 dB. Açıklığı olan komşu oda biraz daha açık: 1,8 kHz, −3 dB. Açıklıklar: O1–O2 (D1), O2–O4 (DA, D3), O1–O3 (pencere), O3–O5 (D5, pencere); O2–O3 (D2) ve O3–O6 (savak) kapak kalktıkça açılır.
+- **Ortadan gelenler:** Çınar'ın kendi sesleri, çan ve ortam konumsuzdur. Ablanın cevabı oda boğukluğu almaz (yukarıdan gelir), kendi süzgeci ve yankısı vardır.
+- **Sürekli sesler** (taş, çarklar, su, itme): konum, boğukluk ve hız en sık 0,1 sn'de bir, yumuşak (0,12 sn) güncellenir; değer belirgin değişmediyse dokunulmaz.
+
+### 7.2 Ortam
+
+| Oda | Ortam |
+| --- | --- |
+| O1 Arkın kıyısı | SES-ORT-01 (rüzgâr, su şapırtısı, ara sıra çamur kabarcığı) |
+| O2, O3, O4, O5 | SES-ORT-03 (ark suyu, ara sıra tahta gıcırtısı) |
+| O6 Su kanalları | SES-GRİ-10 |
+
+Oda değişince eski ortam 1 sn'de söner, yenisi 1 sn'de gelir. Düzey düşük (50 ms ortalaması ≈ −30 dB); dev seslerini maskelemez. Dev 10 m'den yakınken −9 dB (K-1, yumuşak); çalıştan sonra 4 sn −6 dB, 0,1 sn'de (K-4).
+
+### 7.3 Gri kutu kimlikleri
+
+| Kimlik ve ad | Olay | Ne duyulur | Süre |
+| --- | --- | --- | --- |
+| SES-GRİ-01 Kol | `kol` | Cırcır, tok oturma; savak kolu daha pes | 0,4 sn |
+| SES-GRİ-02 Kapak kalkışı | `kapi` | D2: hafif ahşap gıcırtı, üstte tık (0,75 sn). SAVAK: ağır, pes gıcırtı, zincir, boşalan su, tok oturma | ≤1 sn |
+| SES-GRİ-03 Savak kapağı gıcırtısı | `kovalamaca` (savak eşiği geçildi) | Uzun, yüksek gıcırtı: dev duydu, kovalamaca başladı. Kapaktan gelir | 1,6 sn |
+| SES-GRİ-04 İç çark | döngü `icCark` | Kanat vuruşu, çalkantı, damla; hız taşla aynı (taş durunca yalnız damla) | Sürekli |
+| SES-GRİ-05 İç çark durma | `cark-dur` | Seyrekleşen kanat vuruşları, söner | 1,8 sn |
+| SES-GRİ-06 Su akışı | döngü `su` (su kolu çekildi) | Akan su; dinleyiciye en yakın su noktasından (koldan D3'e, D3'ten dökülüp D2'ye); D3'teki dökülme daha gür | Sürekli |
+| SES-GRİ-07 Taşın kalıcı durması | `tas-dur` (kalici) | Öğütme yavaşlayarak söner, taş oturur | 2 sn |
+| SES-GRİ-08 Dev kulak verdi | `dusman-kulak` (gürültüde kaybetti) | Kısa içe çekiş kesilir, hafif soluk | 0,8 sn |
+| SES-GRİ-09 Dev koklama | `dusman-arama`, `dusman-bak` | Üç kısa çekiş, bir soluk | 0,7 sn |
+| SES-GRİ-10 Su kanalları ortamı | O6 ortamı | Akan su, çiseleme, ara sıra damla | Sürekli |
+
+### 7.4 Olay → ses (gri kutu)
+
+- `adim`: yüzeye göre çamur ÇNR-01, tahta ÇNR-02, taş ÇNR-03, su ÇNR-04, un ÇNR-05. Kademe gücü: sessiz 0,22, eğik 0,3, yürüme 0,6, koşu 1 (koşu adımının tepesi ≈ −9 dBFS). Aynı yüzeyde 4 çeşit; art arda aynısı çalmaz.
+- `zipla` ve `inis` (≥0,12 m): ÇNR-10 (0,3 sn). İniş yüzeyin adımı + tok vuruş; güç yükseklikle artar (0,35 + yükseklik × 0,5, en çok 1).
+- `tutun`, `tirman`, `tut` (sandık): ÇNR-11. `dusme`: ÇNR-12 / ÇNR-13 (kemik, çığlık yok).
+- `tas-dur`: kalıcıysa GRİ-07, değilse TAŞ-03. `tas-gicirti` TAŞ-02, `tas-basla` TAŞ-04.
+- `dusman-adim`: DEĞ-01 (avda daha gür; O6'da su sıçraması eklenir).
+- `abla-cevap`: ÇAN-05, olayın x, y, z'sinden (hedefin üstü); süre 1,8 sn, yankı da sürede biter (çalıştan ≈3,8 sn sonra).
+- `olum`: ÖLM-01 ve bütün ses 0,6 sn'de 350 Hz alçak geçirene iner; `dogus`ta 0,3 sn'de açılır.
+- Bilerek sessiz: `egil`, `kalk`, `birak`, `kayit` (SES-KYT-01), `oda` (ortam döngüde), `dogus`, `bitis`, `dusman-kayip`.
+
+### 7.5 Döngüler
+
+| Kimlik | Açık | Yer | Menzil |
+| --- | --- | --- | --- |
+| SES-TAŞ-01 | `donguler.tas` | Taş; düzey, perde ve dönüş nabzı `tas.hiz` ile (gıcırtıda yavaşlar) | 45 m |
+| SES-GRİ-04 | `donguler.icCark` | İç çark (O5); `tas.hiz` | 30 m |
+| SES-GRİ-06 | `donguler.su` | Su izinin en yakın noktası | 30 m |
+| SES-ÇRK-01 | Hep | Dış çark | 28 m |
+| SES-ÇNR-14 | `donguler.itme` | İtilen sandık; düzey hızla | — |
+| SES-ORT-01/-03, GRİ-10 | Odaya göre | Konumsuz | — |
+
+Menzile girince açılır, 3 m dışına çıkınca kapanır. Döngü kapanınca 0,08 sn'de susar (ortam 1 sn'de söner). Kalıcı duruşta döngü hemen susar, sönüşü GRİ-07 ve GRİ-05 taşır.
+
+### 7.6 Denetim ve ölçüm
+
+- Ses olay kaydı (bölüm 5) aynen: her olay bir ses ya da bilerek sessiz; aynı kimlik en çok `en` kadar; toplam ≤24; tek seferlik ses süresinde biter (≤0,15 sn geç); döngü istekten ≤0,15 sn'de susar. Ek: ortam döngüsü yazılı sönme süresi (1 sn) kadar geç susabilir; sınır yüzünden kesilen ses kesildiği anda bitmiş sayılır.
+- Zarflar sıfırdan başlar ve sıfırda biter; kaynaklar zarf bitince durur, bitince bütün bağlantılar kopar. Gürültü tamponu (4 sn) paylaşılır.
+- Ölçüm (Chromium, OfflineAudioContext): her sesin başı ve sonu sessiz, süre sonrasında kalıntı yok; en gür tek ses ÇAN-03 (tepe −2,4 dBFS); 12 ses aynı anda ve yakında: tepe −1,6 dBFS. Çıkışta sınırlayıcı var.

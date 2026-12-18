@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sunucuAc } from './sunucu.mjs';
-import { dogrula } from './ortak.mjs';
+import { dogrula, hata } from './ortak.mjs';
 
 export const ad = 'Tarayıcı ve konsol denetimi';
 
@@ -108,45 +108,61 @@ export async function calistir(rapor) {
     const kayit = await p.evaluate(() => __oyun.sesKaydi());
     dogrula(kayit.some((k) => k.id === 'SES-ÇAN-03'), 'çalış sesi kayıtta yok');
     dogrula(kayit.some((k) => k.id === 'SES-ÇAN-05'), 'ablanın cevabı kayıtta yok');
-    dogrula(kayit.some((k) => k.id === 'SES-ÇNR-03'), 'ayak sesi kayıtta yok');
+    dogrula(kayit.some((k) => /^SES-ÇNR-0[1-5]$/.test(k.id)), 'ayak sesi kayıtta yok');
     // gerçek Web Audio'da: her ses çaldı ve zamanında sustu
     const sesSorun = await p.evaluate(() => __oyun.sesDenetle());
     dogrula(sesSorun.length === 0, `ses kaydı: ${sesSorun.join('; ')}`);
     const sesSayisi = kayit.length;
 
-    // 7) tut tuşu ile sandık: kayıt noktası K2'den başla, sandığa yürü, tut + it
-    await p.evaluate(() => localStorage.setItem('derindeki-koy-kayit-v1', JSON.stringify({ surum: 1, bolum: 'deneme', kayitNo: 2, sandiklar: [{ x0: 45, y0: 0, z0: -0.45 }], kapiAcik: false, kolCekildi: false, tasDurdu: false, canBezli: true })));
+    // 7) tut tuşu ile sandık: K1'den (un ambarı) başla; sandık hemen sağda. Sağa yürü, tut + it
+    const kayit2 = { surum: 2, bolum: 'deneme', kayitNo: 1, sandiklar: [{ x0: 18, y0: 0, z0: -2.95 }, { x0: 19.0, y0: 0, z0: -4.45 }], kapilar: { D2: false, SAVAK: false }, kollar: { SU: false, SAVAK: false }, tasDurdu: false, canBezli: true };
+    await p.evaluate((k) => localStorage.setItem('derindeki-koy-kayit-v2', JSON.stringify(k)), kayit2);
     await p.close();
     p = await sayfaAc('');
     const p2 = await d(p);
-    dogrula(p2.kayitNo === 2 && Math.abs(p2.x - 41.5) < 1e-6, `kayıttan yanlış yerde başladı: ${p2.kayitNo} x=${p2.x}`);
+    dogrula(p2.kayitNo === 1 && Math.abs(p2.x - 18.4) < 1e-6, `kayıttan yanlış yerde başladı: ${p2.kayitNo} x=${p2.x}`);
     dogrula(await p.evaluate(() => !document.getElementById('yeniden').hidden), 'kayıt varken "baştan" düğmesi görünmüyor');
     await p.tap('#baslangic');
     const cdp2 = await ctx.newCDPSession(p);
     const dokun2 = (tur, noktalar) => cdp2.send('Input.dispatchTouchEvent', { type: tur, touchPoints: noktalar });
     await dokun2('touchStart', [{ x: 150, y: 260, id: 1 }]);
-    await dokun2('touchMove', [{ x: 190, y: 260, id: 1 }]);
-    await p.waitForFunction(() => __oyun.d.oyuncu.x > 44.6, null, { timeout: 8000 });
+    await dokun2('touchMove', [{ x: 175, y: 260, id: 1 }]);
+    await p.waitForFunction(() => __oyun.d.oyuncu.x > 18.68, null, { timeout: 8000 });
     const tk = await p.locator('#tus-tut').boundingBox();
-    await dokun2('touchStart', [{ x: 190, y: 260, id: 1 }, { x: tk.x + 32, y: tk.y + 32, id: 2 }]);
+    await dokun2('touchStart', [{ x: 175, y: 260, id: 1 }, { x: tk.x + 32, y: tk.y + 32, id: 2 }]);
     await p.waitForTimeout(1500);
-    const sandik = await p.evaluate(() => __oyun.d.sandiklar[0].x0);
+    const sandik = await p.evaluate(() => __oyun.d.sandiklar[1].x0);
     await foto(p, '05-itme');
     await dokun2('touchEnd', []);
-    dogrula(sandik > 45.5, `tut tuşuyla sandık itilmedi (x0=${sandik.toFixed(2)})`);
+    dogrula(sandik > 19.4, `tut tuşuyla sandık itilmedi (x0=${sandik.toFixed(2)})`);
     await p.close();
 
-    // 8) bot baştan sona (hızlı); yolda ekran görüntüleri; bitişte son ekranı
+    // 8) bot baştan sona (hızlı); her odada ekran görüntüsü; bitişte son ekranı
     p = await sayfaAc('?bot=1&hiz=6&sifirla=1');
     await p.tap('#baslangic');
-    const anlar = [[18, '06-tunel'], [24, '07-tutunma'], [30, '08-kiris'], [44, '09-sandik'], [64, '10-catal'], [80, '11-dusman'], [96, '12-saklanma'], [104, '13-kovalamaca'], [140, '14-kovalamaca-2']];
-    for (const [x, ad] of anlar) {
-      await p.waitForFunction((x) => __oyun.d.oyuncu.x >= x, x, { timeout: 30000 });
+    const anlar = [
+      ['06-camur', 'p.x >= 6'],
+      ['07-set', "p.oda === 'O1' && p.y > 1.3"],
+      ['08-sandik-it', 'p.itilen === 0'],
+      ['09-ambar', "p.oda === 'O2' && d.sandiklar[1].x0 < 17.1"],
+      ['10-asma-kat', "p.oda === 'O2' && p.y > 3.5"],
+      ['11-kuyu-kiris', "p.oda === 'O4' && p.y > 3 && p.x > 10"],
+      ['12-su-kolu', 'd.kollar.SU'],
+      ['13-tas-odasi', "p.oda === 'O3' && p.saklaniyor"],
+      ['14-cark-odasi', "p.oda === 'O5' && p.y > 1"],
+      ['15-nobet', "d.kollar.SAVAK && p.oda === 'O3' && p.saklaniyor"],
+      ['16-kovalamaca', 'd.kovalamaca && p.x > 45'],
+      ['17-kovalamaca-donus', "d.kovalamaca && p.z > -6 && p.x < 63.5"],
+      ['18-kovalamaca-son', 'p.x > 80'],
+    ];
+    for (const [ad, kosul] of anlar) {
+      await p.waitForFunction(`(() => { const d = __oyun.d; const p = d.oyuncu; return ${kosul}; })()`, null, { timeout: 30000 })
+        .catch(() => hata(`bot "${ad}" anına varmadı`));
       await foto(p, ad);
     }
     await p.waitForFunction(() => __oyun.d.bitti, null, { timeout: 30000 });
     await p.waitForFunction(() => !document.getElementById('son').hidden, null, { timeout: 5000 });
-    await foto(p, '15-son');
+    await foto(p, '19-son');
     const sonDurum = await p.evaluate(() => ({ olum: __oyun.d.sayac.olum, t: __oyun.d.bitisT, fps: __oyun.fps.enDusuk }));
 
     // 9) bot yarıda: kayıt sayfa yenilenince korunur

@@ -40,6 +40,12 @@ export function calistir(rapor) {
     const tas = ses.kayit.filter((k) => k.id === 'SES-TAŞ-01');
     const son = tas[tas.length - 1];
     dogrula(son && son.istekDur !== null && son.istekDur - kolT <= 0.1, `tohum ${tohum}: taş sesi kol çekilince susmadı`);
+    // oda düzeninin sesleri: zemine göre ayak sesi, savak kolu, taşın kalıcı durması, savak kapağı, ortamlar
+    const adimlar = new Set(ses.kayit.filter((k) => /^SES-ÇNR-0[1-5]$/.test(k.id)).map((k) => k.id));
+    dogrula(adimlar.size >= 4, `tohum ${tohum}: yalnız ${[...adimlar].join(',')} ayak sesi çaldı`);
+    for (const id of ['SES-GRİ-01', 'SES-GRİ-02', 'SES-GRİ-03', 'SES-GRİ-07', 'SES-GRİ-06', 'SES-ÇRK-01', 'SES-GRİ-10', 'SES-ORT-01', 'SES-ORT-03']) {
+      dogrula(ses.kayit.some((k) => k.id === id), `tohum ${tohum}: ${id} hiç çalmadı`);
+    }
     const itme = ses.kayit.filter((k) => k.id === 'SES-ÇNR-14');
     dogrula(itme.length >= 1, 'itme sesi hiç çalmadı');
     dogrula(ses.enCokAyni <= 24, `aynı anda ${ses.enCokAyni} ses`);

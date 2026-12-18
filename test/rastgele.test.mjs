@@ -2,7 +2,8 @@
 // Her kayıt noktasından tohumlu rastgele girdilerle oynar; sonra bot kalan bölümü bitirebilmeli
 // (rastgele oyun bölümü bitirilemez hâle getirmemeli).
 import { BOLUM, botOynat, dogrula } from './ortak.mjs';
-import { dunyaKur, adim, oyuncuSikisti } from '../oyun/dunya.js';
+import { dunyaKur, adim, oyuncuSikisti, odaBul } from '../oyun/dunya.js';
+import { yolIzdusum, yolNokta } from '../oyun/dusman.js';
 import { rastgele } from '../oyun/rastgele.js';
 import { SesYoneticisi, SahteArka } from '../oyun/ses.js';
 
@@ -25,7 +26,20 @@ function rastgeleGirdi(r, g) {
   return g;
 }
 
+const SAKIN = new Set(['bekle', 'devriye', 'nobet', 'nobeteGit']);
+const merkez = (s) => ({ x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2 });
+
+// düşman ya kendi bölgesinde ya da kovalamaca yolunun üstünde olmalı
+function dusmanYerinde(e) {
+  const t = BOLUM.dusman;
+  const b = t.bolge;
+  if (e.x >= b.x0 - 0.01 && e.x <= b.x1 + 0.01 && e.z >= b.z0 - 0.01 && e.z <= b.z1 + 0.01) return true;
+  const n = yolNokta(t.yol, yolIzdusum(t.yol, e.x, e.z));
+  return Math.hypot(n.x - e.x, n.z - e.z) <= 0.3;
+}
+
 export function calistir(rapor) {
+  const sandikOdasi = BOLUM.sandiklar.map((s) => odaBul(BOLUM, merkez(s).x, merkez(s).z).oda);
   const l = anliklar();
   dogrula(l.length === BOLUM.kayitNoktalari.length, `${l.length} anlık toplandı`);
   let adimSay = 0;
@@ -50,17 +64,20 @@ export function calistir(rapor) {
         const yer = `K${k} tohum ${tohum} t=${d.t.toFixed(2)} x=${p.x.toFixed(2)} y=${p.y.toFixed(2)} z=${p.z.toFixed(2)}`;
         dogrula([p.x, p.y, p.z, p.vx, p.vy, p.vz, e.x, e.y, e.z].every(Number.isFinite), `sayı bozuldu: ${yer}`);
         dogrula(!oyuncuSikisti(d), `oyuncu katının içinde: ${yer} durum=${p.durum}`);
-        dogrula(p.z >= -1.31 && p.z <= 1.31, `derinlik dışına çıktı: ${yer}`);
+        dogrula(p.x >= -0.01 && p.x <= 108.01 && p.z >= -18.21 && p.z <= 4.41, `harita dışına çıktı: ${yer}`);
         dogrula(!(p.durum === 'tirmanma' && p.durumSure > 0.7), `tırmanmada takıldı: ${yer}`);
         dogrula(!(p.durum === 'sendeleme' && p.durumSure > 0.5), `sendelemede takıldı: ${yer}`);
         dogrula(!d.olum || d.olum.t <= 1.5, `ölümden dönmedi: ${yer}`);
         for (const o of d.olaylar) {
           if (o.tur === 'olum') { olum++; dogrula(o.sebep !== 'harita', `haritadan düştü: ${yer}`); }
         }
-        for (const s of d.sandiklar) dogrula(s.y0 > -1 && s.x0 > 39.9 && s.x1 < 50.1, `sandık yerinden çıktı: ${yer}`);
-        dogrula(e.x >= BOLUM.dusman.bolge.x0 && e.x <= BOLUM.dusman.bolge.x1, `düşman bölgesinden çıktı: ${yer}`);
-        // düşman bir durumda döngüye girip devriyeye hiç dönmüyorsa yakala
-        sakinOlmayan = e.durum === 'devriye' || d.olum || d.kol.cekildi ? 0 : sakinOlmayan + 1;
+        d.sandiklar.forEach((s, j) => {
+          const o = odaBul(BOLUM, merkez(s).x, merkez(s).z);
+          dogrula(s.y0 > -1 && o && o.oda === sandikOdasi[j], `${s.id} odasından çıktı: ${yer}`);
+        });
+        dogrula(dusmanYerinde(e), `düşman bölgesinden çıktı (${e.x.toFixed(2)}, ${e.z.toFixed(2)} ${e.durum}): ${yer}`);
+        // düşman bir durumda döngüye girip sakinleşmiyorsa yakala
+        sakinOlmayan = SAKIN.has(e.durum) || d.olum || d.kovalamaca ? 0 : sakinOlmayan + 1;
         dogrula(sakinOlmayan < 40 * 60, `düşman 40 sn'dir sakinleşmedi (${e.durum}): ${yer}`);
       }
       ses.hepsiniSustur();

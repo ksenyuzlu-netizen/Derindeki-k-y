@@ -15,7 +15,7 @@ export const OYUNCU = {
   yurume: 1.65,
   kosma: 3.3,
   egik: 0.88,
-  derinlikHizi: 1.2,
+  // Derinlikte de aynı kademeler (oda düzeni, C7): çubuğun büyüklüğü kademeyi, yönü x-z yönünü seçer.
   esikSessiz: 0.15,
   esikYurume: 0.4,
   esikKosma: 0.7,
@@ -77,10 +77,17 @@ export const DUSMAN = {
   aramaSure: 8, // 6–10 sn, Ö28
   aramaYerSayisi: 2,
   bakmaSure: 1.0,
-  gormeMesafe: 2, // TASARIM 5.3: yalnız önündeki 2 m
-  gormeDerinlik: 1.0,
-  erisim: 1.2,
-  erisimDerinlik: 1.0,
+  gormeMesafe: 2.25, // baktığı yönde (oda düzeni: başı hep taşa eğik)
+  gormeYan: 1.0, // yana ±1 m
+  gormeGoz: 0.45, // görüş çizgisi Çınar'ın bu yüksekliğinden geçer: çuval ve duvar keser
+  erisim: 1.45, // merkezden yatay (gövde yarıçapı 1,15 + kısa kol)
+  yaricap: 1.15,
+  nobetHiz: 1.6,
+  kovalaHiz: 3.0,
+  lastikHiz: 3.6, // yol arası 8 m'den büyükse (sürekli lastik bant)
+  lastikAra: 8,
+  kovalaKusku: 0.5, // savak gıcırdayınca 0,5 sn kuşku, sonra av
+  kolKusku: 0.2, // taş durunca elini kulağına götürür
   adimAralik: 0.9, // Ö35
 };
 
@@ -89,6 +96,6 @@ export const OLUM = {
   kurulum: 0.9,
 };
 
-export const TAS = { acik: 12, kapali: 8, gicirti: 1.5 }; // TASARIM 5.3
+export const TAS = { acik: 12, kapali: 8, gicirti: 1.5, kalkis: 0.6, sonme: 1.5 }; // TASARIM 5.3; kalkış ve sönme yalnız görüntü
 
-export const KAYIT_ANAHTARI = 'derindeki-koy-kayit-v1';
+export const KAYIT_ANAHTARI = 'derindeki-koy-kayit-v2';

@@ -10,6 +10,7 @@ const yakin = (a, b, e = 1e-9) => Math.abs(a - b) <= e;
 
 export function calistir(rapor) {
   const kn = BOLUM.kayitNoktalari;
+  const anliklar = [];
   let denenen = 0;
   for (let i = 1; i < kn.length; i++) {
     // 1) bota oynat, kayıt noktası alınınca aynı adımda yazılmış olmalı
@@ -37,10 +38,14 @@ export function calistir(rapor) {
     dogrula(yakin(p.x, kn[i].dogus.x) && yakin(p.y, kn[i].dogus.y) && yakin(p.z, kn[i].dogus.z), `${kn[i].ad}: yanlış yerden başladı`);
     dogrula(y.kayitNo === i, `${kn[i].ad}: kayıt numarası ${y.kayitNo}`);
     y.sandiklar.forEach((s, j) => dogrula(yakin(s.x0, d.sandiklar[j].x0, 1e-6), `${kn[i].ad}: sandık yeri bozuk`));
-    dogrula(y.kapi.acik === d.kapi.acik && y.kol.cekildi === d.kol.cekildi && y.tas.durdu === d.tas.durdu, `${kn[i].ad}: kapı/kol/taş bozuk`);
+    const ac = (w) => JSON.stringify([w.kapilar.map((k) => k.acik), w.kollar, w.tas.durdu]);
+    dogrula(ac(y) === ac(d), `${kn[i].ad}: kapı/kol/taş bozuk ${ac(y)} ≠ ${ac(d)}`);
     dogrula(y.can.bezli === d.can.bezli, `${kn[i].ad}: çanın bezi bozuk`);
-    if (kn[i].dusman) dogrula(yakin(y.dusman.x, kn[i].dusman.x), `${kn[i].ad}: düşman yeri yanlış`);
-    else dogrula(y.dusman.durum === 'devriye' && yakin(y.dusman.x, BOLUM.dusman.x), `${kn[i].ad}: düşman sıfırlanmadı`);
+    const kur = kn[i].dusman || {};
+    const beklenen = { bekle: 'bekle', nobet: 'nobet', kovalamaca: 'kusku', av: 'av' }[kur.durum] || 'devriye';
+    dogrula(y.dusman.durum === beklenen, `${kn[i].ad}: düşman durumu ${y.dusman.durum} (${beklenen} olmalı)`);
+    dogrula(yakin(y.dusman.x, kur.x ?? BOLUM.dusman.x, 1e-6), `${kn[i].ad}: düşman yeri yanlış (${y.dusman.x})`);
+    anliklar[i] = okunan;
 
     // 3) buradan bot bölümü bitirebilmeli
     const son = botOynat({ d: y, tohum: 5 });
@@ -58,25 +63,22 @@ export function calistir(rapor) {
     denenen++;
   }
 
-  // 5) yakalanma: kovalamacada durursa yakalanır; görülmeden yakalanmaya en az 1,5 sn (Ö29)
-  const k6 = kn.findIndex((k) => k.tetik === 'kol');
-  const a = dunyaKur(BOLUM);
-  a.anlik = { ...a.anlik, kayitNo: k6, kapiAcik: true, kolCekildi: true, tasDurdu: true };
-  const b = dunyaKur(BOLUM, a.anlik);
-  let kusku = null;
+  // 5) yakalanma: kovalamacanın başında durursa yakalanır; görülmeden yakalanmaya en az 1,5 sn (Ö29)
+  const k7 = kn.findIndex((k) => k.kovalamaca);
+  const b = dunyaKur(BOLUM, anliklar[k7]);
   let yakalanma = null;
   let donus = null;
   for (let i = 0; i < 60 * 30 && donus === null; i++) {
     adim(b, null);
     for (const o of b.olaylar) {
-      if (o.tur === 'dusman-av' && kusku === null) kusku = b.t - 1.0; // kol: 1 sn dönüş
-      if (o.tur === 'yakalanma') yakalanma = b.t;
+      if (o.tur === 'yakalanma' && yakalanma === null) yakalanma = b.t;
       if (o.tur === 'dogus') donus = b.t;
     }
   }
   dogrula(yakalanma !== null, 'kovalamacada duran Çınar yakalanmadı');
-  dogrula(donus !== null && b.kayitNo === k6, 'yakalanınca kovalamaca kaydına dönmedi');
-  dogrula(yakalanma - kusku >= 1.5 - 1e-6, `kuşkudan yakalanmaya ${(yakalanma - kusku).toFixed(2)} sn`);
+  dogrula(donus !== null && b.kayitNo === k7, 'yakalanınca kovalamaca kaydına dönmedi');
+  dogrula(yakalanma >= 1.5 - 1e-6, `başlangıçtan yakalanmaya ${yakalanma.toFixed(2)} sn`);
+  const a = dunyaKur(BOLUM);
 
   // 6) bozuk kayıtlar oyunu çökertmemeli; baştan başlamalı
   const bozuklar = ['{', 'null', '[]', '{"surum":99}', JSON.stringify({ ...a.anlik, kayitNo: 99 }),
@@ -91,5 +93,5 @@ export function calistir(rapor) {
   const kotu = { getItem() { throw new Error('yok'); }, setItem() { throw new Error('dolu'); }, removeItem() {} };
   dogrula(kayitOku(kotu, BOLUM) === null && kayitYaz(kotu, a.anlik) === false, 'yazılamayan depo hatası');
 
-  rapor(`${denenen} kayıt noktası: doğru yerden, doğru eşya durumuyla devam; ölümden dönüş ≤${(OLUM.kararma + OLUM.kurulum).toFixed(1)} sn; ${bozuklar.length} bozuk kayıt reddedildi; yakalanma ${(yakalanma - kusku).toFixed(2)} sn sonra`);
+  rapor(`${denenen} kayıt noktası: doğru yerden, doğru eşya durumuyla devam; ölümden dönüş ≤${(OLUM.kararma + OLUM.kurulum).toFixed(1)} sn; ${bozuklar.length} bozuk kayıt reddedildi; duran Çınar ${yakalanma.toFixed(2)} sn sonra yakalandı`);
 }

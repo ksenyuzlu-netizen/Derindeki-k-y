@@ -1,5 +1,7 @@
 // Deterministik simülasyon. DOM kullanmaz; tarayıcıda ve Node testlerinde aynı çalışır.
 // Bir adım = 1/60 sn. Girdi: { x, y, zipla, tut, can }  (x: -1 sol … 1 sağ, y: 1 çubuk yukarı = derine)
+// Oda düzeni: yerde derinlik serbest; çubuğun büyüklüğü hız kademesini, yönü x-z yönünü seçer.
+// Hatlı (hat) yüzeylerde derinlik kilitli (Ö4). Zıplarken derinlik değişmez (Ö6); yürüyüp düşerken sürer.
 
 import { OYUNCU as O, ADIM, SES_YARICAP, ADIM_ARALIK, CAN, OLUM, TAS } from './sabitler.js';
 import { dusmanKur, dusmanAdim } from './dusman.js';
@@ -10,6 +12,28 @@ const EN_HIZLI_DUSUS = 15;
 
 export const BOS_GIRDI = Object.freeze({ x: 0, y: 0, zipla: false, tut: false, can: false });
 
+// ---------------------------------------------------------------- odalar
+
+const alanda = (a, x, z) => x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1;
+
+// Noktanın odası ve alanı; duvar şeridindeyse null.
+export function odaBul(bolum, x, z) {
+  for (const o of bolum.odalar) {
+    for (let i = 0; i < o.alanlar.length; i++) if (alanda(o.alanlar[i], x, z)) return { oda: o.id, alan: i };
+  }
+  return null;
+}
+
+function odaGuncelle(d) {
+  const p = d.oyuncu;
+  const b = odaBul(d.bolum, p.x, p.z);
+  p.alanda = !!b;
+  if (!b) return;
+  if (b.oda !== p.oda) olay(d, 'oda', p, { onceki: p.oda, oda: b.oda });
+  p.oda = b.oda;
+  p.alan = b.alan;
+}
+
 // ---------------------------------------------------------------- kurulum
 
 export function dunyaKur(bolum, anlik = null) {
@@ -18,9 +42,9 @@ export function dunyaKur(bolum, anlik = null) {
     t: 0,
     adimNo: 0,
     sandiklar: bolum.sandiklar.map((s) => ({ ...s, vy: 0 })),
-    kapi: { ...bolum.kapi, acik: false, acilma: 0 },
-    kol: { cekildi: false },
-    tas: { adim: 0, calisiyor: true, durdu: false, gicirdi: false },
+    kapilar: bolum.kapilar.map((k) => ({ ...k, acik: false, acilma: 0 })),
+    kollar: Object.fromEntries(bolum.kollar.map((k) => [k.id, false])),
+    tas: { adim: 0, calisiyor: true, durdu: false, gicirdi: false, hiz: 1 },
     can: { bezli: true, basili: 0, degisti: false, sonCalis: -99, cevap: null, sonCevap: null, sonCinlama: -99 },
     oyuncu: null,
     dusman: null,
@@ -32,7 +56,7 @@ export function dunyaKur(bolum, anlik = null) {
     kovalamaca: false,
     olaylar: [],
     gurultuler: [],
-    donguler: { tas: false, itme: false },
+    donguler: { tas: false, itme: false, icCark: false, su: false },
     onceki: { zipla: false, tut: false, can: false },
     sayac: { olum: 0, derinlikDusme: 0, calis: 0, kayit: 0 },
   };
@@ -42,11 +66,12 @@ export function dunyaKur(bolum, anlik = null) {
   return d;
 }
 
-function yeniOyuncu(dogus) {
-  return {
+function yeniOyuncu(d, dogus) {
+  const p = {
     x: dogus.x, y: dogus.y, z: dogus.z,
     vx: 0, vy: 0, vz: 0,
-    yon: 1,
+    yon: 1, // x'te baktığı yan (tutunma, çizim)
+    aci: 0, // çizim için gidiş yönü (radyan, 0 = +x, π/2 = kameraya doğru)
     yer: true,
     zemin: null,
     egik: false,
@@ -56,6 +81,7 @@ function yeniOyuncu(dogus) {
     erkenBasis: 0,
     tepeY: dogus.y,
     hedefZ: null,
+    kilitZ: null, // havada derinlik kilidi (zıplanan hat)
     tutunma: null,
     tirmanma: null,
     itilen: -1,
@@ -66,7 +92,13 @@ function yeniOyuncu(dogus) {
     saklanma: -1,
     saklaniyor: false,
     gorulerekSaklandi: false,
+    oda: null,
+    alan: 0,
+    alanda: true, // bir odanın içinde (duvar ya da kapı şeridinde değil)
   };
+  const b = odaBul(d.bolum, p.x, p.z);
+  if (b) { p.oda = b.oda; p.alan = b.alan; }
+  return p;
 }
 
 // ---------------------------------------------------------------- kayıt noktası
@@ -77,8 +109,8 @@ export function anlikAl(d, kayitNo) {
     bolum: d.bolum.ad,
     kayitNo,
     sandiklar: d.sandiklar.map((s) => ({ x0: s.x0, y0: s.y0, z0: s.z0 })),
-    kapiAcik: d.kapi.acik,
-    kolCekildi: d.kol.cekildi,
+    kapilar: Object.fromEntries(d.kapilar.map((k) => [k.id, k.acik])),
+    kollar: { ...d.kollar },
     tasDurdu: d.tas.durdu,
     canBezli: d.can.bezli,
   };
@@ -92,8 +124,10 @@ export function anlikGecerli(bolum, a) {
   for (const s of a.sandiklar) {
     if (!s || ![s.x0, s.y0, s.z0].every(Number.isFinite)) return false;
   }
-  return typeof a.kapiAcik === 'boolean' && typeof a.kolCekildi === 'boolean'
-    && typeof a.tasDurdu === 'boolean' && typeof a.canBezli === 'boolean';
+  if (!a.kapilar || typeof a.kapilar !== 'object' || !a.kollar || typeof a.kollar !== 'object') return false;
+  if (!bolum.kapilar.every((k) => typeof a.kapilar[k.id] === 'boolean')) return false;
+  if (!bolum.kollar.every((k) => typeof a.kollar[k.id] === 'boolean')) return false;
+  return typeof a.tasDurdu === 'boolean' && typeof a.canBezli === 'boolean';
 }
 
 function geriYukle(d) {
@@ -109,22 +143,23 @@ function geriYukle(d) {
     s.z0 = o.z0; s.z1 = o.z0 + (t.z1 - t.z0);
     s.vy = 0;
   });
-  d.kapi.acik = a.kapiAcik;
-  d.kapi.acilma = a.kapiAcik ? 1 : 0;
-  d.kol.cekildi = a.kolCekildi;
+  for (const k of d.kapilar) { k.acik = a.kapilar[k.id]; k.acilma = k.acik ? 1 : 0; }
+  for (const k of b.kollar) d.kollar[k.id] = a.kollar[k.id];
   d.tas.durdu = a.tasDurdu;
   d.tas.calisiyor = !a.tasDurdu;
-  d.tas.adim = 0;
+  d.tas.adim = kn.tasAdim ?? 0;
   d.tas.gicirdi = false;
+  d.tas.hiz = a.tasDurdu ? 0 : 1;
   d.can.bezli = a.canBezli;
   d.can.basili = 0;
   d.can.degisti = false;
   d.can.cevap = null;
   d.can.sonCinlama = -99;
   d.can.sonCalis = -99;
-  d.oyuncu = yeniOyuncu(kn.dogus);
-  d.dusman = dusmanKur(b.dusman, kn.dusman);
+  d.oyuncu = yeniOyuncu(d, kn.dogus);
+  d.oyuncu.egik = !bosMu(d, oyuncuKutusu(d.oyuncu, O.boy)); // alçak kemerde doğarsa eğik doğar
   d.kovalamaca = !!kn.kovalamaca;
+  d.dusman = dusmanKur(b.dusman, kn.dusman, d);
   d.olum = null;
 }
 
@@ -134,8 +169,11 @@ function kayitAl(d, no) {
   d.kayitYaz = true;
   d.sayac.kayit++;
   const kn = d.bolum.kayitNoktalari[no];
-  if (kn.kovalamaca) d.kovalamaca = true;
   olay(d, 'kayit', d.oyuncu, { no });
+  if (kn.kovalamaca && !d.kovalamaca) {
+    d.kovalamaca = true;
+    olay(d, 'kovalamaca', d.oyuncu);
+  }
 }
 
 // ---------------------------------------------------------------- yardımcılar
@@ -145,12 +183,14 @@ function olay(d, tur, yer, ek) {
 }
 
 function gurultu(d, yer, r, tur) {
-  d.gurultuler.push({ x: yer.x, y: yer.y, z: yer.z ?? 0, r, tur });
+  const z = yer.z ?? 0;
+  const b = odaBul(d.bolum, yer.x, z);
+  d.gurultuler.push({ x: yer.x, y: yer.y, z, r, tur, oda: b ? b.oda : d.oyuncu.oda });
 }
 
 const yaklas = (v, hedef, adim) => (v < hedef ? Math.min(v + adim, hedef) : Math.max(v - adim, hedef));
 const isaret = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
-const icinde = (b, x, y) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1;
+export const icinde3 = (b, x, y, z) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1 && z >= b.z0 && z <= b.z1;
 
 export function oyuncuKutusu(p, boy = p.egik ? O.egikBoy : O.boy) {
   return { x0: p.x - O.yariEn, x1: p.x + O.yariEn, y0: p.y, y1: p.y + boy, z0: p.z - O.yariDerinlik, z1: p.z + O.yariDerinlik };
@@ -161,17 +201,16 @@ function ortusur(a, b) {
     && a.z1 > b.z0 + EPS && a.z0 < b.z1 - EPS;
 }
 
-function kapiKutusu(d) {
-  const k = d.kapi;
+export function kapiKutusu(k) {
   const kalk = (k.y1 - k.y0) * k.acilma;
-  return { x0: k.x0, x1: k.x1, y0: k.y0 + kalk, y1: k.y1 + kalk, z0: k.z0, z1: k.z1, kapi: true };
+  return { x0: k.x0, x1: k.x1, y0: k.y0 + kalk, y1: k.y1 + kalk, z0: k.z0, z1: k.z1, kapi: k.id };
 }
 
-// Bütün katılar: duvarlar, sandıklar, kapı. haric: hesaba katılmayacak olan.
+// Bütün katılar: duvarlar, sandıklar, kapalı kapaklar. haric: hesaba katılmayacak olan.
 export function katilariGez(d, haric, f) {
   for (const s of d.bolum.katilar) f(s);
   for (const s of d.sandiklar) if (s !== haric) f(s);
-  if (d.kapi.acilma < 1) f(kapiKutusu(d));
+  for (const k of d.kapilar) if (k.acilma < 1) f(kapiKutusu(k));
 }
 
 export function bosMu(d, kutu, haric = null) {
@@ -198,6 +237,14 @@ function eksenKaydir(d, kutu, ek, miktar, haric) {
     }
   });
   return { m, carpan };
+}
+
+// Çubuktan hız kademesi (m/sn)
+function kademeHizi(buyukluk) {
+  if (buyukluk >= O.esikKosma) return O.kosma;
+  if (buyukluk >= O.esikYurume) return O.yurume;
+  if (buyukluk >= O.esikSessiz) return O.sessiz;
+  return 0;
 }
 
 // ---------------------------------------------------------------- ana adım
@@ -231,6 +278,8 @@ export function adim(d, girdiHam) {
   else if (d.olum && !d.olum.kuruldu) dusmanAdim(d, oldur);
 
   d.donguler.tas = d.tas.calisiyor && !d.tas.durdu;
+  d.donguler.icCark = !d.tas.durdu;
+  d.donguler.su = !!d.kollar.SU;
   d.donguler.itme = !d.olum && d.oyuncu.itilen >= 0 && Math.abs(d.oyuncu.vx) > 0.05;
 }
 
@@ -261,22 +310,30 @@ export function oldur(d, sebep) {
 
 function tasAdim(d) {
   const t = d.tas;
-  if (t.durdu) { t.calisiyor = false; return; }
-  t.adim++;
+  const yer = d.bolum.tas;
+  if (t.durdu) {
+    t.calisiyor = false;
+    t.hiz = Math.max(0, t.hiz - ADIM / TAS.sonme); // kalıcı duruşta görünür biçimde yavaşlar
+    return;
+  }
   const acik = Math.round(TAS.acik / ADIM);
   const dongu = acik + Math.round(TAS.kapali / ADIM);
+  const gic = Math.round(TAS.gicirti / ADIM);
   const f = t.adim % dongu;
+  t.adim++;
   const calis = f < acik;
-  const yer = d.bolum.tas;
   if (calis && !t.calisiyor) olay(d, 'tas-basla', yer);
   if (!calis && t.calisiyor) { olay(d, 'tas-dur', yer); t.gicirdi = false; }
-  if (calis && !t.gicirdi && f >= acik - Math.round(TAS.gicirti / ADIM)) { olay(d, 'tas-gicirti', yer); t.gicirdi = true; }
+  if (calis && !t.gicirdi && f >= acik - gic) { olay(d, 'tas-gicirti', yer); t.gicirdi = true; }
   t.calisiyor = calis;
+  // görüntü hızı: 0,6 sn'de kalkar; gıcırtıda 1'den 0,2'ye iner (Ö82: durmadan önce görünür yavaşlama)
+  if (!calis) t.hiz = 0;
+  else if (f >= acik - gic) t.hiz = 0.2 + 0.8 * ((acik - f) / gic);
+  else t.hiz = Math.min(1, (f + 1) * ADIM / TAS.kalkis);
 }
 
 function kapiAdim(d) {
-  const k = d.kapi;
-  if (k.acik && k.acilma < 1) k.acilma = Math.min(1, k.acilma + ADIM / 0.6);
+  for (const k of d.kapilar) if (k.acik && k.acilma < 1) k.acilma = Math.min(1, k.acilma + ADIM / 0.6);
 }
 
 function sandikYercekimi(d) {
@@ -293,9 +350,9 @@ function tetikler(d) {
   const b = d.bolum;
   for (let i = d.kayitNo + 1; i < b.kayitNoktalari.length; i++) {
     const t = b.kayitNoktalari[i].tetik;
-    if (t && t !== 'kol' && icinde(t, p.x, p.y)) { kayitAl(d, i); break; }
+    if (t && typeof t === 'object' && icinde3(t, p.x, p.y, p.z)) { kayitAl(d, i); break; }
   }
-  if (icinde(b.bitis, p.x, p.y) && !d.bitti) {
+  if (icinde3(b.bitis, p.x, p.y, p.z) && !d.bitti) {
     d.bitti = true;
     d.bitisT = d.t;
     olay(d, 'bitis', p);
@@ -318,7 +375,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   // bölgeler
   p.camur = null;
   for (const c of d.bolum.camurlar) {
-    if (p.yer && p.x >= c.x0 && p.x <= c.x1 && Math.abs(p.y - c.y) < 0.05) p.camur = c.tur;
+    if (p.yer && p.x >= c.x0 && p.x <= c.x1 && p.z >= c.z0 && p.z <= c.z1 && Math.abs(p.y - c.y) < 0.05) p.camur = c.tur;
   }
   p.saklanma = -1;
   d.bolum.saklanmalar.forEach((s, i) => {
@@ -329,41 +386,56 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   if (tutBas && p.yer) kolDene(d);
   itmeKontrol(d, g);
 
-  // hedef hız
-  const ax = Math.abs(g.x);
-  let hiz = 0;
-  if (ax >= O.esikKosma) hiz = O.kosma;
-  else if (ax >= O.esikYurume) hiz = O.yurume;
-  else if (ax >= O.esikSessiz) hiz = O.sessiz;
-  if (d.can.basili > 0 && !d.can.degisti) hiz = Math.min(hiz, O.yurume);
-  if (p.itilen >= 0) hiz = Math.min(hiz, O.yurume) * (d.sandiklar[p.itilen].agir ? O.itmeAgir : O.itmeHafif);
-  if (p.egik) hiz = Math.min(hiz, O.egik);
-  if (p.camur === 'diz') hiz *= O.camurHiz;
-  if (sendeliyor) hiz = 0;
-  const yon = ax >= O.esikSessiz ? isaret(g.x) : 0;
-  const hedefVx = yon * hiz;
+  // derinlik kilidi: hatlı yüzeyde, sandık tutarken ya da hatlı bir yerden zıplamışken
+  const hat = p.yer && p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : null;
+  const zKilitli = hat !== null || p.itilen >= 0;
+
+  // hedef hız: çubuğun büyüklüğü kademe, yönü x-z yönü (yalnız serbest zeminde z de)
+  // dairesel ölü bölge: çubuk %15'in altındaysa durur; üstündeyse yönün iki bileşeni de korunur
+  const cubukAcik = Math.hypot(g.x, g.y) >= O.esikSessiz;
+  const gx = cubukAcik ? g.x : 0;
+  const gz = cubukAcik ? -g.y : 0;
+  let hedefVx = 0;
+  let hedefVz = 0;
+  if (p.yer && !zKilitli) {
+    const buy = Math.min(1, Math.hypot(gx, gz));
+    const hiz = hizSinirla(d, p, kademeHizi(buy), sendeliyor);
+    if (buy > 0) { hedefVx = hiz * gx / buy; hedefVz = hiz * gz / buy; }
+  } else if (!p.yer) {
+    // havada: x denetimi sürer (kademe çubuğun büyüklüğünden), derinliğe denetim yok
+    const buy = Math.min(1, Math.hypot(gx, gz));
+    const hiz = hizSinirla(d, p, kademeHizi(buy), sendeliyor);
+    if (buy > 0) hedefVx = hiz * gx / buy;
+  } else {
+    // hatlı yüzeyde ya da sandık tutarken: yalnız x, kademe x'in büyüklüğünden
+    const hiz = hizSinirla(d, p, kademeHizi(Math.abs(gx)), sendeliyor);
+    hedefVx = isaret(gx) * hiz;
+  }
 
   const hizlan = O.kosma / O.hizlanmaSure * ADIM;
   const dur = O.kosma / O.durmaSure * ADIM;
-  const artiyor = Math.abs(hedefVx) > Math.abs(p.vx) && isaret(hedefVx) !== -isaret(p.vx);
-  p.vx = yaklas(p.vx, hedefVx, artiyor ? hizlan : dur);
-  if (yon !== 0 && p.itilen < 0 && !sendeliyor) p.yon = yon;
+  const artiyorX = Math.abs(hedefVx) > Math.abs(p.vx) && isaret(hedefVx) !== -isaret(p.vx);
+  p.vx = yaklas(p.vx, hedefVx, artiyorX ? hizlan : dur);
+  if (gx !== 0 && p.itilen < 0 && !sendeliyor) p.yon = isaret(gx);
 
   // derinlik (z de çarpışmalı ilerler)
-  const hat = p.yer && p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : null;
   let zHedef = null;
   let zHiz = 0;
   if (p.itilen >= 0) { const s = d.sandiklar[p.itilen]; zHedef = (s.z0 + s.z1) / 2; zHiz = 3; }
   else if (hat !== null) { zHedef = hat; zHiz = 6; }
   else if (!p.yer && p.hedefZ !== null) { zHedef = p.hedefZ; zHiz = 2.5; }
+  else if (!p.yer && p.kilitZ !== null) { zHedef = p.kilitZ; zHiz = 6; }
   if (zHedef !== null) {
     p.vz = Math.max(-zHiz, Math.min(zHiz, (zHedef - p.z) / ADIM));
   } else if (p.yer && !sendeliyor) {
-    const ay = Math.abs(g.y) >= O.esikSessiz ? -g.y : 0;
-    p.vz = yaklas(p.vz, ay * O.derinlikHizi, O.derinlikHizi / O.hizlanmaSure * ADIM);
-  } else {
+    const artiyorZ = Math.abs(hedefVz) > Math.abs(p.vz) && isaret(hedefVz) !== -isaret(p.vz);
+    p.vz = yaklas(p.vz, hedefVz, artiyorZ ? hizlan : dur);
+  } else if (p.yer) {
     p.vz = 0;
   }
+  // havada, kilitsiz: yürüyerek düşüşte derinlik hızı sürer (denetim yok)
+
+  if (p.yer && (Math.abs(p.vx) > 0.05 || Math.abs(p.vz) > 0.05)) p.aci = Math.atan2(p.vz, p.vx);
 
   // zıplama
   p.kenarAffi = p.yer ? O.kenarAffi : p.kenarAffi - ADIM;
@@ -371,18 +443,20 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   if (p.erkenBasis > 0 && p.kenarAffi > 0 && !p.egik && !sendeliyor && p.itilen < 0) {
     const carpan = p.camur === 'diz' ? Math.sqrt(O.camurZip) : 1;
     p.vy = ZIP_HIZ * carpan;
+    p.kilitZ = p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : p.z;
     p.yer = false;
     p.zemin = null;
     p.kenarAffi = 0;
     p.erkenBasis = 0;
     p.tepeY = p.y;
+    p.vz = 0; // Ö6: zıplayışta derinlik değişmez
     p.hedefZ = derinlikHizalama(d);
     olay(d, 'zipla', p);
     cinla(d);
   }
 
   // eğilme: alçak tavanda ve saklanma yerinde kendiliğinden
-  egilmeKarar(d, hedefVx);
+  egilmeKarar(d, hedefVx, hedefVz);
 
   // hareket
   const oncekiYer = p.yer;
@@ -400,7 +474,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   kutu.x0 += rx.m; kutu.x1 += rx.m;
   if (rx.carpan && Math.abs(rx.m) < Math.abs(p.vx * ADIM) - EPS) {
     if (!p.yer && kenarTutunmaDene(d, rx.carpan, g)) return;
-    if (p.yer && basamakDene(d, rx.carpan)) return;
+    if (p.yer && basamakDene(d, rx.carpan, isaret(p.vx), 0)) return;
     p.vx = 0;
   }
   // çekme: sandık oyuncuyu izler
@@ -417,7 +491,10 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   const rz = eksenKaydir(d, kutu, 'z', p.vz * ADIM, null);
   p.z += rz.m;
   kutu.z0 += rz.m; kutu.z1 += rz.m;
-  if (rz.carpan) p.vz = 0;
+  if (rz.carpan && Math.abs(rz.m) < Math.abs(p.vz * ADIM) - EPS) {
+    if (p.yer && zHedef === null && basamakDene(d, rz.carpan, 0, isaret(p.vz))) return;
+    p.vz = 0;
+  }
 
   p.vy = Math.max(p.vy - O.yercekimi * ADIM, -EN_HIZLI_DUSUS);
   const ry = eksenKaydir(d, kutu, 'y', p.vy * ADIM, null);
@@ -430,15 +507,30 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   } else if (ry.carpan && p.vy > 0) {
     p.vy = 0;
   } else {
-    if (p.yer) { p.tepeY = p.y; p.hedefZ = null; }
+    if (p.yer) {
+      // yürüyerek kenardan düştü: hatlı yüzeyden düşüyorsa derinlik kilitli kalır
+      p.tepeY = p.y;
+      p.hedefZ = null;
+      p.kilitZ = p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : null;
+    }
     p.yer = false;
     p.zemin = null;
     p.tepeY = Math.max(p.tepeY, p.y);
   }
   if (!p.yer) yonYardimi(d);
 
+  odaGuncelle(d);
   saklanmaGuncelle(d);
   adimSesi(d);
+}
+
+function hizSinirla(d, p, hiz, sendeliyor) {
+  if (d.can.basili > 0 && !d.can.degisti) hiz = Math.min(hiz, O.yurume);
+  if (p.itilen >= 0) hiz = Math.min(hiz, O.yurume) * (d.sandiklar[p.itilen].agir ? O.itmeAgir : O.itmeHafif);
+  if (p.egik) hiz = Math.min(hiz, O.egik);
+  if (p.camur === 'diz') hiz *= O.camurHiz;
+  if (sendeliyor) hiz = 0;
+  return hiz;
 }
 
 function gurultuAralikli(d, yer, tur) {
@@ -450,12 +542,13 @@ function gurultuAralikli(d, yer, tur) {
   }
 }
 
-function egilmeKarar(d, hedefVx) {
+function egilmeKarar(d, hedefVx, hedefVz) {
   const p = d.oyuncu;
   const ayakta = bosMu(d, oyuncuKutusu(p, O.boy));
   let egik = !ayakta;
-  if (ayakta && p.yer && Math.abs(hedefVx) > 0.01) {
-    const on = { ...p, x: p.x + isaret(hedefVx) * 0.3 };
+  const hiz = Math.hypot(hedefVx, hedefVz);
+  if (ayakta && p.yer && hiz > 0.01) {
+    const on = { ...p, x: p.x + (hedefVx / hiz) * 0.3, z: p.z + (hedefVz / hiz) * 0.3 };
     if (!bosMu(d, oyuncuKutusu(on, O.boy)) && bosMu(d, oyuncuKutusu(on, O.egikBoy))) egik = true;
   }
   if (p.saklanma >= 0 && p.yer) egik = true;
@@ -468,8 +561,8 @@ function saklanmaGuncelle(d) {
   const simdi = p.saklanma >= 0 && p.egik && p.yer;
   if (simdi && !p.saklaniyor) {
     const e = d.dusman;
-    p.gorulerekSaklandi = e.durum === 'av' && Math.abs(e.x - p.x) <= 8;
-    olay(d, 'saklan', p);
+    p.gorulerekSaklandi = e.durum === 'av' && Math.hypot(e.x - p.x, e.z - p.z) <= 8;
+    olay(d, 'saklan', p, { yer: d.bolum.saklanmalar[p.saklanma].id });
   }
   if (!simdi) p.gorulerekSaklandi = false;
   p.saklaniyor = simdi;
@@ -488,15 +581,28 @@ function adimSesi(d) {
   p.adimSayac += ADIM;
   if (p.adimSayac >= ADIM_ARALIK[kademe]) {
     p.adimSayac = 0;
-    olay(d, 'adim', p, { kademe, camur: p.camur });
+    olay(d, 'adim', p, { kademe, camur: p.camur, yuzey: zeminYuzeyi(p) });
     gurultu(d, p, SES_YARICAP[kademe], 'adim');
   }
+}
+
+// Ayak sesi için zemin cinsi: çamur, tahta, taş, sığ su, un
+const TAHTA = new Set(['raf', 'kiris', 'korkuluk', 'kerevet', 'kemer']);
+export function zeminYuzeyi(p) {
+  if (p.camur) return 'camur';
+  const z = p.zemin;
+  if (!z) return 'tas';
+  if (z.yuzey) return z.yuzey;
+  if (z.agir !== undefined || TAHTA.has(z.tur)) return 'tahta';
+  if (z.tur === 'blok' && p.y >= 3.9) return 'tahta'; // asma kat, sahanlık, oluk
+  return 'tas';
 }
 
 function inis(d) {
   const p = d.oyuncu;
   const dusus = p.tepeY - p.y;
   p.hedefZ = null;
+  p.kilitZ = null;
   if (dusus >= O.dusmeOlum) {
     olay(d, 'dusme', p, { yukseklik: dusus });
     gurultu(d, p, SES_YARICAP.dusme, 'dusme');
@@ -509,8 +615,9 @@ function inis(d) {
     p.durum = 'sendeleme';
     p.durumSure = 0;
     p.vx = 0;
+    p.vz = 0;
   } else {
-    olay(d, 'inis', p, { yukseklik: dusus });
+    olay(d, 'inis', p, { yukseklik: dusus, yuzey: zeminYuzeyi(p) });
     if (dusus >= 0.4) gurultu(d, p, SES_YARICAP.yurume, 'inis');
   }
   if (dusus >= 0.4) cinla(d);
@@ -549,19 +656,24 @@ function yonYardimi(d) {
     const fark = (kenar - onKenar) * yon;
     if (fark > 0 && fark < pay) {
       const ayak = p.x + yon * O.yariEn;
-      if ((yon > 0 && ayak < s.x0) || (yon < 0 && ayak > s.x1)) p.x += yon * Math.min(fark, 1.2 * ADIM);
+      if ((yon > 0 && ayak < s.x0) || (yon < 0 && ayak > s.x1)) {
+        const yeni = { ...p, x: p.x + yon * Math.min(fark, 1.2 * ADIM) };
+        if (bosMu(d, oyuncuKutusu(yeni))) p.x = yeni.x;
+      }
     }
   }
 }
 
-function basamakDene(d, s) {
+// Alçak basamağa (≤ 0,25 m) yürüyerek çıkma; x ya da z yönünde.
+function basamakDene(d, s, yx, yz) {
   const p = d.oyuncu;
   const fark = s.y1 - p.y;
   if (fark <= 0 || fark > 0.25 || s.gorunmez) return false;
-  const yeni = { ...p, x: p.x + isaret(p.vx) * 0.05, y: s.y1 + EPS };
+  const yeni = { ...p, x: p.x + yx * 0.05, z: p.z + yz * 0.05, y: s.y1 + EPS };
   if (!bosMu(d, oyuncuKutusu(yeni))) return false;
   p.y = s.y1;
   p.x = yeni.x;
+  p.z = yeni.z;
   return true;
 }
 
@@ -581,14 +693,17 @@ function kenarTutunmaDene(d, s, g) {
   const kenarX = yon > 0 ? s.x0 : s.x1;
   const ustteYer = { x: kenarX + yon * (O.yariEn + 0.1), y: ust + EPS, z: s.hat ?? p.z, egik: false };
   if (!bosMu(d, oyuncuKutusu(ustteYer, O.egikBoy))) return false;
+  // asılırken gövde bir şeye girmemeli
+  if (!bosMu(d, oyuncuKutusu({ x: p.x, y: ust - O.boy, z: ustteYer.z }, O.boy))) return false;
   p.durum = 'tutunma';
   p.durumSure = 0;
   p.vx = p.vy = p.vz = 0;
   p.yon = yon;
   p.y = ust - O.boy;
-  if (s.hat !== undefined) p.z = s.hat;
-  p.tutunma = { kenarX, ust, z: ustteYer.z };
+  p.z = ustteYer.z;
+  p.tutunma = { kenarX, ust, z: ustteYer.z, ustX: ustteYer.x }; // tırmanış, denetlenen bu yerde biter
   p.hedefZ = null;
+  p.kilitZ = null;
   olay(d, 'tutun', p);
   return true;
 }
@@ -601,7 +716,7 @@ function tutunmaAdim(d, g, ziplaBas) {
   if (yukari) {
     p.durum = 'tirmanma';
     p.durumSure = 0;
-    p.tirmanma = { x0: p.x, y0: p.y, x1: t.kenarX + p.yon * (O.yariEn + 0.12), y1: t.ust, z: t.z };
+    p.tirmanma = { x0: p.x, y0: p.y, x1: t.ustX, y1: t.ust, z: t.z };
     olay(d, 'tirman', p);
   } else if (birak) {
     p.durum = 'serbest';
@@ -609,6 +724,7 @@ function tutunmaAdim(d, g, ziplaBas) {
     p.x -= p.yon * 0.05;
     p.yer = false;
     p.tepeY = p.y;
+    p.kilitZ = p.z;
     p.tutunma = null;
   }
 }
@@ -633,6 +749,7 @@ function tirmanmaAdim(d) {
     // üstteki zemini bul
     const alt = { ...oyuncuKutusu(p), y0: p.y - 0.05, y1: p.y + 0.01 };
     katilariGez(d, null, (s) => { if (ortusur(alt, s)) p.zemin = s; });
+    odaGuncelle(d);
   }
 }
 
@@ -653,31 +770,43 @@ function itmeKontrol(d, g) {
   d.sandiklar.forEach((s, i) => {
     if (p.itilen >= 0) return;
     if (Math.abs(s.y0 - p.y) > 0.1) return;
-    if (kutu.z1 < s.z0 - 0.05 || kutu.z0 > s.z1 + 0.05) return;
+    // sandığın derinliğinde olmalı (köşesinden tutulmaz)
+    if (Math.abs(p.z - (s.z0 + s.z1) / 2) > (s.z1 - s.z0) / 2) return;
     const sag = s.x0 - kutu.x1;
     const sol = kutu.x0 - s.x1;
     if (sag >= -EPS && sag < 0.1) { p.itilen = i; p.itmeYon = 1; }
     else if (sol >= -EPS && sol < 0.1) { p.itilen = i; p.itmeYon = -1; }
-    if (p.itilen >= 0) { p.yon = p.itmeYon; p.itmeSure = 0; olay(d, 'tut', p); }
+    if (p.itilen >= 0) { p.yon = p.itmeYon; p.itmeSure = 0; olay(d, 'tut', p, { sandik: s.id }); }
   });
 }
 
 function kolDene(d) {
   const p = d.oyuncu;
-  const k = d.bolum.kol;
-  if (d.kol.cekildi) return;
-  if (Math.abs(p.x - k.x) > 0.8 || Math.abs(p.y - k.y) > 0.3) return;
-  d.kol.cekildi = true;
-  d.kapi.acik = true;
-  d.tas.durdu = true;
-  olay(d, 'kol', k);
-  olay(d, 'kapi', { x: d.kapi.x0, y: d.kapi.y0, z: 0 });
-  if (d.tas.calisiyor) olay(d, 'tas-dur', d.bolum.tas);
-  d.tas.calisiyor = false;
-  const no = d.bolum.kayitNoktalari.findIndex((k2) => k2.tetik === 'kol');
+  for (const k of d.bolum.kollar) {
+    if (d.kollar[k.id]) continue;
+    if (Math.abs(p.x - k.x) > 0.8 || Math.abs(p.y - k.y) > 0.3 || Math.abs(p.z - k.z) > 0.6) continue;
+    kolCek(d, k);
+    return;
+  }
+}
+
+function kolCek(d, k) {
+  d.kollar[k.id] = true;
+  olay(d, 'kol', k, { id: k.id });
+  const kapi = d.kapilar.find((x) => x.id === k.acar);
+  if (kapi && !kapi.acik) {
+    kapi.acik = true;
+    olay(d, 'kapi', { x: (kapi.x0 + kapi.x1) / 2, y: kapi.y0, z: (kapi.z0 + kapi.z1) / 2 }, { id: kapi.id });
+  }
+  if (k.tasDurdurur && !d.tas.durdu) {
+    olay(d, 'tas-dur', d.bolum.tas, { kalici: true });
+    d.tas.durdu = true;
+    d.tas.calisiyor = false;
+    if (d.bolum.icCark) olay(d, 'cark-dur', d.bolum.icCark);
+  }
+  if (k.nobet) d.dusman.nobetCagir = true;
+  const no = d.bolum.kayitNoktalari.findIndex((kn) => kn.tetik === `kol:${k.id}`);
   if (no > d.kayitNo) kayitAl(d, no);
-  const e = d.dusman;
-  if (e.durum !== 'av') { e.durum = 'kusku'; e.sebep = 'kol'; e.sure = 0; e.gorSure = 0; e.hedefX = p.x; olay(d, 'dusman-kusku', e); }
 }
 
 // ---------------------------------------------------------------- çan
@@ -700,11 +829,11 @@ function canAdim(d, g) {
   // bezi açık çan koşarken çınlar (en çok 0,6 sn'de bir)
   if (p.kademe === 'kosma') cinla(d);
   if (c.cevap && d.t >= c.cevap.zaman) {
-    const hx = c.cevap.hedefX;
-    const yon = isaret(hx - p.x);
-    const cev = { x: p.x + yon * Math.min(8, Math.abs(hx - p.x)), y: p.y + CAN.cevapYukseklik + 2, z: -1, yon, hedefX: hx };
+    const h = c.cevap.hedef;
+    // cevap hedefin üstünden, Çınar'ın en az 6 m yukarısından gelir
+    const cev = { x: h.x, y: Math.max(h.y, p.y) + CAN.cevapYukseklik, z: h.z, yon: isaret(h.x - p.x) || 1, hedef: { ...h } };
     c.sonCevap = { ...cev, t: d.t };
-    olay(d, 'abla-cevap', cev, { yon, hedefX: hx });
+    olay(d, 'abla-cevap', cev, { yon: cev.yon, hedef: cev.hedef });
     c.cevap = null;
   }
 }
@@ -724,13 +853,17 @@ function canCal(d) {
   d.sayac.calis++;
   olay(d, 'can-cal', p);
   gurultu(d, p, SES_YARICAP.can, 'can');
-  c.cevap = { zaman: d.t + CAN.cevapGecikme, hedefX: cevapHedefi(d) };
+  c.cevap = { zaman: d.t + CAN.cevapGecikme, hedef: cevapHedefi(d) };
 }
 
 export function cevapHedefi(d) {
   const p = d.oyuncu;
-  for (const c of d.bolum.cevaplar) if (icinde(c, p.x, p.y)) return c.hedefX;
-  return p.x + 10;
+  for (const c of d.bolum.cevaplar) {
+    if (!icinde3(c, p.x, p.y, p.z)) continue;
+    if (c.kosul && d.kollar[c.kosul.kol] !== c.kosul.cekildi) continue;
+    return c.hedef;
+  }
+  return { x: p.x + 10, y: p.y, z: p.z };
 }
 
 // ---------------------------------------------------------------- test yardımcıları
@@ -738,10 +871,12 @@ export function cevapHedefi(d) {
 // Bot ileriye bakarken dünyayı kopyalar. Bölüm verisi paylaşılır.
 export function dunyaKopyala(d) {
   const { bolum, ...geri } = d;
+  const zemin = d.oyuncu.zemin;
   const k = structuredClone(geri);
   k.bolum = bolum;
-  // zemin referansı statik katıya işaret ediyorsa aynı nesneyi kullan
-  if (d.oyuncu.zemin && bolum.katilar.includes(d.oyuncu.zemin)) k.oyuncu.zemin = d.oyuncu.zemin;
+  // zemin referansı statik katıya ya da sandığa işaret ediyorsa aynı nesneyi kullan
+  if (zemin && bolum.katilar.includes(zemin)) k.oyuncu.zemin = zemin;
+  else if (zemin) { const i = d.sandiklar.indexOf(zemin); if (i >= 0) k.oyuncu.zemin = k.sandiklar[i]; }
   return k;
 }
 
