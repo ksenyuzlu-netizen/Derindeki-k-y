@@ -1,0 +1,204 @@
+# Tasarım: kurallar ve sayılar
+
+Durum: taslak (18 Aralık 2026). Dayanak: `docs/HIKAYE.md`, `docs/arastirma/00-ozet.md`.
+Parantez içindeki "Ö21" gibi işaretler `00-ozet.md` içindeki kural numarasıdır.
+Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzeltilecek.
+
+## 1. Temel ölçüler
+
+| Ölçü | Değer | Not |
+| --- | --- | --- |
+| Çınar'ın boyu (1 Ç) | 1,1 m | Hareket birimi Ç, ses birimi m; ikisi bu satırla bağlanır. |
+| Devlerin boyu | 3,4–4,2 m (3,1–3,8 Ç) | Ö18: en az 3 kat. Terzi 4,2 m, Değirmenci 3,4 m, Bekçi 3,8 m. |
+| Oynanış derinliği | Oda tabanında en fazla 3 m | Kiriş, kenar, boru: derinlik kilitli (Ö4). |
+| Ekran | Yatay, 16:9 ile 19.5:9 arası | Dik tutulunca oyun durur (Ö103). |
+| Kare hızı | 60 fps hedef, 10 sn ortalaması < 50 ise 30 fps | Ö98. |
+
+## 2. Kontrol
+
+### 2.1 Dokunmatik düzen
+
+- **Sol yarı (%40):** serbest çubuk. Parmağın değdiği yerde açılır, yarıçapı 64 pt. Kalkınca kaybolur.
+- **Sağ alt:** 3 tuş, her biri 64×64 pt, aralar 24 pt (Ö104). Yay biçiminde dizili, başparmak alanında.
+
+| Tuş | Dokun | Basılı tut |
+| --- | --- | --- |
+| Zıpla | Zıplar (havada tekrar basılırsa bir şey olmaz) | Zıplama yüksekliği değişmez; basılı tutmanın etkisi yok |
+| Tut | Eşyayı al, kolu çek, kapıyı it, bırak | İtme-çekme ve taşıma (Ö9) |
+| Çan | Bez açıksa çanı çalar | 0,5 sn: bezi açar ya da sarar |
+
+- Hiçbir hareket aynı anda 2'den fazla dokunuş istemez (Ö8). Koşma için ayrı tuş yok.
+- Ekranda yazı, ölçer, simge yok. Tuşlar yarı saydam çizgi şekillerdir: ok, el, çan.
+
+### 2.2 Hareket sayıları
+
+| Hareket | Sayı | Kaynak |
+| --- | --- | --- |
+| Yürüme | 1,5 Ç/sn (1,65 m/sn); çubuk %15–70 itilince | Ö1 |
+| Koşma | 3 Ç/sn (3,3 m/sn); çubuk %70'ten fazla itilince | Ö1 |
+| Eğilerek yürüme | 0,8 Ç/sn; çubuk aşağı %60'tan fazla çekilince | Ö1 |
+| Hızlanma / durma | Tam hıza 0,15 sn, durmaya 0,10 sn | Ö2 |
+| Zıplama | Yükseklik 0,9 Ç, uzunluk koşarken 2,2 Ç, yürürken 1,4 Ç | Gri kutuda ayarlanacak |
+| Kenar affı | Kenardan çıktıktan 0,10 sn sonra bile zıplanır | Ö3 |
+| Erken basış | İnişten 0,12 sn önce basılan zıplama inişte yapılır | Ö3 |
+| Otomatik tutunma | El kenara 0,25 Ç'den yakınsa tutunur | Ö7 |
+| Tırmanma | Tutunulan kenara çıkış 0,6 sn; çubuk yukarı ya da zıpla | Gri kutuda ayarlanacak |
+| Zıplama yönü yardımı | Hedefe yatay uzaklık 0,3 Ç'den kısaysa yön hedefe döner | Ö5 |
+| İtme-çekme | Hafif eşyada hız %70, ağırda %40; tek itme en fazla 6 sn | Ö9 |
+| Çamur | Diz boyu: hız %60, zıplama %50. Bel boyu: zıplama yok, hız %40 | Ö10 |
+| Düşme | 2,5 Ç'den yüksekten düşüş ölüm; 1,5–2,5 Ç arası 0,4 sn sendeleme | Gri kutuda ayarlanacak |
+
+### 2.3 Derinlik
+
+- Oda tabanında çubuk yukarı-aşağı derinliğe yürütür; derinlik en fazla 3 m.
+- Kiriş, kenar, boru ve bütün zıplama hatlarında derinlik kilitlidir. Bu yerlerde derinlik hatası yüzünden düşme sayısı testte 0 (Ö4).
+- Derinliğe doğru zıplama bölüm başına en fazla 1, yalnızca düşman yokken; kovalamacada hiç yok (Ö6).
+- Atlayışta derinlik hizalama: zıplama başlarken hedef kenar aynı hatta değilse ama 0,4 m içindeyse Çınar hedefin hattına kayar.
+
+### 2.4 Bağlam duruşları
+
+Çamurda bata çıka yürüme, suda yürüme, dar yükseklikte parmak ucu, alçak tavanda eğilme (Ö11). Duruşlar kendiliğinden olur, tuş istemez.
+
+### 2.5 Zamanlama
+
+- Hassas zamanlama penceresi en az 0,4 sn; sahne başına en fazla 1 zamanlamalı eylem; dövüş yok (Ö12).
+- Bölüm 1'deki ilk tehlike, oyuncu en az 3 dk oynadıktan sonra gelir (Ö13).
+
+## 3. Çan
+
+Çan, oyunun ana mekaniğidir. Çınar onu boynundaki iple taşır.
+
+| Durum | Ne olur |
+| --- | --- |
+| Bez sarılı | Çan hiç ses çıkarmaz: koşarken, zıplarken, düşerken de (Ö80). |
+| Bezi açma / sarma | Çan tuşu 0,5 sn basılı tutulur; Çınar bezi açar ya da sarar. Bu sırada yürüyebilir, koşamaz. |
+| Bez açık, yürürken | Ses yok. |
+| Bez açık, koşarken ya da zıplarken | Çan kendiliğinden hafifçe çınlar: ses düzeyi "koşma" sayılır (9 m). Bezi açık bırakmanın bedeli budur. |
+| Çalmak | Bez açıkken Çan tuşuna dokunmak. Çalış 0,8 sn sürer; art arda çalış en az 1,5 sn arayla. |
+| Ablanın cevabı | Çalıştan 1,5–3 sn sonra, doğru yönden, boğuk bir çan sesi (Ö80). Cevap ana ezginin ilk 2 notasıdır (Ö85). |
+| Düşmana etkisi | Bezsiz çalış, o odadaki düşmanı 1 sn içinde çanın çalındığı yere döndürür (Ö27). Terzi için bkz. 5.2. |
+| Müzik | Çalış anında müzik susar, cevap bitene kadar (en fazla 4 sn) dönmez (Ö85). |
+
+- Cevabın gösterdiği yön: bir sonraki zorunlu geçidin yönü. Çatalda doğru kolu gösterir.
+- Cevabın görsel eşi: çalıştan sonra o yöndeki su birikintisinde halkalar oluşur ve yön tarafındaki bir ip, bez ya da yaprak hafifçe kıpırdar (Ö82).
+- Bölüm 1'de çan yalnız yön gösterir. Tehlike çağırması Bölüm 2'de öğretilir (Ö49).
+- Oyuncu finale kadar çanı en az 15 kez bezsiz çalmış olur; bölümler bunu zorunlu çalışlarla sağlar (Ö67).
+
+## 4. Kamera
+
+- Yandan bakan, perspektif kamera. Dikey görüş açısı 30°. Çınar ekran yüksekliğinin %10–14'ü (Ö18); bu, Çınar'ın derinliğinde yaklaşık 8–11 m'lik görüş yüksekliği demek.
+- Kadraj "bebek evi" gibidir: her oda önceden yerleştirilmiş bir kamera hattına sahiptir; kamera o hat üstünde Çınar'ı izler.
+- Çınar'ın gittiği yönde ekranın %20–25'i kadar önde durur (Ö15). Yatay ölü bölge ekranın %15'i (Ö16).
+- Atlayış, kiriş ve tutunma alanlarında kamera yandan en fazla 5° sapar, sallanma ±1° (Ö14). Atlayışta dikey kıpırdamaz, inişten 0,3–0,5 sn sonra oturur (Ö16).
+- İniş noktası ekran kenarından en az %15 içeride görünür (Ö15). İniş noktaları alt köşelerdeki başparmak alanlarına (%20) düşmez (Ö18).
+- Oyuncu oynarken kesme yok; oda değişimi 0,8–1,2 sn kayışla (Ö17).
+- Kontrolün alındığı an bütün oyunda en fazla 5 kez, her biri en fazla 3 sn (Ö19). Bu beş an `docs/SAHNELER.md` içinde listelenir.
+- Kovalamacada kamera Çınar'ı ve kovalayanı birlikte gösterir (Ö59).
+- Düşman kadraja girmeden en az 2 sn önce ses, gölge ya da ışıkla haber verilir (Ö58).
+
+## 5. Düşmanlar
+
+### 5.1 Ortak kurallar
+
+| Kural | Değer | Kaynak |
+| --- | --- | --- |
+| Durumlar | Sakin → Kuşku → Av; durum değişimi 0,2 sn içinde ses ve beden hareketiyle belli olur | Ö20 |
+| Kuşkudan yakalamaya | En az 0,8 sn; bu sürede saklanan kurtulur | Ö21 |
+| Yakalama mesafesi | Animasyondaki erişimi en fazla %10 aşar | Ö22 |
+| Arama | Son bilinen noktada 6–10 sn; en fazla 2 saklanma yerine bakar; sonra rotasına döner | Ö28 |
+| Sert örtü | Görülmeden saklanan Çınar'ı hiçbir düşman bulamaz | Ö29 |
+| Kaçış payı | Görülen Çınar'a en az 1,5 sn kaçış süresi kalır | Ö29 |
+| Ekran dışı | Ekranda görünmeyen düşman fark etmez | Ö31 |
+| Kural sabitliği | Süre ve mesafeler oyun boyunca değişmez; istisna en fazla 1, önceden gösterilir | Ö30 |
+| Hız | Devriye 1,2 m/sn; av 3,0 m/sn (Çınar koşusu 3,3 m/sn) | Gri kutuda ayarlanacak |
+| Rastgelelik | Yok; her denemede aynı rota | Ö57 |
+| Sahnede kalma | Bir dev tek başına en fazla 12 dk; iki dev Bölüm 5'ten önce aynı odada buluşmaz | Ö40 |
+
+### 5.2 Terzi (Bölüm 2): görmez, iplerin titreşimini hisseder
+
+- Sokak boyunca gerili ipler vardır: çamaşır ipleri, kumaş askıları, evden eve geçen bez şeritler.
+- Çınar'ın değdiği, üstünden geçtiği ya da tutunduğu ip titrer. **1** titreşimde Terzi başını o yöne çevirir (Kuşku). **3 sn** içinde **2.** titreşim gelirse oraya yürür (Av) (Ö23).
+- Yerdeki sesi, ışığı ve Çınar'ı görmez; ipe değmeyen Çınar'ı fark etmez.
+- **Çan ve Terzi:** Terzi çanı kulağıyla değil, iplerle duyar. Bezsiz çan gerili bir ipe 4 m'den yakın çalınırsa ip vızıldar; bu, tek başına 2 titreşim sayılır ve Terzi oraya yürür. İpe 4 m'den uzakta çalınan çanı Terzi hissetmez. Böylece çan, Terzi'yi istenen yere çekmek için kullanılabilir.
+- Terzi parmaklarıyla ipleri yoklar; yoklarken ipe asılı küçük eşyalar sallanır (görsel uyarı).
+
+### 5.3 Değirmenci (Bölüm 3): çok iyi duyar, taş dönerken duyamaz
+
+| Ses | Duyma mesafesi (taş dururken) |
+| --- | --- |
+| Yürüme | 3 m |
+| Koşma, bezi açık çanın çınlaması | 9 m |
+| Düşme, eşya devirme | 12 m |
+| Bezsiz çan | Bütün oda (en az 20 m) |
+
+- Taş dönerken bütün duyma mesafeleri 0 m (Ö25). Taş durmadan 1,5 sn önce yavaşlama gıcırtısı duyulur.
+- Görüşü zayıftır: yalnız önündeki 2 m'lik alanı görür. Un tozu yüzünden gözlerini kısar (beden dili).
+- Kuşkuda elini kulağına götürür (Ö20).
+
+### 5.4 Bekçi (Bölüm 4): feneriyle görür, karanlıkta kördür
+
+- Fener ışığı bir koni çizer. Koninin dışında hiç görmez (Ö26).
+- Koninin merkezindeki Çınar'ı 0,8 sn, kenardakini 1,2 sn sonra yakalar (Ö26). Bu sürede koniden çıkan kurtulur.
+- Koninin yumuşak kenarı en fazla %10, içi dışından en az 4 kat parlak; yarı aydınlık yok (Ö93).
+- Duyması zayıftır: yalnız düşmeyi (6 m) ve bezsiz çanı (bütün meydan) duyar; duyduğu yere feneri çevirir.
+- Kuşkuda feneri kaldırır (Ö20).
+
+### 5.5 Set (Bölüm 5): yükselen su ve üçü birden
+
+- Yeni kural yok (Ö45). Üç dev, kendi duyusuyla, öğrenilmiş kurallarla gelir; ama hep ayrı odalarda ve sırayla.
+- Su, parça başına sabit hızla yükselir (her denemede aynı, Ö57). Su Çınar'ın başını 2 sn aşarsa ölüm (kararma).
+
+## 6. Saklanma
+
+| Saklanma yeri | Ne sağlar |
+| --- | --- |
+| Sert örtü (sandık, yatırılmış dolap, fıçı, kerevet altı) | Görülmeden girilirse tam güvenli (Ö29). |
+| Yumuşak örtü (asılı kumaş, uzun ot, gölge) | Yalnız görmeye karşı; titreşim ve sesi kesmez. |
+| Karanlık | Yalnız Bekçi'ye karşı tam güvenli. |
+| Dönen taşın gürültüsü | Yalnız Değirmenci'ye karşı tam güvenli. |
+
+- Saklanmaya girmek: eğilerek saklanma yerine yürümek. Tuş istemez.
+- Saklanırken çubuk bırakılırsa Çınar nefesini tutar (yalnız ses ve beden dili; süre sınırı yok).
+
+## 7. Ölüm ve kayıt noktası
+
+- Yakalanınca: yakalanma sahnesi en fazla 1 sn, kararmayla biter (Ö61). Aynı yerde 2. ölümden sonra 0,5 sn.
+- Kontrol en geç 1,5 sn'de geri gelir: 0,6 sn kararma + en fazla 0,9 sn kurulum; yükleme ekranı yok (Ö52).
+- Tekrar oynanan kısım kovalamacada en fazla 20 sn, sakin yerde en fazla 45 sn; boş yürüme en fazla 10 sn (Ö53).
+- Kovalamacanın ilk saniyesinde, 20 sn'den uzunsa ortasında da kayıt noktası var (Ö53).
+- Kayıt görünmez ve otomatik. Ölünce çanın bezi, itilen eşyalar ve düşmanın yeri kayda döner; ilerleme eşyaları yeniden çıkar (Ö54).
+- Her kayıtta ilerleme 1 sn içinde cihaza yazılır; sayfa kendiliğinden yeniden yüklenirse en fazla 1 kayıt noktası kaybolur (Ö101).
+- Ölüm görüntüsü: kan, yara yok. Dev Çınar'ı kavrar, ekran kararır.
+
+## 8. Kovalamaca
+
+- 20–40 sn sürer, yaklaşık 0,5 sn'lik 1 hatayı affeder (Ö55).
+- Bölüm başına en fazla 2 kovalamaca, biri sonda (Ö44).
+- Kaçış yolunda takılma köşesi yok; yol derinlikte en az 2 Ç geniş (Ö59).
+- Her çatalda doğru yolu 1 ışık gösterir; yanlış yol 2 sn içinde çıkmaz olduğunu belli eder; bir yönde en fazla 2 çıkmaz (Ö60).
+- En az 1 kovalamaca müziksizdir (Ö88).
+
+## 9. Sözsüz yardım
+
+- Çözüm eşyası ilk görüldüğünde ışık, renk ya da hareketle ayrılır (Ö47).
+- 60 sn ilerleme yoksa ikinci işaret (kuş havalanır, su damlar, bez kıpırdar); 120 sn'de üçüncüsü (Ö47).
+- Aynı yerde 3 ölümden sonra yolda 1 ek ışık işareti belirir; düşman değişmez (Ö63).
+- Çan her zaman isteğe bağlı bir ipucudur: bedeli düşmanı çağırmaktır.
+
+## 10. Erişilebilirlik ve iPhone
+
+- Her ses ipucunun görsel eşi var; oyun sessiz modda ve tam parlaklıkta baştan sona bitirilebilir (Ö82).
+- Açılışta yazısız, çan simgeli dokunma ekranı; ses ilk dokunuşla başlar (Ö102).
+- Dik tutulunca oyun durur ve yazısız "yan çevir" çizimi çıkar (Ö103).
+- Telefon araması gibi kesintide oyun 0,5 sn içinde durur (Ö102).
+
+## 11. Ölçüm ve test şartları
+
+| Ölçüt | Hedef | Nasıl ölçülür |
+| --- | --- | --- |
+| Derinlikten düşme | 0 | Bot ve rastgele tuş testi |
+| Bölüm bitirme | Her bölüm otomatik testte en az 20 kez baştan sona (Ö64) | Bot |
+| Ölümden dönüş | ≤ 1,5 sn | Test kaydı |
+| Kovalamaca başına ortalama ölüm | ≤ 3 (5 yeni oyuncu) | Kullanıcı denemesi (Ö62) |
+| Kare hızı | 60 fps hedef | iPhone'da açılıp kapanan gösterge |
+| Konsol hatası | 0 | Konsol denetimi |
