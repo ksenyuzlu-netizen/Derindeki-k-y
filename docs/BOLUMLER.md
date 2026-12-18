@@ -60,7 +60,7 @@ Düşman yok. Öğretilenler: yürüme, koşma, zıplama, tutunma, itme, eğilme
 | 1:30–2:40 | Batık çit, sığ su | N | Çınar durur, çanı kulağına götürür (beden dili ipucu). Oyuncu çan tuşunu basılı tutar, bez açılır; dokunur, çan çalar. 2 sn sonra sağdan cevap; o yöndeki suda halkalar. | Zorunlu çalış 1 | B2 |
 | 2:40–3:30 | Yarı gömülü evler | B | Zıplama ve otomatik tutunma: devrilmiş baca, çatı kenarı. Düşme ölümü yok (yükseklik < 2,5 Ç). | — | |
 | 3:30–4:30 | Bir avlu | B | Devrilmiş kapıyı itip çamurdan geçit yapmak (tek eşya, Ö46). Eşikte iki çift çizme. | — | B3 |
-| 4:30–5:30 | Büyük ev, pencereler | G (zararsız) | İlk tehlike sezgisi (oynanışın 3. dakikasından sonra, Ö13): Çınar pencerelerin önünden geçerken arkada dev bir gölge, içeriden dışarıya ağır adımlarla geçer. Çınar donar (kontrol 2 sn alınır). Gölge gider. | — | Kontrol alma 1/5 |
+| 4:30–5:30 | Büyük ev, pencereler | G (zararsız) | İlk tehlike sezgisi (oynanışın 3. dakikasından sonra, Ö13): Çınar pencerelerin önünden geçerken arkada dev bir gölge geçer: uzun, ince, parmakları önünde yoklayan (Terzi; Bölüm 2'de tanınacak). Çınar donar (kontrol 2 sn alınır). Gölge gider. | — | Kontrol alma 1/5 |
 | 5:30–6:30 | Çatal: iki sokak | B | Bez açılır, çalınır; cevap soldan. Sağ yol 2 sn içinde çıkmaz olduğunu belli eder (Ö60). Bölümün tek derinliğe zıplaması burada (Ö6). | Zorunlu çalış 2 | |
 | 6:30–7:30 | Sokağın girişi | N | Duvarda tebeşir çizimi. İlk gerili ip görünür; Çınar'ın omzu değince hafifçe sallanır (Bölüm 2'nin habercisi). Son çalış: cevap aşağıdan, sokağın içinden. | Zorunlu çalış 3 | B4, S2 (2. kez) |
 
@@ -116,16 +116,16 @@ Yeni duyu: ışık. Yeni çan kullanımı: çalıp feneri başka yöne çevirtme
 
 ## Bölüm 5: Set (7–10 dk) — Kaçış, kabulleniş
 
-Yeni kural yok (Ö45). Su yükselir; üç parça, her biri en fazla 40 sn, aralarında kayıt (Ö56). Üç dev sırayla, ayrı alanlarda, kendi kurallarıyla.
+Yeni kural yok (Ö45). Su yükselir; üç parça, her biri en fazla 40 sn, aralarında kayıt (Ö56). Devler parça parça çoğalır; son parçada üçü birden (hikâyedeki "hepsi birden"), her biri kendi kuralıyla.
 
 | Dakika | Yer | Kip | Ne olur | Çan | İpucu |
 | --- | --- | --- | --- | --- | --- |
 | 0:00–0:40 | Setin dibi | N | Duvar yükselir; üstünde onlarca su çizgisi. Uzaktan bir gürleme; su geri gelmeye başlıyor. | — | S10 (zorunlu) |
 | 0:40–1:20 | Setin dibi, iplerle bağlı iskele | K (parça 1, 40 sn) | Su yükselir. Yol, Terzi'nin iplerinden yapılmış iskele: ipe değmeden tırmanmak. Terzi aşağıda, ipleri yoklar. | — | |
 | 1:20–1:50 | Taş bir çıkıntı | N | Kayıt; nefes. | — | |
-| 1:50–2:30 | Setin içindeki su kanalları | K (parça 2, 40 sn) | Kanaldaki türbin döner ve durur (değirmen taşı gibi): Değirmenci kanalın öbür ucunda dinler. Türbin dönerken koşmak. | Zorunlu çalış 15 (türbin dönerken, yönü bulmak için) | |
+| 1:50–2:30 | Setin içindeki su kanalları | K (parça 2, 40 sn) | Kanaldaki türbin döner ve durur (değirmen taşı gibi): Değirmenci kanalın öbür ucunda dinler. Kanalın üstünde Terzi'nin ipleri gerili; ipe değmeden, türbin dönerken koşmak. | Zorunlu çalış 15 (türbin dönerken, yönü bulmak için) | |
 | 2:30–3:00 | Bakım boşluğu | N | Kayıt; nefes. | — | |
-| 3:00–3:40 | Setin yüzü, merdivenler | K (parça 3, 40 sn) | Bekçi'nin feneri yukarıdan tarar; karanlıkta tırmanmak. Su Çınar'ın ayaklarına ulaşır. | — | |
+| 3:00–3:40 | Setin yüzü, merdivenler | K (parça 3, 40 sn, üçü birden) | Bekçi'nin feneri yukarıdan tarar; merdivenlerde Terzi'nin ipleri; aşağıda Değirmenci, türbin durunca dinler. Karanlıkta, ipe değmeden, türbinin gürültüsünde tırmanmak. Su Çınar'ın ayaklarına ulaşır. | — | |
 | 3:40–5:00 | Setin üst ucuna yakın son çıkıntı | Final (oynanış) | Yol biter; duvarın son kısmı tırmanılamaz. Su yükselir. Üç dev, çıkıntının altında suyun içinde durur, saldırmaz, Çınar'a bakar. Çınar koşmayı bırakır. Oyuncu bezi açar ve çalar; çan bu kez susmaz, uzun çalar. Kontrol burada alınır (5/5). | **Final çalışı** | |
 | 5:00–6:30 | Göl kıyısı, yukarıda | Kapanış sinematiği | Yukarıda, kıyıda yaşlı bir kadın, elinde solmuş kırmızı ipli bir çan. Uzun yıllardır çaldığı çana ilk kez aşağıdan cevap gelir. Başını kaldırır. | Çınar'ın çanı aşağıdan | S11 |
 

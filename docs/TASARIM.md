@@ -121,6 +121,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 - Yerdeki sesi, ışığı ve Çınar'ı görmez; ipe değmeyen Çınar'ı fark etmez.
 - **Çan ve Terzi:** Terzi çanı kulağıyla değil, iplerle duyar. Bezsiz çan gerili bir ipe 4 m'den yakın çalınırsa ip vızıldar; bu, tek başına 2 titreşim sayılır ve Terzi oraya yürür. İpe 4 m'den uzakta çalınan çanı Terzi hissetmez. Böylece çan, Terzi'yi istenen yere çekmek için kullanılabilir.
 - Terzi parmaklarıyla ipleri yoklar; yoklarken ipe asılı küçük eşyalar sallanır (görsel uyarı).
+- Yürüyüşü: kısa ve sık adımlarla süzülür (adım aralığı 0,3 sn, Ö35; devriyede adım boyu yaklaşık 0,36 m). Bu yürüyüş hazır animasyonla değil, kodla yapılır; ayak kayması olmasın.
 
 ### 5.3 Değirmenci (Bölüm 3): çok iyi duyar, taş dönerken duyamaz
 
@@ -145,7 +146,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 
 ### 5.5 Set (Bölüm 5): yükselen su ve üçü birden
 
-- Yeni kural yok (Ö45). Üç dev, kendi duyusuyla, öğrenilmiş kurallarla gelir; ama hep ayrı odalarda ve sırayla.
+- Yeni kural yok (Ö45); yalnız öğrenilmiş kurallar birleşir. Hikâyedeki "hepsi birden" son parçada olur: 1. parçada Terzi, 2. parçada Değirmenci ile Terzi'nin ipleri, 3. parçada üçü birden (Bekçi'nin feneri tarar, yolda ipler var, türbinin sesi Değirmenci'yi örter ya da açar). Her dev kendi duyusunu kullanır; kurallar değişmez (Ö30).
 - Su, parça başına sabit hızla yükselir (her denemede aynı, Ö57). Su Çınar'ın başını 2 sn aşarsa ölüm (kararma).
 
 ## 6. Saklanma
