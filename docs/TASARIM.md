@@ -91,7 +91,22 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 
 - Yandan bakan, perspektif kamera. Dikey görüş açısı 30°. Çınar ekran yüksekliğinin %10–14'ü (Ö18); bu, Çınar'ın derinliğinde yaklaşık 8–11 m'lik görüş yüksekliği demek.
 - Kadraj "bebek evi" gibidir: her oda önceden yerleştirilmiş bir kamera hattına sahiptir; kamera o hat üstünde Çınar'ı izler. Kameraya yakın duvarlar kesilir (görünmez).
-- Derinlikte kamera Çınar'ı yarı hızla izler: kamZ = odanın merkezi + 17 m + 0,5 × (Çınar'ın z'si − merkez); ölü bölge ±0,6 m. Aşağı eğim odaya göre 4–5°, taş odasında 10°.
+- Derinlikte kamera Çınar'ı yarı hızla izler: kamZ = odanın merkezi + uzaklık (çoğunda 17 m, taş odasında 16 m) + 0,5 × (Çınar'ın z'si − merkez); ölü bölge ±0,6 m.
+- Kamera tam yandan değil, biraz yukarıdan bakar; her odanın kendi açısı var (Aralık 2026):
+
+  | Görünüm | Aşağı eğim | Yana dönüş | Neden |
+  |---|---|---|---|
+  | O1 avlu | 14° | −4° | geniş, çamur ve set okunsun |
+  | O2 ambar | 15° | +5° | asma kat ve raflar üst üste binmesin |
+  | O4 kuyu | 18° | +3° | çukur ve kiriş yukarıdan okunsun |
+  | O3 taş odası | 22° | 0° | saklanma yerleri ve devin yolu kuşbakışına yakın |
+  | O5 çark odası | 16° | −5° | çark ve basamaklar |
+  | Kovalamaca düzleri | 12° | 0° | hız ve uzaklık okunsun |
+  | Kovalamaca dönüşü | 30° | 0° | derinliğe dönen yol üstten görünsün |
+
+- Oda geçişi: yana geçişte iki oda birlikte görünür, kamera kayar. Derinliğe geçişte (öne ya da arkaya) bebek evi kesimi yeni odanın kesimine hemen atlar, açı ve konum 1,2 sn kayar; eski odanın Çınar'ın önünde kalan ara duvarı hemen gider. Böylece geçişte ekranı gri duvar kaplamaz, yeni oda arkadan "büyümez".
+- Kemer altındaki Çınar'ın üstündeki kemer çizilmez (yukarıdan bakan kamera onu kapatmasın).
+- Kameradan Çınar'a giden çizgiyi kesen raf, blok, basamak, kerevet, çuval, sandık, kiriş vb. 0,12 sn'de %28 saydamlığa solar; Çınar çıkınca geri gelir. Test: bot oynarken Çınar her an kadrajda, boyu ekranın %8–15'i, opak bir şeyin arkasında 1 sn'den uzun kalmaz.
 - Çınar'ın gittiği yönde ekranın %20–25'i kadar önde durur (Ö15). Yatay ölü bölge ekranın %15'i (Ö16).
 - Atlayış, kiriş ve tutunma alanlarında kamera yandan en fazla 5° sapar, sallanma ±1° (Ö14). Atlayışta dikey kıpırdamaz, inişten 0,3–0,5 sn sonra oturur (Ö16).
 - İniş noktası ekran kenarından en az %15 içeride görünür (Ö15). İniş noktaları alt köşelerdeki başparmak alanlarına (%20) düşmez (Ö18).
@@ -238,9 +253,9 @@ Düz koridor yerine altı odalı düzen onaylandı (`docs/harita/yerlesim.json`)
 | Değirmenci | Devriye (bekleme ve bakma yönleriyle), kuşku, arama, av, nöbet. Kol çekilince 0,2 sn kuşku, 1,6 m/sn ile nöbet yerine yürür. Yakalama yatay 1,45 m içinde, yalnız Çınar bir odanın içindeyken (kapı şeridinde değil), avın 0,7. saniyesinden sonra. |
 | Saklanma | Taş odasında dört yer: kemer (H0, sert), çuvallar (H1, sert), asılı bez (H2, yumuşak), sandıklar (H3, sert). |
 | Çanın cevabı | Cevap bir hedef noktadan gelir: o andaki ilerlemeye göre (hangi kol çekildi) bir sonraki geçit. Ses kaynağı hedefin üstünde, Çınar'dan en az 6 m yukarıda. |
-| Kovalamaca | Savak kapağından çıkınca başlar. Dev yolu izler; arada 8 m'den fazla açılırsa 3,6 m/sn, değilse 3,0 m/sn koşar. Yol sonunda dış çarkın gürültü alanına giren Çınar'ı kaybeder ve durur. Bot ortalaması ≈ 23,5 sn. |
+| Kovalamaca | Savak kapağından çıkınca başlar. Dev nöbet yerinden yolun başına 6 m/sn atılır (Çınar'ın kaçış payı ≈ 2 sn), sonra yolu izler; arada 8 m'den fazla açılırsa 3,6 m/sn, değilse 3,0 m/sn koşar. Yol sonunda dış çarkın gürültü alanına giren Çınar'ı kaybeder ve durur. Bot ortalaması ≈ 23,5 sn. |
 | Kayıt | Kayıt anahtarı `derindeki-koy-kayit-v2`; kapılar, kollar, sandıklar, taş ve çanın bezi kaydedilir. Alçak kemerde doğan Çınar eğik doğar. |
 | Tırmanma | Tırmanış, tutunurken boş olduğu denetlenen yerde biter (dar kenarlarda duvara girmez). |
 | Nöbet (iPhone denemesi) | Kol çekilince dev taşın sol arkasına (32,6; −9,4) gider, kulağı taşta. Ön şerit, saklanma yerleri ve savak kapısı arasındaki bütün yollar ondan 3 m'den uzak: yürüyen duyulmaz, koşan duyulur. Savak kapısı kol çekilince gümüş-mavi yanar. (İlk hâlinde yol 2 m yandan geçiyordu ve yalnız sessiz adımla aşılıyordu; telefonda takılındı.) |
 | Görülerek saklanma | Dev, görerek saklanılan ama uzanamadığı yerdeki (kemer, çuval arkası) Çınar'ın izini bir aramadan sonra kaybeder ve sakinleşir. Sonsuz bekleşme olmaz. |
-| Dokunmatik yardımlar | Tutununca çubuğun hafif itilmesi (%15) tırmandırır; bırakmak için aşağı ya da geri yön baskın olmalı. Köşeye ya da alçak taşa 0,5 m'den az payla takılan Çınar boşluğa doğru kayar (zemin olmayan yere kaymaz). Havada kalkış hızı korunur: koşu zıplamasında çubuk gevşese de atlayış kısalmaz. Kovalamaca başlayınca savak eşiği arkadan kapanır (görünmez duvar), O3'e geri kayılmaz. |
+| Dokunmatik yardımlar | Tutununca çubuğun hafif itilmesi (%15) tırmandırır; bırakmak için aşağı ya da geri yön baskın olmalı. Köşeye ya da alçak taşa 0,5 m'den az payla (kovalamacada 1 m) takılan Çınar boşluğa doğru kayar (zemin olmayan yere, ince duvarın arkasına kaymaz); önce çubuğun eğik olduğu yana, eğim küçükse ya da o yan kapalıysa öbür yana da bakar. Tırmanmak için ileri itiş aşağı itişten az olmamalı. Bırakılan kenar 0,4 sn içinde aynı kenara yeniden tutunulmaz. Havada kalkış hızı korunur: koşu zıplamasında çubuk gevşese de atlayış kısalmaz. Kovalamaca başlayınca savak eşiği arkadan kapanır (görünmez duvar), O3'e geri kayılmaz. |

@@ -484,7 +484,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   if (rx.carpan && Math.abs(rx.m) < Math.abs(p.vx * ADIM) - EPS) {
     if (!p.yer && kenarTutunmaDene(d, rx.carpan, g)) return;
     if (p.yer && basamakDene(d, rx.carpan, isaret(p.vx), 0)) return;
-    if (p.yer && !zKilitli && p.itilen < 0 && Math.abs(gx) >= Math.abs(gz)) koseKaydir(d, kutu, 'x', isaret(p.vx), gz);
+    if (p.yer && !zKilitli && p.itilen < 0 && Math.abs(gx) >= Math.abs(gz)) koseKaydir(d, kutu, 'x', isaret(p.vx), gz, gx);
     p.vx = 0;
   }
   // çekme: sandık oyuncuyu izler
@@ -503,7 +503,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   kutu.z0 += rz.m; kutu.z1 += rz.m;
   if (rz.carpan && Math.abs(rz.m) < Math.abs(p.vz * ADIM) - EPS) {
     if (p.yer && zHedef === null && basamakDene(d, rz.carpan, 0, isaret(p.vz))) return;
-    if (p.yer && zHedef === null && p.itilen < 0 && Math.abs(gz) > Math.abs(gx)) koseKaydir(d, kutu, 'z', isaret(p.vz), gx);
+    if (p.yer && zHedef === null && p.itilen < 0 && Math.abs(gz) > Math.abs(gx)) koseKaydir(d, kutu, 'z', isaret(p.vz), gx, gz);
     p.vz = 0;
   }
 
@@ -686,24 +686,38 @@ function yonYardimi(d) {
 // Köşe kaydırma: bir köşeye ya da alçak taşa 0,5 m'den az payla takılınca öteki eksende boşluğa doğru kayar
 // (dokunmatik çubukta birkaç derecelik sapma takılmaya dönmesin). Zemin olmayan yere kaydırmaz.
 const KOSE_PAY = 0.5;
+const KOSE_PAY_KOVALAMACA = 1.0;
 const KOSE_HIZ = 2;
-function koseKaydir(d, kutu, ek, yon, oteki) {
+function koseKaydir(d, kutu, ek, yon, oteki, ana) {
   const yan = ek === 'x' ? 'z' : 'x';
   const kay = (k, e, m) => ({ ...k, [e + '0']: k[e + '0'] + m, [e + '1']: k[e + '1'] + m });
   const zeminVar = (k) => !bosMu(d, { ...k, y0: k.y0 - 0.06, y1: k.y0 - 0.01 });
-  const yonler = Math.abs(oteki) > 0.05 ? [isaret(oteki)] : [1, -1];
-  for (let off = 0.02; off <= KOSE_PAY + EPS; off += 0.02) {
-    for (const sy of yonler) {
-      const k = kay(kutu, yan, sy * off);
-      if (!bosMu(d, k) || !zeminVar(k)) continue;
-      const ilerde = kay(k, ek, yon * 0.06);
-      if (!bosMu(d, ilerde) || !zeminVar(ilerde)) continue;
-      const m = sy * Math.min(off, KOSE_HIZ * ADIM);
-      const r = eksenKaydir(d, kutu, yan, m, null);
-      d.oyuncu[yan] += r.m;
-      kutu[yan + '0'] += r.m; kutu[yan + '1'] += r.m;
-      return true;
-    }
+  const pay = d.kovalamaca ? KOSE_PAY_KOVALAMACA : KOSE_PAY; // kaçarken erken dönüş daha çok affedilir
+  // Çubuk eğikse önce o yanın bütün payı. Öteki yan yalnız eğim küçükse (≈20°'den az: dokunmatik sapması) ya da
+  // eğik yan da kapalıysa (gerçek köşe) denenir; yoksa Çınar engel boyunca eğik yana kendiliğinden kayar
+  // (çuvalın önünde çapraz yürüyüş), ters kaydırma onu ileri geri titretir.
+  const sira = [];
+  if (Math.abs(oteki) > 0.05) {
+    const sy = isaret(oteki);
+    const yanKapali = !bosMu(d, kay(kutu, yan, sy * 0.02));
+    const yanlar = Math.abs(oteki) < 0.36 * Math.abs(ana) || yanKapali ? [sy, -sy] : [sy];
+    for (const y of yanlar) for (let off = 0.02; off <= pay + EPS; off += 0.02) sira.push([y, off]);
+  } else {
+    for (let off = 0.02; off <= pay + EPS; off += 0.02) sira.push([1, off], [-1, off]);
+  }
+  const duvarli = new Set(); // yanda katı var: o yönde daha ötesi denenmez (ince duvarın arkasına "boşluk" sanılmaz)
+  for (const [sy, off] of sira) {
+    if (duvarli.has(sy)) continue;
+    const k = kay(kutu, yan, sy * off);
+    if (!bosMu(d, k)) { duvarli.add(sy); continue; }
+    if (!zeminVar(k)) continue;
+    const ilerde = kay(k, ek, yon * 0.06);
+    if (!bosMu(d, ilerde) || !zeminVar(ilerde)) continue;
+    const m = sy * Math.min(off, KOSE_HIZ * ADIM);
+    const r = eksenKaydir(d, kutu, yan, m, null);
+    d.oyuncu[yan] += r.m;
+    kutu[yan + '0'] += r.m; kutu[yan + '1'] += r.m;
+    return true;
   }
   return false;
 }
@@ -736,6 +750,8 @@ function kenarTutunmaDene(d, s, g) {
   const kenarX = yon > 0 ? s.x0 : s.x1;
   const ustteYer = { x: kenarX + yon * (O.yariEn + 0.1), y: ust + EPS, z: s.hat ?? p.z, egik: false };
   if (!bosMu(d, oyuncuKutusu(ustteYer, O.egikBoy))) return false;
+  const b = p.biraktigi;
+  if (b && d.t - b.t < 0.4 && Math.abs(b.kenarX - kenarX) < 0.01 && Math.abs(b.ust - ust) < 0.01) return false;
   // asılırken gövde bir şeye girmemeli
   if (!bosMu(d, oyuncuKutusu({ x: p.x, y: ust - O.boy, z: ustteYer.z }, O.boy))) return false;
   p.durum = 'tutunma';
@@ -760,13 +776,15 @@ function tutunmaAdim(d, g, ziplaBas) {
   const ileri = g.x * p.yon;
   const buyukluk = Math.hypot(g.x, g.y);
   const birak = (g.y <= -0.5 && -g.y > ileri) || ileri <= -0.5;
-  const yukari = ziplaBas || (!birak && buyukluk >= O.esikSessiz && ileri > -0.3 && (g.y >= 0.1 || (ileri > 0 && p.durumSure > 0.25)));
+  // yukarı baskın ya da ileri baskın (aşağı baskın ama yarımdan az çubuk: asılı kalır)
+  const yukari = ziplaBas || (!birak && buyukluk >= O.esikSessiz && ileri > -0.3 && (g.y >= 0.1 || (ileri > 0 && ileri >= -g.y && p.durumSure > 0.25)));
   if (yukari) {
     p.durum = 'tirmanma';
     p.durumSure = 0;
     p.tirmanma = { x0: p.x, y0: p.y, x1: t.ustX, y1: t.ust, z: t.z };
     olay(d, 'tirman', p);
   } else if (birak) {
+    p.biraktigi = { kenarX: t.kenarX, ust: t.ust, t: d.t }; // aynı kenara hemen yeniden tutunmasın (bırak-tutun döngüsü)
     p.durum = 'serbest';
     p.durumSure = 0;
     p.x -= p.yon * 0.05;

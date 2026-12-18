@@ -11,23 +11,24 @@ export const DENEME = {
   oldurmeY: -12,
 
   // Odalar. alanlar: oyuncunun hangi odada olduğunu bulmak için (duvar şeritleri hiçbir alana girmez;
-  // oradayken önceki oda sürer). kamera: çizim için (kamZ = zMerkez + 17 + 0,5·(p.z − zMerkez), ölü bölge ±0,6).
+  // oradayken önceki oda sürer). kamera: çizim için (kamZ = zMerkez + uzak (17) + 0,5·(p.z − zMerkez), ölü bölge ±0,6;
+  // egim: aşağı bakış derecesi, sapma: yana dönüş derecesi).
   // kes: bebek evi kesimi; bu z'nin önündeki her şey çizilmez.
   odalar: [
     { id: 'O1', ad: 'Arkın kıyısı', alanlar: [{ x0: 0.2, x1: 29.8, z0: -3, z1: 4.2 }],
-      kamera: { zMerkez: 0.5, xMin: 7.4, xMax: 22.6, y: 1.0, egim: 4 }, kes: 4.3 },
+      kamera: { zMerkez: 0.5, xMin: 7.4, xMax: 22.6, y: 1.0, egim: 14, sapma: -4 }, kes: 4.3 },
     { id: 'O2', ad: 'Un ambarı', alanlar: [{ x0: 4.2, x1: 21.8, z0: -11, z1: -3.2 }],
-      kamera: { zMerkez: -7.1, xMin: 11.6, xMax: 18.0, y: 2.2, egim: 5 }, kes: -3.19 },
+      kamera: { zMerkez: -7.1, xMin: 11.6, xMax: 18.0, y: 2.2, egim: 15, sapma: 5 }, kes: -3.19 },
     { id: 'O4', ad: 'Çark kuyusu', alanlar: [{ x0: 4.2, x1: 21.8, z0: -18, z1: -11.2 }],
-      kamera: { zMerkez: -14.6, xMin: 9.5, xMax: 16.5, y: 2.4, egim: 4 }, kes: -11.19 },
+      kamera: { zMerkez: -14.6, xMin: 9.5, xMax: 16.5, y: 2.4, egim: 18, sapma: 3 }, kes: -11.19 },
     { id: 'O3', ad: 'Taş odası', alanlar: [{ x0: 22, x1: 41.8, z0: -11, z1: -3.2 }, { x0: 24.8, x1: 26.4, z0: -12.6, z1: -11 }],
-      kamera: { zMerkez: -7.1, xMin: 28, xMax: 36, y: 1.4, egim: 10 }, kes: -3.19 },
+      kamera: { zMerkez: -7.1, xMin: 28, xMax: 36, y: 1.2, egim: 22, uzak: 16 }, kes: -3.19 },
     { id: 'O5', ad: 'Çark odası', alanlar: [{ x0: 30, x1: 41.8, z0: -3, z1: 3 }],
-      kamera: { zMerkez: 0, xMin: 35.9, xMax: 35.9, y: 1.6, egim: 5 }, kes: 3.01 },
+      kamera: { zMerkez: 0, xMin: 35.9, xMax: 35.9, y: 1.4, egim: 16, sapma: -5 }, kes: 3.01 },
     { id: 'O6', ad: 'Su kanalları', alanlar: [
-      { x0: 38.6, x1: 60.6, z0: -14, z1: -11.2, kamera: { sabitZ: 3.9, y: 1.2, egim: 4, kovalamaca: true }, kes: -11.19 },
-      { x0: 60.6, x1: 63.4, z0: -14, z1: 0.6, kamera: { xMin: 62, xMax: 62, zTakip: 16.5, y: 1.2, egim: 4, kovalamaca: true }, kesTakip: 2.5 },
-      { x0: 63.4, x1: 108, z0: -2.2, z1: 0.6, kamera: { sabitZ: 15.7, y: 1.2, egim: 4, kovalamaca: true }, kes: 0.61 },
+      { x0: 38.6, x1: 60.6, z0: -14, z1: -11.2, kamera: { sabitZ: 3.9, y: 1.2, egim: 12, kovalamaca: true }, kes: -11.19 },
+      { x0: 60.6, x1: 63.4, z0: -14, z1: 0.6, kamera: { xMin: 62, xMax: 62, zTakip: 15, y: 1.2, egim: 30, kovalamaca: true }, kesTakip: 2.5 },
+      { x0: 63.4, x1: 108, z0: -2.2, z1: 0.6, kamera: { sabitZ: 15.7, y: 1.2, egim: 12, kovalamaca: true }, kes: 0.61 },
     ] },
   ],
 

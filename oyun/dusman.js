@@ -504,7 +504,8 @@ function avAdim(d, e, p, odada, gorur, oldur) {
     const yol = t.yol;
     if (!e.yolda) {
       // önce yolun başına yürür
-      if (yuru(d, e, yol[0].x, yol[0].z, D.kovalaHiz)) { e.yolda = true; e.yolS = 0; }
+      // savak gıcırdayınca nöbetten yolun başına atılır (nöbet yeri yoldan uzak; kovalamaca gevşemesin)
+      if (yuru(d, e, yol[0].x, yol[0].z, d.kovalamaca ? D.atilmaHiz : D.kovalaHiz)) { e.yolda = true; e.yolS = 0; }
     } else if (p.oda === 'O3') {
       // Çınar O3'e döndü: yol boyunca geri
       if (yoldaYuru(d, e, 0, D.kovalaHiz)) e.yolda = false;

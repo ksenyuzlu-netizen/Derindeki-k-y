@@ -94,10 +94,33 @@ const GORUNUR = {
 const TAU_ODA = 0.12; // kamera süzgeci (iki kademe) oda içinde
 const TAU_GECIS = 0.2; // odalar arası: ~1 sn'de oturur, ani başlamaz
 const GECIS_SURE = 1.2;
+let KES_ANI = true; // derine geçerken de kesim hemen (false: süpürür, ara duvar hemen gizlenir)
+export function kesAniAyarla(v) { KES_ANI = v; } // karşılaştırma için
 const DERECE = Math.PI / 180;
+// Çınar'ı kameradan örten eşya yarı saydamlaşır (raf arkası, basamak arkası, kemer, çuval; duvar ve zemin değil)
+const SOLAN = new Set(['raf', 'blok', 'basamak', 'kerevet', 'cuval', 'engel', 'kemer', 'korkuluk', 'tas', 'cark', 'kiris', 'sert']);
+const SOLUK = 0.28;
+const TAU_SOLMA = 0.12;
 const YARI_FOV = 15 * DERECE; // dikey FOV 30°
 
 // ---------------------------------------------------------------- yardımcılar
+
+// a noktasından b noktasına giden doğru parçası kutuyu (b'ye varmadan) kesiyor mu
+function parcaKutu(ax, ay, az, bx, by, bz, x0, x1, y0, y1, z0, z1) {
+  let t0 = 0;
+  let t1 = 0.999;
+  const eks = [[ax, bx - ax, x0, x1], [ay, by - ay, y0, y1], [az, bz - az, z0, z1]];
+  for (const [a, dd, lo, hi] of eks) {
+    if (Math.abs(dd) < 1e-9) { if (a < lo || a > hi) return false; continue; }
+    let ta = (lo - a) / dd;
+    let tb = (hi - a) / dd;
+    if (ta > tb) [ta, tb] = [tb, ta];
+    t0 = Math.max(t0, ta);
+    t1 = Math.min(t1, tb);
+    if (t0 > t1) return false;
+  }
+  return true;
+}
 
 const kutuG = (x0, x1, y0, y1, z0, z1) =>
   new THREE.BoxGeometry(Math.max(0.01, x1 - x0), Math.max(0.01, y1 - y0), Math.max(0.01, z1 - z0))
@@ -266,6 +289,7 @@ export class Cizim {
 
     this.mz = {};
     this.nesneler = []; // { o, maske, z1 }
+    this.solanlar = []; // Çınar'ın önüne geçince yarı saydam olan eşyalar
     this.gorunumleriKur(bolum);
 
     this.dokular = { parilti: parilti(), sutun: sutunDokusu(), su: suDokusu() };
@@ -395,8 +419,10 @@ export class Cizim {
   ekle(o, k, secenek = {}) {
     const maske = secenek.maske ?? this.maskeHesapla(k, secenek.zemin);
     (secenek.sahne || this.sahne).add(o);
-    const n = { o, maske, z1: k.z1, ozel: secenek.ozel };
+    const n = { o, maske, z0: k.z0, z1: k.z1, duvar: k.tur === 'duvar', kemer: k.tur === 'kemer' ? k : null, ozel: secenek.ozel };
     this.nesneler.push(n);
+    if (k.y1 !== undefined && !secenek.sahne) n.kutu = k;
+    if (SOLAN.has(k.tur) && k.y1 !== undefined && !secenek.sahne) { n.k = k; n.opak = 1; this.solanlar.push(n); }
     return n;
   }
 
@@ -549,7 +575,7 @@ export class Cizim {
           kutuG(c.x0 - a, c.x1 + a, c.y0, c.y0 + 0.035, e0, z1),
           kutuG(c.x0 - a, c.x0, c.y0, c.y0 + 0.3, e0, z1),
           kutuG(c.x1, c.x1 + a, c.y0, c.y0 + 0.3, e0, z1),
-        ], RENK.kuruIz, { x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, z0: e0, z1 });
+        ], RENK.kuruIz, { tur: 'cerceve', x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, z0: e0, z1 });
         continue;
       }
       const gler = [
@@ -558,7 +584,7 @@ export class Cizim {
         kutuG(c.x0 - a, c.x1 + a, c.y1, c.y1 + a, z0, z1),
       ];
       if (c.y0 > 0.05) gler.push(kutuG(c.x0 - a, c.x1 + a, c.y0 - a, c.y0, z0, z1));
-      this.parcaEkle(gler, RENK.cerceve, { x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, z0, z1 });
+      this.parcaEkle(gler, RENK.cerceve, { tur: 'cerceve', x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, z0, z1 });
     }
   }
 
@@ -611,9 +637,13 @@ export class Cizim {
   // ------------------------------------------------------------ sandık, kapak, kol, taş, çarklar
 
   hareketlileriKur(bolum) {
-    this.sandiklar = bolum.sandiklar.map((s) => {
+    this.sandiklar = bolum.sandiklar.map((s, i) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(s.x1 - s.x0, s.y1 - s.y0, s.z1 - s.z0), this.malzeme(RENK.ahsap));
       this.ekle(m, s);
+      // sandık da önüne geçince solar; kutusu oyundaki anlık yerinden okunur
+      const n = this.nesneler[this.nesneler.length - 1];
+      n.sandikNo = i;
+      if (!this.solanlar.includes(n)) { n.k = s; n.opak = 1; this.solanlar.push(n); }
       return m;
     });
 
@@ -950,6 +980,7 @@ export class Cizim {
 
     const g = this.kameraGuncelle(d, px, pz, ex, ez, dt);
     this.gorunurlukGuncelle(d, g, px, pz, ex, ez);
+    this.ortuculeriSoldur(d, px, py, pz, dt);
 
     this.r.clippingPlanes = this.kesListe;
     if (!this.isindi) this.isit();
@@ -1156,8 +1187,9 @@ export class Cizim {
     const k = this.kam;
     const ani = k.ilk || !!(d.olum && d.olum.kuruldu && d.olum.t < 0.65);
 
+    let yeniGecis = false;
     if (g !== this.gorunum) {
-      if (this.gorunum && !ani) this.gecis = { eski: this.gorunum, bas: d.t };
+      if (this.gorunum && !ani) { this.gecis = { eski: this.gorunum, bas: d.t }; yeniGecis = true; }
       this.gorunum = g;
     }
     if (this.gecis && (ani || d.t - this.gecis.bas > GECIS_SURE)) this.gecis = null;
@@ -1168,7 +1200,7 @@ export class Cizim {
     let kamZ;
     if (kr.sabitZ !== undefined) kamZ = kr.sabitZ;
     else if (kr.zTakip !== undefined) kamZ = k.fz + kr.zTakip;
-    else kamZ = kr.zMerkez + 17 + 0.5 * (k.fz - kr.zMerkez);
+    else kamZ = kr.zMerkez + (kr.uzak ?? 17) + 0.5 * (k.fz - kr.zMerkez);
     const uzak = Math.max(4, kamZ - k.fz);
     const W = 2 * uzak * Math.tan(YARI_FOV) * this.kamera.aspect;
 
@@ -1189,12 +1221,27 @@ export class Cizim {
     if (kr.xMax !== undefined) tx = Math.min(kr.xMax, tx);
 
     const kes = g.kesTakip !== undefined ? pz + g.kesTakip : g.kes ?? 99;
-    const hedef = [tx, kr.y ?? 1.2, k.fz, kamZ, kr.egim ?? 4, kes, g.sol ?? tx - 60, g.sag ?? tx + 60];
+    const hedef = [tx, kr.y ?? 1.2, k.fz, kamZ, kr.egim ?? 4, kes, g.sol ?? tx - 60, g.sag ?? tx + 60, kr.sapma ?? 0];
     if (ani || !k.s1) {
       k.s1 = [...hedef];
       k.s2 = [...hedef];
       k.ilk = false;
     } else {
+      // derinlik kapısı: bebek evi kesimi süpürülmez, hemen yeni odanınkine geçer (ara duvar Çınar'ın önünü
+      // kapatmaz; öne çıkarken yeni odanın eşyaları arkadan büyüyerek gelmez). Kamera yine yumuşak kayar.
+      if (yeniGecis) {
+        const eski = this.gecis.eski;
+        const derin = eski.kes !== undefined && g.kes !== undefined ? Math.abs(eski.kes - g.kes) > 0.5 : true;
+        this.gecis.yanal = !derin;
+        if (derin && (KES_ANI || hedef[5] > k.s2[5])) {
+          // yan kesimler de: eski odanın kesimle silinen yanları havada şerit bırakmasın
+          for (const i of [5, 6, 7]) k.s1[i] = k.s2[i] = hedef[i];
+        } else if (!derin) {
+          // yan geçiş (kemer): iki oda birlikte görünür, yan kesim kamerayla birlikte yeni odaya kayar
+          k.s1[6] = k.s2[6] = Math.min(k.s2[6], hedef[6]);
+          k.s1[7] = k.s2[7] = Math.max(k.s2[7], hedef[7]);
+        }
+      }
       // iki kademeli üstel yaklaşım: kesme yok, ani başlamaz
       const a = 1 - Math.exp(-dt / (this.gecis ? TAU_GECIS : TAU_ODA));
       for (let i = 0; i < hedef.length; i++) {
@@ -1202,14 +1249,76 @@ export class Cizim {
         k.s2[i] += (k.s1[i] - k.s2[i]) * a;
       }
     }
-    const [x, y, bakZ, z, egim] = k.s2;
+    // kamera bakış noktasının (x, y, bakZ) önünde D kadar, egim kadar yukarıda; sapma: yatayda bakış noktası çevresinde döner
+    const [x, y, bakZ, z, egim, , , , sapma] = k.s2;
     const D = Math.max(4, z - bakZ);
-    this.kamera.position.set(x, y + Math.tan(egim * DERECE) * D, z);
+    const ps = sapma * DERECE;
+    this.kamera.position.set(x + Math.sin(ps) * D, y + Math.tan(egim * DERECE) * D, bakZ + Math.cos(ps) * D);
     this.kamera.lookAt(x, y, bakZ);
     this.sahne.fog.near = D + 3;
     this.sahne.fog.far = D + 21;
     k.kesHedef = kes;
     return g;
+  }
+
+  // Test için: Çınar ekranın neresinde, boyu ekranın yüzde kaçı, opak (solmayan) bir kutunun arkasında mı
+  cinarDurumu(d) {
+    const p = d.oyuncu;
+    this.kamera.updateMatrixWorld();
+    const c = this.kamera.position;
+    const yansit = (y) => new THREE.Vector3(p.x, y, p.z).project(this.kamera);
+    const ayak = yansit(p.y);
+    const bas = yansit(p.y + 1.1);
+    const kes = this.kesDuz.constant;
+    const sol = -this.solDuz.constant;
+    const sag = this.sagDuz.constant;
+    let ortulu = 0;
+    let orten = null;
+    for (const h of p.egik ? [0.25, 0.55] : [0.3, 0.65, 0.95]) {
+      for (const n of this.nesneler) {
+        const b = n.sandikNo !== undefined ? d.sandiklar[n.sandikNo] : n.kutu;
+        if (!b || b.tur === 'cerceve' || !n.o.visible || (n.opak !== undefined && n.opak < 0.9)) continue;
+        const z1 = Math.min(b.z1, kes);
+        const x0 = Math.max(b.x0, sol);
+        const x1 = Math.min(b.x1, sag);
+        if (z1 <= b.z0 || x1 <= x0) continue;
+        if (parcaKutu(c.x, c.y, c.z, p.x, p.y + h, p.z, x0, x1, b.y0, b.y1, b.z0, z1)) { ortulu++; orten = b.id || b.tur || `${b.x0.toFixed(1)}..${b.x1.toFixed(1)}|${b.y0.toFixed(1)}..${b.y1.toFixed(1)}|${b.z0.toFixed(1)}..${b.z1.toFixed(1)}`; break; }
+      }
+    }
+    return { x: (ayak.x + 1) * 50, ayak: (ayak.y + 1) * 50, bas: (bas.y + 1) * 50, boy: (bas.y - ayak.y) * 50, ortulu, orten };
+  }
+
+  ortuculeriSoldur(d, px, py, pz, dt) {
+    const c = this.kamera.position;
+    const kes = this.kesDuz.constant;
+    const sol = -this.solDuz.constant;
+    const sag = this.sagDuz.constant;
+    const p = d.oyuncu;
+    const hs = p.egik || p.saklaniyor ? [0.25, 0.55] : [0.3, 0.65, 0.95];
+    const a = dt > 0 ? 1 - Math.exp(-dt / TAU_SOLMA) : 1;
+    for (const n of this.solanlar) {
+      let hedef = 1;
+      const b = n.sandikNo !== undefined ? d.sandiklar[n.sandikNo] : n.k;
+      if (n.o.visible && b.z1 > pz - 0.2) {
+        const z1 = Math.min(b.z1, kes);
+        const x0 = Math.max(b.x0, sol);
+        const x1 = Math.min(b.x1, sag);
+        if (z1 > b.z0 && x1 > x0) {
+          for (const h of hs) if (parcaKutu(c.x, c.y, c.z, px, py + h, pz, x0, x1, b.y0, b.y1, b.z0, z1)) { hedef = SOLUK; break; }
+        }
+      }
+      const once = n.opak;
+      n.opak += (hedef - n.opak) * a;
+      if (n.opak > 0.985) n.opak = 1;
+      if (n.opak === once) continue;
+      if (!n.mzler) {
+        n.mzler = [];
+        n.o.traverse((m) => { if (m.isMesh) n.mzler.push([m, m.material, m.material.clone()]); });
+      }
+      for (const [m, asil, kopya] of n.mzler) {
+        if (n.opak < 1) { kopya.transparent = true; kopya.opacity = n.opak * (asil.opacity ?? 1); m.material = kopya; } else m.material = asil;
+      }
+    }
   }
 
   gorunurlukGuncelle(d, g, px, pz, ex, ez) {
@@ -1218,7 +1327,7 @@ export class Cizim {
     const yer = odaBul(this.bolum, d.dusman.x, d.dusman.z);
     if (yer) this.devOda = yer.oda;
     const gec = this.gecis;
-    const devVar = !!this.devOda && (g.devGruplar.includes(this.devOda) || (gec && gec.eski.devGruplar.includes(this.devOda)));
+    const devVar = !!this.devOda && (g.devGruplar.includes(this.devOda) || (gec && gec.yanal && gec.eski.devGruplar.includes(this.devOda)));
     this.dusman.visible = devVar;
     this.devGolge.visible = devVar;
 
@@ -1241,8 +1350,11 @@ export class Cizim {
     const eski = gec ? gec.eski.bit : 0;
     let on = false;
     for (const n of this.nesneler) {
-      let v = (n.maske & yeni) !== 0 || ((n.maske & eski) !== 0 && n.z1 > kesHedef);
+      // eski görünümün kesimle silinecek kutuları: Çınar'ın önünde kalan duvar (ara duvar) hemen gider
+      let v = (n.maske & yeni) !== 0 || ((n.maske & eski) !== 0 && (gec.yanal || (n.z1 > kesHedef && n.o.parent !== this.onSahne && !(n.duvar && n.z0 > pz - 0.3))));
       if (n.ozelGizle) v = false;
+      // kemer tavanı: altındaki Çınar yukarıdan bakan kameradan görünsün (çatısı kaldırılmış gibi)
+      if (v && n.kemer && px > n.kemer.x0 - 0.3 && px < n.kemer.x1 + 0.3 && pz > n.kemer.z0 - 0.1 && pz < n.kemer.z1 + 0.1) v = false;
       n.o.visible = v;
       if (v && n.o.parent === this.onSahne) on = true;
     }

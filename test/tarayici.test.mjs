@@ -140,6 +140,15 @@ export async function calistir(rapor) {
     // 8) bot baştan sona (hızlı); her odada ekran görüntüsü; bitişte son ekranı
     p = await sayfaAc('?bot=1&hiz=6&sifirla=1');
     await p.tap('#baslangic');
+    // kadraj: bot oynarken Çınar ekranda, boyu yerinde, opak bir şeyin arkasında uzun süre kalmıyor
+    await p.evaluate(() => {
+      globalThis.__kadraj = [];
+      setInterval(() => {
+        const d = __oyun.d;
+        if (d.olum || d.bitti || !__oyun.calisiyor) return;
+        __kadraj.push({ ...__oyun.cinarDurumu(), oda: d.oyuncu.oda, t: d.t, x0: d.oyuncu.x, z0: d.oyuncu.z });
+      }, 40);
+    });
     const anlar = [
       ['06-camur', 'p.x >= 6'],
       ['07-set', "p.oda === 'O1' && p.y > 1.3"],
@@ -164,6 +173,18 @@ export async function calistir(rapor) {
     await p.waitForFunction(() => !document.getElementById('son').hidden, null, { timeout: 5000 });
     await foto(p, '19-son');
     const sonDurum = await p.evaluate(() => ({ olum: __oyun.d.sayac.olum, t: __oyun.d.bitisT, fps: __oyun.fps.enDusuk }));
+    const kadraj = await p.evaluate(() => __kadraj);
+    const yer = (k) => `t${k.t.toFixed(1)} ${k.oda} (${k.x0.toFixed(1)},${k.z0.toFixed(1)})`;
+    dogrula(kadraj.length > 200, `kadraj örneği az: ${kadraj.length}`);
+    const disari = kadraj.filter((k) => k.x < 4 || k.x > 96 || k.ayak < 3 || k.bas > 97);
+    dogrula(disari.length === 0, `Çınar kadraj dışında: ${disari.slice(0, 3).map(yer).join(', ')}`);
+    const boylar = kadraj.map((k) => k.boy);
+    const boyMin = Math.min(...boylar), boyMax = Math.max(...boylar);
+    dogrula(boyMin > 8 && boyMax < 15, `Çınar'ın ekran boyu %${boyMin.toFixed(1)}–%${boyMax.toFixed(1)} (beklenen %8–15)`);
+    let seri = 0, enSeri = 0, seriYer = '';
+    for (const k of kadraj) { if (k.ortulu >= 2) { seri++; if (seri > enSeri) { enSeri = seri; seriYer = `${yer(k)} ${k.orten}`; } } else seri = 0; }
+    // örnekler arası ~0,24 oyun saniyesi; 4 ardışık örnek ≈ 1 sn
+    dogrula(enSeri < 4, `Çınar uzun süre örtülü kaldı (${enSeri} örnek): ${seriYer}`);
 
     // 9) bot yarıda: kayıt sayfa yenilenince korunur
     await p.close();
@@ -178,7 +199,7 @@ export async function calistir(rapor) {
     await p.close();
 
     dogrula(sorunlar.length === 0, `konsol/ağ: ${[...new Set(sorunlar)].slice(0, 5).join(' | ')}`);
-    rapor(`konsol hatası 0; dokunmatik çubuk, 3 tuş, üç parmak gösterge, dik tutma çalışıyor; gerçek seste ${sesSayisi} ses sorunsuz; bot ${sonDurum.t.toFixed(0)} sn'de bitirdi (${sonDurum.olum} ölüm); ${resimler.length} ekran görüntüsü test/ciktilar/`);
+    rapor(`konsol hatası 0; dokunmatik çubuk, 3 tuş, üç parmak gösterge, dik tutma çalışıyor; gerçek seste ${sesSayisi} ses sorunsuz; bot ${sonDurum.t.toFixed(0)} sn'de bitirdi (${sonDurum.olum} ölüm); kadraj ${kadraj.length} örnek, boy %${boyMin.toFixed(1)}–%${boyMax.toFixed(1)}, en uzun örtülü ${enSeri} örnek; ${resimler.length} ekran görüntüsü test/ciktilar/`);
   } finally {
     await tarayici.close();
     sunucu.kapat();

@@ -58,6 +58,7 @@ Basit şekillerle 2 dakikalık deneme bölümü.
 | Kayıt noktası testi | Yanlış yerden veya bozuk devam |
 | Ses olay kaydı | Çalmayan, üst üste binen, geç susan ses |
 | Konsol denetimi | Gizli hatalar |
+| Kadraj denetimi (tarayıcıda) | Ekrandan çıkan, çok küçülen ya da bir şeyin arkasında kaybolan Çınar |
 
 Oyuna açılıp kapanan bir kare hızı göstergesi koy.
 

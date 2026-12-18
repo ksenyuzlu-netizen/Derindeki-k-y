@@ -157,7 +157,8 @@ const GOREVLER = {
     const s = d.sandiklar[SANDIK2];
     const d2 = d.kapilar.find((k) => k.id === 'D2');
     if (p.y < 0.3 && d2.acilma >= 1) {
-      // açılan ark kapağına, eğilerek O3'e
+      // açılan ark kapağına, eğilerek O3'e (rafın arkasındaysa önce sandığın sağından dolaş: raf-sandık köşesine sıkışmasın)
+      if (p.z < -9.4 && p.x < s.x1 + 0.3) { git(g, p, s.x1 + 0.4, -10.1, YURU, 0.08); return; }
       if (Math.abs(p.z + 5.4) > 0.1 || p.x < 20.4) { git(g, p, 20.6, -5.4, YURU, 0.08); return; }
       g.x = YURU;
       g.y = Math.max(-1, Math.min(1, (p.z + 5.4) * 3));

@@ -166,6 +166,7 @@ globalThis.__oyun = {
   get ses() { return ses; },
   get calisiyor() { return calisiyor; },
   get fpsAcik() { return fpsAcik; },
+  cinarDurumu: () => cizim.cinarDurumu(d),
   fps,
   basla,
   sesKaydi: () => (ses ? ses.ozet() : []),

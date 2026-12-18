@@ -84,6 +84,7 @@ export const DUSMAN = {
   yaricap: 1.15,
   nobetHiz: 1.6,
   kovalaHiz: 3.0,
+  atilmaHiz: 6, // kovalamaca başı: nöbetten yolun başına (eski nöbet yerindeki kadar erken yola çıksın)
   lastikHiz: 3.6, // yol arası 8 m'den büyükse (sürekli lastik bant)
   lastikAra: 8,
   kovalaKusku: 0.5, // savak gıcırdayınca 0,5 sn kuşku, sonra av
