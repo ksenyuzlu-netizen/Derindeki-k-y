@@ -1,0 +1,9 @@
+{
+  "name": "derindeki-koy",
+  "private": true,
+  "type": "module",
+  "description": "Derindeki Köy: iPhone Safari için yatay, sözsüz gerilim-platform oyunu",
+  "scripts": {
+    "test": "node test/calistir.mjs"
+  }
+}

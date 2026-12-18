@@ -34,9 +34,10 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 
 | Hareket | Sayı | Kaynak |
 | --- | --- | --- |
-| Yürüme | 1,5 Ç/sn (1,65 m/sn); çubuk %15–70 itilince | Ö1 |
+| Sessiz yürüme | 0,8 Ç/sn; çubuk %15–40 itilince. Ses 1 m | Gri kutu değişikliği |
+| Yürüme | 1,5 Ç/sn (1,65 m/sn); çubuk %40–70 itilince | Ö1 |
 | Koşma | 3 Ç/sn (3,3 m/sn); çubuk %70'ten fazla itilince | Ö1 |
-| Eğilerek yürüme | 0,8 Ç/sn; çubuk aşağı %60'tan fazla çekilince | Ö1 |
+| Eğilerek yürüme | 0,8 Ç/sn; alçak tavanda ve saklanma yerinde kendiliğinden | Ö1, Ö11 |
 | Hızlanma / durma | Tam hıza 0,15 sn, durmaya 0,10 sn | Ö2 |
 | Zıplama | Yükseklik 0,9 Ç, uzunluk koşarken 2,2 Ç, yürürken 1,4 Ç | Gri kutuda ayarlanacak |
 | Kenar affı | Kenardan çıktıktan 0,10 sn sonra bile zıplanır | Ö3 |
@@ -51,6 +52,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 ### 2.3 Derinlik
 
 - Oda tabanında çubuk yukarı-aşağı derinliğe yürütür; derinlik en fazla 3 m.
+- Gri kutu değişikliği (18 Aralık 2026): çubuk aşağı yalnızca derinlik demektir, eğilme değildir. Eğilme kendiliğinden olur; sessiz gitmek için çubuk az itilir.
 - Kiriş, kenar, boru ve bütün zıplama hatlarında derinlik kilitlidir. Bu yerlerde derinlik hatası yüzünden düşme sayısı testte 0 (Ö4).
 - Derinliğe doğru zıplama bölüm başına en fazla 1, yalnızca düşman yokken; kovalamacada hiç yok (Ö6).
 - Atlayışta derinlik hizalama: zıplama başlarken hedef kenar aynı hatta değilse ama 0,4 m içindeyse Çınar hedefin hattına kayar.
