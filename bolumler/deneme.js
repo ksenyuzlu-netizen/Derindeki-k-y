@@ -220,13 +220,17 @@ export const DENEME = {
       { x: 27, z: -6 },
       { x: 33.5, z: -6, bekle: 1, bak: { x: 0, z: 1 } }, // ön şeride bakar (H2 sınavı)
     ],
-    // Nöbet taşa dönük; savak yolu (x 40) 3,2 m sağda: yürüyen duyulmaz (3 m), koşan duyulur (9 m).
-    nobet: { x: 36.8, z: -7.2, bak: { x: 0, z: -1 } },
+    // Nöbet taşın sol arkasında, kulağı taşta (+x). Ön şerit, H3 ve kapıya çapraz yollar 3 m'den uzakta:
+    // yürüyen duyulmaz, koşan duyulur (iPhone denemesi: dokunmatikte sessiz adım şeridi takıldı).
+    nobet: { x: 32.6, z: -9.4, bak: { x: 0.997, z: -0.081 } },
     // Kovalamaca yolu (köşe kesmez). Son nokta durma çizgisi: erişimi (1,45) gürültü alanına (x 90) varmaz.
     yol: [{ x: 40, z: -7.2 }, { x: 40, z: -12.6 }, { x: 62, z: -12.6 }, { x: 62, z: -0.8 }, { x: 88.2, z: -0.8 }],
     // Çuvalın (CUVAL-H2) çevresi: merkez girmez (içinde durup kör kalmasın).
     engeller: [{ x0: 31.9, x1: 34.5, z0: -5.25, z1: -3 }],
   },
+
+  // Kovalamaca başlayınca savak eşiğinin O3 tarafı kapanır (görünmez): K1'den O3'e geri kayılmaz.
+  kovalamacaDuvari: { id: 'SAVAK-GERI', tur: 'duvar', gorunmez: true, x0: 38.6, x1: 41.4, y0: -1, y1: 3.6, z0: -11, z1: -10.8 },
 
   // Kayıt noktaları. dogus.aci: doğunca baktığı yön (0 = +x, π/2 = kameraya doğru), bir sonraki yolu gösterir.
   // tetik: oyuncunun girdiği alan ya da 'kol:<id>'. dusman: o kayıttaki kurulum.
@@ -244,9 +248,9 @@ export const DENEME = {
     { ad: 'K5', tetik: { x0: 30.9, x1: 32.3, y0: -0.2, y1: 0.5, z0: -3.0, z1: -1.6 }, dogus: { x: 31.6, y: 0, z: -1.6, aci: Math.PI / 2 },
       dusman: { durum: 'devriye', x: 36.5, z: -7.2, sira: 1 } },
     { ad: 'K6', tetik: 'kol:SAVAK', dogus: { x: 40.2, y: 1.6, z: 0, aci: Math.PI },
-      dusman: { durum: 'nobet', x: 36.8, z: -7.2 } },
+      dusman: { durum: 'nobet', x: 32.6, z: -9.4 } },
     { ad: 'K7', tetik: { x0: 38.6, x1: 41.4, y0: -0.2, y1: 1.0, z0: -12.2, z1: -11.2 }, kovalamaca: true, dogus: { x: 40, y: 0, z: -11.8, aci: -Math.PI / 2 },
-      dusman: { durum: 'kovalamaca', x: 36.8, z: -7.2 } },
+      dusman: { durum: 'kovalamaca', x: 32.6, z: -9.4 } },
     { ad: 'K8', tetik: { x0: 60.6, x1: 63.4, y0: -0.2, y1: 0.5, z0: -5.0, z1: -3.0 }, kovalamaca: true, dogus: { x: 62, y: 0, z: -4, aci: Math.PI / 2 },
       dusman: { durum: 'av', x: 62, z: -11.6 } },
   ],

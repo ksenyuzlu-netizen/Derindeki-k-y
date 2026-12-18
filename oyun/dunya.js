@@ -91,6 +91,7 @@ function yeniOyuncu(d, dogus) {
     adimSayac: 0,
     camur: null,
     camurZip: false,
+    zipHiz: 0,
     saklanma: -1,
     saklaniyor: false,
     gorulerekSaklandi: false,
@@ -211,6 +212,7 @@ export function kapiKutusu(k) {
 // Bütün katılar: duvarlar, sandıklar, kapalı kapaklar. haric: hesaba katılmayacak olan.
 export function katilariGez(d, haric, f) {
   for (const s of d.bolum.katilar) f(s);
+  if (d.kovalamaca && d.bolum.kovalamacaDuvari) f(d.bolum.kovalamacaDuvari);
   for (const s of d.sandiklar) if (s !== haric) f(s);
   for (const k of d.kapilar) if (k.acilma < 1) f(kapiKutusu(k));
 }
@@ -376,7 +378,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
 
   // bölgeler
   p.camur = null;
-  if (p.yer) p.camurZip = false;
+  if (p.yer) { p.camurZip = false; p.zipHiz = 0; }
   for (const c of d.bolum.camurlar) {
     if (p.yer && p.x >= c.x0 && p.x <= c.x1 && p.z >= c.z0 && p.z <= c.z1 && Math.abs(p.y - c.y) < 0.05) p.camur = c.tur;
   }
@@ -408,7 +410,9 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
     // havada: x denetimi sürer (kademe çubuğun büyüklüğünden), derinliğe denetim yok
     const buy = Math.min(1, Math.hypot(gx, gz));
     const hiz = hizSinirla(d, p, kademeHizi(buy), sendeliyor);
-    if (buy > 0) hedefVx = hiz * gx / buy;
+    // kalkış hızı korunur: havada çubuk gevşese de (koşudan yürüme kademesine düşse de) zıplama kısalmaz
+    const hizH = isaret(gx) === isaret(p.vx) ? Math.max(hiz, p.zipHiz) : hiz;
+    if (buy > 0) hedefVx = hizH * gx / buy;
   } else {
     // hatlı yüzeyde ya da sandık tutarken: yalnız x, kademe x'in büyüklüğünden
     const hiz = hizSinirla(d, p, kademeHizi(Math.abs(gx)), sendeliyor);
@@ -447,6 +451,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
     const carpan = p.camur === 'diz' ? Math.sqrt(O.camurZip) : 1;
     p.vy = ZIP_HIZ * carpan;
     p.camurZip = p.camur === 'diz'; // çamurdan zıplayan havada da çamur hızında kalır
+    p.zipHiz = Math.abs(p.vx);
     p.kilitZ = p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : p.z;
     p.yer = false;
     p.zemin = null;
@@ -479,6 +484,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   if (rx.carpan && Math.abs(rx.m) < Math.abs(p.vx * ADIM) - EPS) {
     if (!p.yer && kenarTutunmaDene(d, rx.carpan, g)) return;
     if (p.yer && basamakDene(d, rx.carpan, isaret(p.vx), 0)) return;
+    if (p.yer && !zKilitli && p.itilen < 0 && Math.abs(gx) >= Math.abs(gz)) koseKaydir(d, kutu, 'x', isaret(p.vx), gz);
     p.vx = 0;
   }
   // çekme: sandık oyuncuyu izler
@@ -497,6 +503,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   kutu.z0 += rz.m; kutu.z1 += rz.m;
   if (rz.carpan && Math.abs(rz.m) < Math.abs(p.vz * ADIM) - EPS) {
     if (p.yer && zHedef === null && basamakDene(d, rz.carpan, 0, isaret(p.vz))) return;
+    if (p.yer && zHedef === null && p.itilen < 0 && Math.abs(gz) > Math.abs(gx)) koseKaydir(d, kutu, 'z', isaret(p.vz), gx);
     p.vz = 0;
   }
 
@@ -676,6 +683,31 @@ function yonYardimi(d) {
 }
 
 // Alçak basamağa (≤ 0,25 m) yürüyerek çıkma; x ya da z yönünde.
+// Köşe kaydırma: bir köşeye ya da alçak taşa 0,5 m'den az payla takılınca öteki eksende boşluğa doğru kayar
+// (dokunmatik çubukta birkaç derecelik sapma takılmaya dönmesin). Zemin olmayan yere kaydırmaz.
+const KOSE_PAY = 0.5;
+const KOSE_HIZ = 2;
+function koseKaydir(d, kutu, ek, yon, oteki) {
+  const yan = ek === 'x' ? 'z' : 'x';
+  const kay = (k, e, m) => ({ ...k, [e + '0']: k[e + '0'] + m, [e + '1']: k[e + '1'] + m });
+  const zeminVar = (k) => !bosMu(d, { ...k, y0: k.y0 - 0.06, y1: k.y0 - 0.01 });
+  const yonler = Math.abs(oteki) > 0.05 ? [isaret(oteki)] : [1, -1];
+  for (let off = 0.02; off <= KOSE_PAY + EPS; off += 0.02) {
+    for (const sy of yonler) {
+      const k = kay(kutu, yan, sy * off);
+      if (!bosMu(d, k) || !zeminVar(k)) continue;
+      const ilerde = kay(k, ek, yon * 0.06);
+      if (!bosMu(d, ilerde) || !zeminVar(ilerde)) continue;
+      const m = sy * Math.min(off, KOSE_HIZ * ADIM);
+      const r = eksenKaydir(d, kutu, yan, m, null);
+      d.oyuncu[yan] += r.m;
+      kutu[yan + '0'] += r.m; kutu[yan + '1'] += r.m;
+      return true;
+    }
+  }
+  return false;
+}
+
 function basamakDene(d, s, yx, yz) {
   const p = d.oyuncu;
   const fark = s.y1 - p.y;
@@ -724,8 +756,11 @@ function kenarTutunmaDene(d, s, g) {
 function tutunmaAdim(d, g, ziplaBas) {
   const p = d.oyuncu;
   const t = p.tutunma;
-  const yukari = g.y >= 0.5 || ziplaBas || (isaret(g.x) === p.yon && Math.abs(g.x) >= 0.5 && p.durumSure > 0.25);
-  const birak = g.y <= -0.5 || (isaret(g.x) === -p.yon && Math.abs(g.x) >= 0.5);
+  // dokunmatik: çubuğun hafif itilmesi de tırmandırır; bırakmak için aşağı ya da geri yön baskın olmalı
+  const ileri = g.x * p.yon;
+  const buyukluk = Math.hypot(g.x, g.y);
+  const birak = (g.y <= -0.5 && -g.y > ileri) || ileri <= -0.5;
+  const yukari = ziplaBas || (!birak && buyukluk >= O.esikSessiz && ileri > -0.3 && (g.y >= 0.1 || (ileri > 0 && p.durumSure > 0.25)));
   if (yukari) {
     p.durum = 'tirmanma';
     p.durumSure = 0;

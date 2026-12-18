@@ -430,7 +430,11 @@ export function dusmanAdim(d, oldur) {
         yonVer(e, yer.x - e.x, yer.z - e.z);
         e.bakma += ADIM;
         if (e.bakma >= D.bakmaSure) {
-          if (p.saklaniyor && p.saklanma === yer.i && p.gorulerekSaklandi) { avaGec(d, e); break; }
+          if (p.saklaniyor && p.saklanma === yer.i && p.gorulerekSaklandi) {
+            // uzanabiliyorsa yeniden av; uzanamıyorsa (kemer, çuval arkası) izini kaybeder: sonsuz bekleşme olmasın
+            if (Math.hypot(p.x - e.x, p.z - e.z) <= D.erisim + 0.3) { avaGec(d, e); break; }
+            p.gorulerekSaklandi = false;
+          }
           e.aramaYerleri.shift();
           e.bakma = 0;
           olay(d, 'dusman-bak', e, { yer: yer.i });
@@ -527,6 +531,8 @@ function avAdim(d, e, p, odada, gorur, oldur) {
   if (!yakin && e.hareket === 0) {
     e.kayipSure += ADIM;
     if (e.kayipSure >= 2) {
+      // saklanma yerinde uzanamadığı Çınar'ın izini kaybeder (aramada da bulamaz, sakinleşir)
+      if (p.saklaniyor) p.gorulerekSaklandi = false;
       if (e.yolda) { e.durum = 'dur'; olay(d, 'dusman-kulak', e); }
       else aramayaGec(d, e, e.x, e.z);
     }

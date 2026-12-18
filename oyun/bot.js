@@ -104,7 +104,13 @@ const GOREVLER = {
     if (p.x < 12.2 && p.y < 0.3) {
       // set A: yüzüne yürü, dayanınca zıpla (tutunma)
       // çamurda taşlara (z 1,05–1,35) çarpmamak için kuru izde (z ≤ 0,84) yürü
-      if (p.x < 10.4 && Math.abs(p.z - 0.8) > 0.04) { git(g, p, p.x, 0.8, YURU, 0.02); return; }
+      if (p.x < 10.4 && Math.abs(p.z - 0.8) > 0.04) {
+        // taşların arkasındaysa (z > 1,05) önce taşın yanından geç
+        const tas = p.z > 1.05 && d.bolum.katilar.find((k) => k.tur === 'basamak' && k.z0 >= 1 && p.x > k.x0 - 0.3 && p.x < k.x1 + 0.3);
+        if (tas) { git(g, p, p.x - tas.x0 < tas.x1 - p.x ? tas.x0 - 0.35 : tas.x1 + 0.35, p.z, YURU, 0.03); return; }
+        git(g, p, p.x, 0.8, YURU, 0.02);
+        return;
+      }
       if (p.x < 11.6) { git(g, p, 11.74, p.x < 10.4 ? 0.8 : Math.max(-2.5, Math.min(3.5, p.z)), KOS, 0.02); return; }
       g.x = YURU;
       if (p.x >= 11.7) zipla(b, g);
@@ -195,6 +201,7 @@ const GOREVLER = {
     const hx = s.x1 + 0.3;
     const sagda = p.x >= s.x1 + 0.24;
     if (!sagda || Math.abs(p.z + 9) > 0.06) {
+      if (!sagda && p.z < -9.4) { git(g, p, hx, -10.2, YURU, 0.05); return; } // rafın arkasındaysa arkadan dolaş
       if (!sagda && p.z < s.z1 + 0.25) { git(g, p, p.x, s.z1 + 0.45, YURU, 0.05); return; } // önce öne çık
       if (Math.abs(p.x - hx) > 0.03) { git(g, p, hx, Math.max(p.z, s.z1 + 0.45), YURU, 0.02); return; }
       git(g, p, hx, -9, SESSIZ, 0.04);
@@ -325,7 +332,8 @@ function canDers(d, b, g) {
   }
   switch (b.canFaz) {
     case 'ac':
-      if (c.bezli) { g.can = true; return true; }
+      // basılı kalmış tuş (bu basışta bez zaten değişti) önce bırakılır, yoksa yeni basış sayılmaz
+      if (c.bezli) { g.can = !(d.onceki.can && c.degisti); return true; }
       if (d.onceki.can) return true; // bırak
       b.canFaz = 'cal';
       return true;
@@ -340,7 +348,7 @@ function canDers(d, b, g) {
       b.canFaz = 'sar';
       return true;
     case 'sar':
-      if (!c.bezli) { g.can = true; return true; }
+      if (!c.bezli) { g.can = !(d.onceki.can && c.degisti); return true; }
       if (d.onceki.can) return true;
       b.canFaz = null;
       b.caldi = true;
@@ -361,6 +369,14 @@ function saklanmaYeri(d, id) {
 
 // Saklanma yerine giden yol: kemer (H0) yalnız O3 tarafındaki ağzından (x 24,4) girilir;
 // ön şerit yerlerine (H1–H3) önce ön şeride (z ≥ −4,4) çıkılır.
+// Kemerden (H0) çıkış: önce kemerin ortasına (z −5,4), sonra ağzına; köşegen gidince kemer duvarına takılır.
+function arktanCik(p) {
+  const n = [];
+  if (Math.abs(p.z + 5.4) > 0.1) n.push({ x: p.x, z: -5.4 });
+  n.push({ x: 24.85, z: -5.4 });
+  return n;
+}
+
 function saklanmaYolu(d, id) {
   const p = d.oyuncu;
   const h = saklanmaYeri(d, id);
@@ -374,7 +390,7 @@ function saklanmaYolu(d, id) {
     n.push({ x: 23.2, z: -5.4 });
     return n;
   }
-  if (arkta) n.push({ x: 24.85, z: -5.4 });
+  if (arkta) n.push(...arktanCik(p));
   if (arkta || p.z < -4.4) n.push({ x: Math.max(p.x, 24.85), z: h.z });
   n.push({ x: h.x, z: h.z });
   return n;
@@ -402,7 +418,7 @@ function siradakiDurak(d) {
     // ilk geçiş: H0 → H1 → D5 (O5)
     if (p.x < 22.9 && burada !== 'H0') return { tur: 'sakla', ...saklanmaYeri(d, 'H0'), noktalar: saklanmaYolu(d, 'H0') };
     if (p.x < 29.1 && burada !== 'H1') {
-      if (arkta) noktalar.push({ x: 24.85, z: -5.4 });
+      if (arkta) noktalar.push(...arktanCik(p));
       noktalar.push({ x: Math.max(p.x, 24.85), z: -3.8 }, { x: 29.4, z: -3.8 });
       return { tur: 'sakla', ...saklanmaYeri(d, 'H1'), noktalar };
     }
@@ -415,7 +431,7 @@ function siradakiDurak(d) {
     return { tur: 'sakla', ...saklanmaYeri(d, 'H2'), noktalar };
   }
   if (p.x < 32.9 && burada !== 'H2') {
-    if (arkta) noktalar.push({ x: 24.85, z: -5.4 });
+    if (arkta) noktalar.push(...arktanCik(p));
     if (p.z < -4.0) noktalar.push({ x: Math.max(p.x, 24.85), z: -3.68 });
     noktalar.push({ x: 33.2, z: -3.68 });
     return { tur: 'sakla', ...saklanmaYeri(d, 'H2'), noktalar };

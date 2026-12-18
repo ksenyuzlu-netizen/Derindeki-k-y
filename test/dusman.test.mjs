@@ -98,13 +98,63 @@ export function calistir(rapor) {
   }
 
   // 4b) Kol çekildikten sonra nöbetteki devin yanından savak kapısına YÜRÜYEREK geçilir (dokunmatikte
-  //     sessiz adım zor; iPhone denemesinde burada takıldı). Yalnız ön şerit ve x 40 yolu.
+  //     sessiz adım zor; iPhone denemesinde burada takıldı). Ön şeridin her derinliği, saklanma yerlerinden
+  //     ışıklı kapıya çaprazlar ve erken dönüşler; dev bir şey duyarsa 1 sn donan oyuncu da.
+  {
+    const giris = [{ x: 37.6, z: 0 }, { x: 31.6, z: -1.8 }, { x: 31.6, z: -3.5 }];
+    const rotalar = [];
+    for (const Z of [-3.4, -3.8, -4.2, -4.6]) rotalar.push([`şerit ${Z}`, [...giris, { x: 34.4, z: -3.5 }, { x: 34.6, z: Z }, { x: 40, z: Z }, { x: 40, z: -12 }]]);
+    rotalar.push(['H3 çapraz', [...giris, { x: 37.4, z: -3.9 }, { x: 40, z: -11.5 }, { x: 40, z: -12 }]]);
+    rotalar.push(['D5 çapraz', [...giris, { x: 40, z: -11.5 }, { x: 40, z: -12 }]]);
+    rotalar.push(['H2 çapraz', [...giris, { x: 33.2, z: -3.7 }, { x: 40, z: -11.5 }, { x: 40, z: -12 }]]);
+    for (const X of [36, 38]) rotalar.push([`x ${X}'te dönüş`, [...giris, { x: X, z: -3.8 }, { x: 40, z: -11.5 }, { x: 40, z: -12 }]]);
+    for (const [adi, yol] of rotalar) {
+      for (const donma of [0, 1]) {
+        const d = dunyaKur(BOLUM, a[kn('K6')]);
+        let i = 0;
+        let don = 0;
+        for (let k = 0; k < 60 * 60 && !d.olum && d.kayitNo < kn('K7'); k++) {
+          const p = d.oyuncu;
+          let g = BOS;
+          if (don > 0) don--;
+          else if (i < yol.length) {
+            const n = yol[i];
+            const dx = n.x - p.x;
+            const dz = n.z - p.z;
+            const l = Math.hypot(dx, dz);
+            if (l < 0.08) i++;
+            else g = { ...BOS, x: (dx / l) * 0.55, y: (-dz / l) * 0.55 };
+          }
+          adim(d, g);
+          if (donma && d.olaylar.some((o) => o.tur === 'dusman-kusku' && o.sebep === 'ses')) don = 60;
+        }
+        dogrula(!d.olum && d.kayitNo === kn('K7'), `kol sonrası '${adi}' yürüyüşü${donma ? ' (1 sn donarak)' : ''} savağa varamadı (ölüm ${!!d.olum})`);
+      }
+    }
+    sonuc.push(`kol sonrası ${rotalar.length} yoldan savağa yürüyerek geçildi`);
+  }
+
+  // 4c) Görülerek uzanılamayan saklanma yerine (kemer H0) giren Çınar için sonsuz bekleşme yok: dev
+  //     izini kaybeder, sakinleşir (nöbete döner); Çınar yakalanmaz, sonra yürüyerek O2'ye dönebilir.
   {
     const d = dunyaKur(BOLUM, a[kn('K6')]);
-    const o = yuru(d, [{ x: 37.6, z: 0 }, { x: 31.6, z: -1.8 }, { x: 31.6, z: -3.8 }, { x: 37.4, z: -3.9 }, { x: 39.9, z: -3.9 }, { x: 40, z: -12 }], 0.55, 0);
-    dogrula(!o.some((x) => x.tur === 'dusman-kusku' && x.sebep === 'ses'), 'savak yolunda yürüyen Çınar duyuldu');
-    dogrula(!d.olum && d.kayitNo === kn('K7'), `savak yolunda yürüyen Çınar K7'ye varamadı (kayıt ${d.kayitNo}, ölüm ${!!d.olum})`);
-    sonuc.push('kol sonrası savağa yürüyerek geçildi');
+    yuru(d, [{ x: 37.6, z: 0 }, { x: 31.6, z: -1.8 }, { x: 31.6, z: -3.8 }, { x: 31.0, z: -3.8 }, { x: 31.0, z: -5.5 }], 0.55);
+    for (let i = 0; i < 10 && d.dusman.durum === 'nobet'; i++) yuru(d, [{ x: 29.0, z: -5.5 }, { x: 31.0, z: -5.5 }], 1); // koşu sesi
+    yuru(d, [{ x: 25.0, z: -5.4 }, { x: 24.5, z: -5.4 }], 1);
+    for (let i = 0; i < 60 * 30 && d.dusman.durum !== 'av' && !d.olum; i++) adim(d, BOS);
+    dogrula(d.dusman.durum === 'av' && !d.olum, `kemer testi: dev ava geçmedi (${d.dusman.durum}) (test zayıf)`);
+    yuru(d, [{ x: 23.2, z: -5.4 }], 0.55);
+    dogrula(d.oyuncu.saklaniyor && d.oyuncu.gorulerekSaklandi, 'kemer testi: Çınar görülerek saklanmadı (test zayıf)');
+    let sakin = null;
+    for (let i = 0; i < 60 * 60 && !d.olum; i++) {
+      adim(d, BOS);
+      if (sakin === null && ['nobet', 'nobeteGit', 'devriye'].includes(d.dusman.durum)) sakin = d.t;
+    }
+    dogrula(!d.olum, 'görülerek kemere saklanan Çınar yakalandı');
+    dogrula(sakin !== null, `görülerek kemere saklanınca dev 60 sn'de sakinleşmedi (${d.dusman.durum})`);
+    const o = yuru(d, [{ x: 20.6, z: -5.4 }], 0.55);
+    dogrula(!d.olum && !o.some((x) => x.tur === 'yakalanma'), 'dev sakinleşince kemerden O2\'ye yürüyen yakalandı');
+    sonuc.push('görülerek kemere saklanınca dev vazgeçti');
   }
 
   // 5) Kovalamacanın sonunda gürültü alanına giren Çınar'ı bırakır (dur), yakalamaz

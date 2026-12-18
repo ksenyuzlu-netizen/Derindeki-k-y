@@ -54,6 +54,7 @@ Basit şekillerle 2 dakikalık deneme bölümü.
 | Bölümü baştan sona oynayan bot | Bitirilemeyen bölüm |
 | Rastgele tuş testi | Çökme, sıkışma, haritadan düşme |
 | Bölüm verisi testi | Çan cevabı olmayan yer, sıkıştıran çukur |
+| Dokunmatik kontrol testi | Eğik ya da yarım itilmiş çubukla takılma (köşe, tırmanma, çukur, savak) |
 | Kayıt noktası testi | Yanlış yerden veya bozuk devam |
 | Ses olay kaydı | Çalmayan, üst üste binen, geç susan ses |
 | Konsol denetimi | Gizli hatalar |
