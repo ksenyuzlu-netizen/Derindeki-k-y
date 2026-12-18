@@ -116,9 +116,10 @@ export const DENEME = {
     { id: 'O5-tavan', tur: 'tavan', x0: 30, x1: 41.8, y0: 4, y1: 4.2, z0: -3, z1: 3 },
     { id: 'O5-seki', tur: 'blok', x0: 38.2, x1: 41.8, y0: 0, y1: 1.6, z0: -3, z1: 3 },
     { id: 'O5-cark', tur: 'cark', x0: 33.2, x1: 36.2, y0: 0, y1: 3.6, z0: 0.6, z1: 1.6 },
-    { id: 'K1-zemin-a', tur: 'zemin', x0: 38.6, x1: 51, y0: -3.4, y1: 0, z0: -14, z1: -11.2, yuzey: 'su' },
-    { id: 'K1-cukur', tur: 'cukur', x0: 51, x1: 52.6, y0: -3.4, y1: -3.2, z0: -14, z1: -11.2 },
-    { id: 'K1-zemin-b', tur: 'zemin', x0: 52.6, x1: 63.4, y0: -3.4, y1: 0, z0: -14, z1: -11.2, yuzey: 'su' },
+    { id: 'K1-zemin-a', tur: 'zemin', x0: 38.6, x1: 51, y0: -4.8, y1: 0, z0: -14, z1: -11.2, yuzey: 'su' },
+    // Çukur ölümcül: tutunup bıraksa bile düşüş 2,75 m'yi aşar (sıkışma olmasın).
+    { id: 'K1-cukur', tur: 'cukur', x0: 51, x1: 52.6, y0: -4.8, y1: -4.6, z0: -14, z1: -11.2 },
+    { id: 'K1-zemin-b', tur: 'zemin', x0: 52.6, x1: 63.4, y0: -4.8, y1: 0, z0: -14, z1: -11.2, yuzey: 'su' },
     { id: 'K1-sol-duvar', tur: 'duvar', x0: 38.4, x1: 38.6, y0: -3.4, y1: 4.2, z0: -14, z1: -11.2 },
     { id: 'K1-arka-duvar', tur: 'duvar', x0: 38.4, x1: 63.6, y0: -3.4, y1: 4.2, z0: -14.2, z1: -14 },
     { id: 'K1-on-duvar', tur: 'duvar', x0: 42, x1: 60.4, y0: -3.4, y1: 4.2, z0: -11.2, z1: -11 },
@@ -191,11 +192,13 @@ export const DENEME = {
     { x0: 4.2, x1: 21.8, y0: -0.5, y1: 5.4, z0: -11, z1: -3.2, hedef: { x: 21.9, y: 0.4, z: -5.4 } },
     { x0: 4.2, x1: 21.8, y0: -0.5, y1: 6.4, z0: -18, z1: -11.2, kosul: { kol: 'SU', cekildi: false }, hedef: { x: 20.8, y: 1.4, z: -16.6 } },
     { x0: 4.2, x1: 21.8, y0: -0.5, y1: 6.4, z0: -18, z1: -11.2, hedef: { x: 20.2, y: 2, z: -11.1 } },
+    // K1 kolu, O3 bölgesinin (z −12,8'e kadar) önünde: savaktan geçen Çınar'a ileriyi gösterir.
+    { x0: 38.6, x1: 63.4, y0: -4.8, y1: 4, z0: -14, z1: -11.2, hedef: { x: 102.2, y: 0.8, z: -0.8 } },
     { x0: 22, x1: 41.8, y0: -0.5, y1: 4.4, z0: -12.8, z1: -3.2, kosul: { kol: 'SAVAK', cekildi: false }, hedef: { x: 31.6, y: 0.8, z: -3.1 } },
     { x0: 22, x1: 41.8, y0: -0.5, y1: 4.4, z0: -12.8, z1: -3.2, hedef: { x: 40, y: 1, z: -11.1 } },
     { x0: 30, x1: 41.8, y0: -0.5, y1: 4, z0: -3, z1: 3.2, kosul: { kol: 'SAVAK', cekildi: false }, hedef: { x: 40.6, y: 1.6, z: 0 } },
     { x0: 30, x1: 41.8, y0: -0.5, y1: 4, z0: -3, z1: 3.2, hedef: { x: 31.6, y: 0.8, z: -3.1 } },
-    { x0: 38.6, x1: 108, y0: -3.5, y1: 4, z0: -14, z1: 0.6, hedef: { x: 102.2, y: 0.8, z: -0.8 } },
+    { x0: 38.6, x1: 108, y0: -4.8, y1: 4, z0: -14, z1: 0.6, hedef: { x: 102.2, y: 0.8, z: -0.8 } },
   ],
 
   // Değirmen taşı (O3) ve çarklar. İç çark taşla döner, savak kolu ikisini de kalıcı durdurur.
@@ -216,29 +219,32 @@ export const DENEME = {
       { x: 33.5, z: -6, bekle: 1, bak: { x: 0, z: 1 } }, // ön şeride bakar (H2 sınavı)
     ],
     nobet: { x: 38, z: -7.2, bak: { x: 0, z: -1 } },
-    // Kovalamaca yolu (köşe kesmez). Son nokta durma çizgisi: gürültünün başı.
-    yol: [{ x: 40, z: -7.2 }, { x: 40, z: -12.6 }, { x: 62, z: -12.6 }, { x: 62, z: -0.8 }, { x: 89.4, z: -0.8 }],
+    // Kovalamaca yolu (köşe kesmez). Son nokta durma çizgisi: erişimi (1,45) gürültü alanına (x 90) varmaz.
+    yol: [{ x: 40, z: -7.2 }, { x: 40, z: -12.6 }, { x: 62, z: -12.6 }, { x: 62, z: -0.8 }, { x: 88.2, z: -0.8 }],
+    // Çuvalın (CUVAL-H2) çevresi: merkez girmez (içinde durup kör kalmasın).
+    engeller: [{ x0: 31.9, x1: 34.5, z0: -5.25, z1: -3 }],
   },
 
-  // Kayıt noktaları. tetik: oyuncunun girdiği alan ya da 'kol:<id>'. dusman: o kayıttaki kurulum.
+  // Kayıt noktaları. dogus.aci: doğunca baktığı yön (0 = +x, π/2 = kameraya doğru), bir sonraki yolu gösterir.
+  // tetik: oyuncunun girdiği alan ya da 'kol:<id>'. dusman: o kayıttaki kurulum.
   // tasAdim: taş döngüsünün başladığı yer (K4: taş dönmeye yeni başlıyor).
   kayitNoktalari: [
     { ad: 'K0', dogus: { x: 1.5, y: 0, z: 0.84 }, dusman: { durum: 'bekle', x: 26, z: -7.2, bak: { x: 0, z: 1 } } },
-    { ad: 'K1', tetik: { x0: 17.6, x1: 19.2, y0: -0.2, y1: 0.5, z0: -4.8, z1: -3.2 }, dogus: { x: 18.4, y: 0, z: -4 },
+    { ad: 'K1', tetik: { x0: 17.6, x1: 19.2, y0: -0.2, y1: 0.5, z0: -4.8, z1: -3.2 }, dogus: { x: 18.4, y: 0, z: -4, aci: -Math.PI / 2 },
       dusman: { durum: 'bekle', x: 36.5, z: -7.2, bak: { x: 0, z: -1 } } },
     { ad: 'K2', tetik: { x0: 4.2, x1: 6.6, y0: 3.8, y1: 4.6, z0: -12.6, z1: -11.2 }, dogus: { x: 5.7, y: 4, z: -11.9 },
       dusman: { durum: 'bekle', x: 36.5, z: -7.2, bak: { x: 0, z: -1 } } },
-    { ad: 'K3', tetik: 'kol:SU', dogus: { x: 20.8, y: 1.4, z: -16 },
+    { ad: 'K3', tetik: 'kol:SU', dogus: { x: 20.8, y: 1.4, z: -16, aci: Math.PI / 2 },
       dusman: { durum: 'bekle', x: 36.5, z: -7.2, bak: { x: 0, z: -1 } } },
     { ad: 'K4', tetik: { x0: 22.0, x1: 24.4, y0: -0.2, y1: 0.5, z0: -6.2, z1: -4.6 }, dogus: { x: 23, y: 0, z: -5.4 }, tasAdim: 0,
       dusman: { durum: 'devriye', x: 36.5, z: -7.2, sira: 1 } },
-    { ad: 'K5', tetik: { x0: 30.9, x1: 32.3, y0: -0.2, y1: 0.5, z0: -3.0, z1: -1.6 }, dogus: { x: 31.6, y: 0, z: -1.6 },
+    { ad: 'K5', tetik: { x0: 30.9, x1: 32.3, y0: -0.2, y1: 0.5, z0: -3.0, z1: -1.6 }, dogus: { x: 31.6, y: 0, z: -1.6, aci: Math.PI / 2 },
       dusman: { durum: 'devriye', x: 36.5, z: -7.2, sira: 1 } },
-    { ad: 'K6', tetik: 'kol:SAVAK', dogus: { x: 40.2, y: 1.6, z: 0 },
+    { ad: 'K6', tetik: 'kol:SAVAK', dogus: { x: 40.2, y: 1.6, z: 0, aci: Math.PI },
       dusman: { durum: 'nobet', x: 38, z: -7.2 } },
-    { ad: 'K7', tetik: { x0: 38.6, x1: 41.4, y0: -0.2, y1: 1.0, z0: -12.2, z1: -11.2 }, kovalamaca: true, dogus: { x: 40, y: 0, z: -11.8 },
+    { ad: 'K7', tetik: { x0: 38.6, x1: 41.4, y0: -0.2, y1: 1.0, z0: -12.2, z1: -11.2 }, kovalamaca: true, dogus: { x: 40, y: 0, z: -11.8, aci: -Math.PI / 2 },
       dusman: { durum: 'kovalamaca', x: 38, z: -7.2 } },
-    { ad: 'K8', tetik: { x0: 60.6, x1: 63.4, y0: -0.2, y1: 0.5, z0: -5.0, z1: -3.0 }, kovalamaca: true, dogus: { x: 62, y: 0, z: -4 },
+    { ad: 'K8', tetik: { x0: 60.6, x1: 63.4, y0: -0.2, y1: 0.5, z0: -5.0, z1: -3.0 }, kovalamaca: true, dogus: { x: 62, y: 0, z: -4, aci: Math.PI / 2 },
       dusman: { durum: 'av', x: 62, z: -11.6 } },
   ],
 

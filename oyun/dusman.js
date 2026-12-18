@@ -174,24 +174,70 @@ export function gorebilir(d, e, p) {
 
 // ---------------------------------------------------------------- hareket
 
-// Kovalamaca dışında merkezin kalacağı yer: oda bölgesi, taş kasnağı hariç.
+// Kovalamaca dışında merkezin kalacağı yer: oda bölgesi; taş kasnağı ve engeller (çuval) hariç.
+function engeller(t) {
+  return [t.kasnak, ...(t.engeller || [])];
+}
+
+const icindeKutu = (k, x, z) => x > k.x0 && x < k.x1 && z > k.z0 && z < k.z1;
+
+// Engelin içindeki noktayı en az batılan yüzden dışarı iter; yalnız oda bölgesinde kalan yüzler sayılır.
+function disariIt(b, k, x, z) {
+  const aday = [
+    { x: k.x0, z, m: x - k.x0 },
+    { x: k.x1, z, m: k.x1 - x },
+    { x, z: k.z0, m: z - k.z0 },
+    { x, z: k.z1, m: k.z1 - z },
+  ].filter((a) => a.x >= b.x0 && a.x <= b.x1 && a.z >= b.z0 && a.z <= b.z1);
+  aday.sort((a, c) => a.m - c.m);
+  return aday[0] || { x, z: k.z1 };
+}
+
 function sinirla(t, x, z) {
   const b = t.bolge;
   let nx = Math.max(b.x0, Math.min(b.x1, x));
   let nz = Math.max(b.z0, Math.min(b.z1, z));
-  const k = t.kasnak;
-  if (nx > k.x0 && nx < k.x1 && nz < k.z1) nz = k.z1;
+  for (const k of engeller(t)) {
+    if (icindeKutu(k, nx, nz)) { const s = disariIt(b, k, nx, nz); nx = s.x; nz = s.z; }
+  }
   return { x: nx, z: nz };
 }
 
-// Düz çizgide yürür; varınca true.
+// Engelin odada kalan açık yüzü (z): kasnak için ön yüz, çuval için arka yüz.
+function acikZ(b, k) {
+  return k.z1 <= b.z1 ? k.z1 + 0.01 : k.z0 - 0.01;
+}
+
+// Düz çizgi bir engeli kesiyorsa önce açık yüzün hizasına, sonra boyunca, sonra hedefe.
+function araHedef(t, ex, ez, h) {
+  const uz = Math.hypot(h.x - ex, h.z - ez);
+  const n = Math.ceil(uz / 0.1);
+  for (const k of engeller(t)) {
+    let kesti = false;
+    for (let i = 1; i < n && !kesti; i++) {
+      const a = i / n;
+      if (icindeKutu(k, ex + (h.x - ex) * a, ez + (h.z - ez) * a)) kesti = true;
+    }
+    if (!kesti) continue;
+    const wz = acikZ(t.bolge, k);
+    if (Math.abs(ez - wz) > 0.02) return { x: ex, z: wz };
+    return { x: h.x, z: wz };
+  }
+  return h;
+}
+
+// Düz çizgide (engel varsa dolanarak) yürür; varınca true.
 function yuru(d, e, hx, hz, hiz) {
   const t = d.bolum.dusman;
   const h = e.yolda ? { x: hx, z: hz } : sinirla(t, hx, hz);
-  const fx = h.x - e.x;
-  const fz = h.z - e.z;
+  const a = e.yolda ? h : araHedef(t, e.x, e.z, h);
+  const fx = a.x - e.x;
+  const fz = a.z - e.z;
   const uz = Math.hypot(fx, fz);
-  if (uz < 0.02) { e.x = h.x; e.z = h.z; return true; }
+  if (uz < 0.02) {
+    e.x = a.x; e.z = a.z;
+    return Math.hypot(h.x - e.x, h.z - e.z) < 0.02;
+  }
   yonVer(e, fx, fz);
   const m = Math.min(uz, hiz * ADIM);
   e.x += (fx / uz) * m;
@@ -404,7 +450,13 @@ export function dusmanAdim(d, oldur) {
     }
     case 'dur': {
       // durma çizgisinde elini kulağına götürmüş bekler; Çınar görünür ya da duyulursa yeniden av
-      if (gorur || duyulan) { avaGec(d, e); e.avSure = AV_HAZIRLIK; break; }
+      // gürültü alanındaki Çınar'a uzanmaz: yüzünü döner, bekler
+      if ((d.bolum.gurultuAlanlari || []).some((a) => icinde3(a, p.x, p.y, p.z))) {
+        yonVer(e, p.x - e.x, p.z - e.z);
+        break;
+      }
+      // alandan çıkarsa yeniden av; ama hemen yakalamaz (Ö29: en az 1,5 sn kaçış)
+      if (gorur || duyulan) { avaGec(d, e); e.avSure = AV_HAZIRLIK - 1.5; break; }
       yoldaYuru(d, e, yolUzunluk(t.yol), D.aramaHiz);
       break;
     }
@@ -463,7 +515,8 @@ function avAdim(d, e, p, odada, gorur, oldur) {
     yonVer(e, p.x - e.x, p.z - e.z);
   }
 
-  const yakin = p.alanda && Math.hypot(p.x - e.x, p.z - e.z) <= D.erisim && Math.abs(p.y - e.y) < 1.6;
+  // kovalamacada kapı şeridinde (alanda değil) de yakalar; yoksa savak eşiğinde sonsuz bekleşme olur
+  const yakin = (p.alanda || d.kovalamaca) && Math.hypot(p.x - e.x, p.z - e.z) <= D.erisim && Math.abs(p.y - e.y) < 1.6;
   if (yakin && e.avSure >= AV_HAZIRLIK) {
     e.durum = 'yakaladi';
     olay(d, 'yakalanma', e);

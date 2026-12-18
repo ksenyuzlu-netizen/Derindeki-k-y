@@ -54,12 +54,28 @@ export function calistir(rapor) {
     // 4) ölüm: ≤1,5 sn'de aynı kayıt noktasından, kayıttaki eşya durumuyla dönmeli
     const o = dunyaKur(BOLUM, okunan);
     for (let k = 0; k < 30; k++) adim(o, { x: 1, y: 0, zipla: false, tut: false, can: false });
+    // ölmeden önce dünyayı boz: sandıklar, çan bezi, kollar, kapılar, taş, düşman
+    o.sandiklar.forEach((s) => { s.x0 += 0.7; s.x1 += 0.7; });
+    o.can.bezli = !o.can.bezli;
+    for (const k of Object.keys(o.kollar)) o.kollar[k] = !o.kollar[k];
+    o.kapilar.forEach((k) => { k.acik = !k.acik; });
+    o.tas.durdu = !o.tas.durdu;
+    o.dusman.x += 2; o.dusman.durum = 'arama';
+    const taze = dunyaKur(BOLUM, okunan); // botun oynadığı y değil, kayıttan yeni kurulan
+    const beklenenAc = ac(taze);
     oldur(o, 'test');
     let sure = 0;
-    while (o.olum && sure < 3) { adim(o, null); sure += 1 / 60; }
+    let dogusDusman = null; // düşman, yeniden kurulduğu adımda
+    while (o.olum && sure < 3) {
+      adim(o, null); sure += 1 / 60;
+      if (o.olaylar.some((x) => x.tur === 'dogus')) dogusDusman = { durum: o.dusman.durum, x: o.dusman.x };
+    }
     dogrula(sure <= OLUM.kararma + OLUM.kurulum + 1e-6, `${kn[i].ad}: ölümden dönüş ${sure.toFixed(2)} sn`);
     dogrula(yakin(o.oyuncu.x, kn[i].dogus.x) && o.kayitNo === i, `${kn[i].ad}: ölümden sonra yanlış yer`);
     o.sandiklar.forEach((s, j) => dogrula(yakin(s.x0, okunan.sandiklar[j].x0, 1e-6), `${kn[i].ad}: ölümden sonra sandık bozuk`));
+    dogrula(ac(o) === beklenenAc, `${kn[i].ad}: ölümden sonra kapı/kol/taş geri gelmedi ${ac(o)} ≠ ${beklenenAc}`);
+    dogrula(o.can.bezli === taze.can.bezli, `${kn[i].ad}: ölümden sonra çan bezi geri gelmedi`);
+    dogrula(dogusDusman && dogusDusman.durum === taze.dusman.durum && Math.abs(dogusDusman.x - taze.dusman.x) < 0.1, `${kn[i].ad}: ölümden sonra düşman geri kurulmadı (${JSON.stringify(dogusDusman)})`);
     denenen++;
   }
 
@@ -82,7 +98,7 @@ export function calistir(rapor) {
 
   // 6) bozuk kayıtlar oyunu çökertmemeli; baştan başlamalı
   const bozuklar = ['{', 'null', '[]', '{"surum":99}', JSON.stringify({ ...a.anlik, kayitNo: 99 }),
-    JSON.stringify({ ...a.anlik, sandiklar: [{ x0: NaN, y0: 0, z0: 0 }] }), JSON.stringify({ ...a.anlik, bolum: 'baska' })];
+    JSON.stringify({ ...a.anlik, sandiklar: a.anlik.sandiklar.map((s, j) => (j === 0 ? { ...s, x0: NaN } : s)) }), JSON.stringify({ ...a.anlik, bolum: 'baska' })];
   for (const ham of bozuklar) {
     const okunan = kayitOku(sahteDepo({ [KAYIT_ANAHTARI]: ham }), BOLUM);
     dogrula(okunan === null, `bozuk kayıt kabul edildi: ${ham.slice(0, 40)}`);

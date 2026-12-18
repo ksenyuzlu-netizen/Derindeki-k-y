@@ -39,7 +39,7 @@ Bütün sayılar ilk ayardır; 3. aşamada (gri kutu) iPhone'da denenip düzelti
 | Koşma | 3 Ç/sn (3,3 m/sn); çubuk %70'ten fazla itilince | Ö1 |
 | Eğilerek yürüme | 0,8 Ç/sn; alçak tavanda ve saklanma yerinde kendiliğinden | Ö1, Ö11 |
 | Hızlanma / durma | Tam hıza 0,15 sn, durmaya 0,10 sn | Ö2 |
-| Zıplama | Yükseklik 0,9 Ç, uzunluk koşarken 2,2 Ç, yürürken 1,4 Ç | Gri kutuda ayarlanacak |
+| Zıplama | Yükseklik 0,9 Ç (0,99 m), uzunluk koşarken 2,25 Ç, yürürken 1,1 Ç | Ölçüldü (Aralık 2026). Yürüme zıplaması 1,4 Ç için yürüme hızı 2 m/s olmalıydı; gizlilik ayarı bozulmasın diye hız korundu, uzunluk 1,1 Ç kaldı |
 | Kenar affı | Kenardan çıktıktan 0,10 sn sonra bile zıplanır | Ö3 |
 | Erken basış | İnişten 0,12 sn önce basılan zıplama inişte yapılır | Ö3 |
 | Otomatik tutunma | El kenara 0,25 Ç'den yakınsa tutunur | Ö7 |

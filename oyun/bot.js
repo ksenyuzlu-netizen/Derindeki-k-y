@@ -62,7 +62,7 @@ function gorevSec(d) {
   if (oda === 'O1') return 'o1';
   if (oda === 'O2') return 'o2';
   if (oda === 'O4') return p.y > 3 ? 'o4ust' : 'o4alt';
-  if (oda === 'O3') return 'gizlen';
+  if (oda === 'O3') return d.kovalamaca ? 'kovala' : 'gizlen'; // kovalamacada O3'e dönen savaktan yine çıkar
   if (oda === 'O5') return d.kollar.SAVAK ? 'gizlen' : 'o5';
   if (oda === 'O6') return 'kovala';
   return 'bekle';
@@ -273,6 +273,11 @@ const GOREVLER = {
   // Kovalamaca: koş, kütük ve kalasın üstünden zıpla, çukuru aş, sete tutun, köşelerden dön
   kovala(d, b, g) {
     const p = d.oyuncu;
+    if (p.oda === 'O3') { // geri dönmüş: önce savak hizasına, sonra savaktan derine
+      if (p.x < 39.7) git(g, p, 40, -7.2, KOS, 0.1);
+      else git(g, p, 40, -11.9, KOS, 0.05);
+      return;
+    }
     if (p.z < -11 && p.x < 61.7) { // K1: sağa
       g.x = KOS;
       g.y = Math.max(-1, Math.min(1, (p.z + 12.6) * 3));

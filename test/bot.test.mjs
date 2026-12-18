@@ -32,6 +32,8 @@ export function calistir(rapor) {
     const p = d.oyuncu;
     dogrula(d.bitti, `tohum ${tohum}: bot bölümü bitiremedi (x=${p.x.toFixed(1)}, y=${p.y.toFixed(1)}, z=${p.z.toFixed(1)}, ${p.oda}, t=${d.t.toFixed(0)})`);
     dogrula(yakalanma === 0, `tohum ${tohum}: bot ${yakalanma} kez yakalandı`);
+    dogrula(d.sayac.olum === 0, `tohum ${tohum}: bot ${d.sayac.olum} kez öldü`);
+    dogrula(d.sayac.derinlikDusme === 0, `tohum ${tohum}: bot ${d.sayac.derinlikDusme} kez derinlikten düştü`);
     dogrula(['O1', 'O2', 'O3', 'O4', 'O5', 'O6'].every((o) => odalar.has(o)), `tohum ${tohum}: gezilen odalar ${[...odalar].join(',')}`);
     dogrula(kovalamacaSure >= 20 && kovalamacaSure <= 30, `tohum ${tohum}: kovalamaca ${kovalamacaSure.toFixed(1)} sn (20–30 olmalı)`);
     dogrula(kayitlar.length === BOLUM.kayitNoktalari.length - 1, `tohum ${tohum}: ${kayitlar.length} kayıt noktası geçildi`);

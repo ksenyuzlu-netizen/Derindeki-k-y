@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | 1. Araştırma | 12 rapor ve tek kural listesi | Özeti okur | Bitti, onaylandı (18 Aralık 2026) |
 | 2. Tasarım belgesi | Hikâye, bölümler, sahneler, ses, modeller | Planı onaylar | Bitti, onaylandı (18 Aralık 2026) |
-| 3. Gri kutu | Süssüz 2 dakikalık deneme bölümü (6 odalı düzen) | Oynar: kontrol elinde iyi mi? | İlk koridor reddedildi; 6 odalı düzen yapılıyor (testler yeniden yazıldı) |
+| 3. Gri kutu | Süssüz 2 dakikalık deneme bölümü (6 odalı düzen) | Oynar: kontrol elinde iyi mi? | 6 odalı gri kutu yapıldı, testler geçiyor; iPhone onayı bekleniyor |
 | 4. Değirmen | 5 dakikalık, her şeyi bitmiş bölüm | Oynar: bütün oyun bu kalitede olsun mu? | Başlamadı |
 | 5. Kalan dört bölüm | Her biri ayrı oturumda, tek tek | Her bölümü bir kez oynar | Başlamadı |
 | 6. Cila ve yayın | Hız, denge, kayıt, son testler | Baştan sona oynar | Başlamadı |
@@ -53,6 +53,7 @@ Basit şekillerle 2 dakikalık deneme bölümü.
 | --- | --- |
 | Bölümü baştan sona oynayan bot | Bitirilemeyen bölüm |
 | Rastgele tuş testi | Çökme, sıkışma, haritadan düşme |
+| Bölüm verisi testi | Çan cevabı olmayan yer, sıkıştıran çukur |
 | Kayıt noktası testi | Yanlış yerden veya bozuk devam |
 | Ses olay kaydı | Çalmayan, üst üste binen, geç susan ses |
 | Konsol denetimi | Gizli hatalar |

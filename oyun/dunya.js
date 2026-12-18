@@ -7,7 +7,8 @@ import { OYUNCU as O, ADIM, SES_YARICAP, ADIM_ARALIK, CAN, OLUM, TAS } from './s
 import { dusmanKur, dusmanAdim } from './dusman.js';
 
 const EPS = 1e-6;
-const ZIP_HIZ = Math.sqrt(2 * O.yercekimi * O.zipYukseklik);
+// Adımlı tümlemede (önce hız, sonra konum) tepe √(2gh) ile g·ADIM/2 kadar alçak kalır; bu pay onu kapatır.
+const ZIP_HIZ = Math.sqrt(2 * O.yercekimi * O.zipYukseklik) + O.yercekimi * ADIM / 2;
 const EN_HIZLI_DUSUS = 15;
 
 export const BOS_GIRDI = Object.freeze({ x: 0, y: 0, zipla: false, tut: false, can: false });
@@ -70,8 +71,8 @@ function yeniOyuncu(d, dogus) {
   const p = {
     x: dogus.x, y: dogus.y, z: dogus.z,
     vx: 0, vy: 0, vz: 0,
-    yon: 1, // x'te baktığı yan (tutunma, çizim)
-    aci: 0, // çizim için gidiş yönü (radyan, 0 = +x, π/2 = kameraya doğru)
+    yon: Math.cos(dogus.aci ?? 0) < -0.1 ? -1 : 1, // x'te baktığı yan (tutunma, çizim)
+    aci: dogus.aci ?? 0, // çizim için gidiş yönü (radyan, 0 = +x, π/2 = kameraya doğru)
     yer: true,
     zemin: null,
     egik: false,
@@ -89,6 +90,7 @@ function yeniOyuncu(d, dogus) {
     kademe: 'dur',
     adimSayac: 0,
     camur: null,
+    camurZip: false,
     saklanma: -1,
     saklaniyor: false,
     gorulerekSaklandi: false,
@@ -374,6 +376,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
 
   // bölgeler
   p.camur = null;
+  if (p.yer) p.camurZip = false;
   for (const c of d.bolum.camurlar) {
     if (p.yer && p.x >= c.x0 && p.x <= c.x1 && p.z >= c.z0 && p.z <= c.z1 && Math.abs(p.y - c.y) < 0.05) p.camur = c.tur;
   }
@@ -443,6 +446,7 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   if (p.erkenBasis > 0 && p.kenarAffi > 0 && !p.egik && !sendeliyor && p.itilen < 0) {
     const carpan = p.camur === 'diz' ? Math.sqrt(O.camurZip) : 1;
     p.vy = ZIP_HIZ * carpan;
+    p.camurZip = p.camur === 'diz'; // çamurdan zıplayan havada da çamur hızında kalır
     p.kilitZ = p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : p.z;
     p.yer = false;
     p.zemin = null;
@@ -509,6 +513,13 @@ function oyuncuAdim(d, g, ziplaBas, tutBas) {
   } else {
     if (p.yer) {
       // yürüyerek kenardan düştü: hatlı yüzeyden düşüyorsa derinlik kilitli kalır
+      const z = p.zemin;
+      // duvar üstü kapı eşiğidir (D3): oradan derinliğe inmek tasarlanmış geçiştir, sayılmaz
+      if (z && z.tur !== 'duvar' && kutu.x1 > z.x0 && kutu.x0 < z.x1 && (kutu.z1 <= z.z0 || kutu.z0 >= z.z1)) {
+        // ön ya da arka kenardan (derinlikten) düştü: Ö4'ün önlemek istediği kaza, sayılır
+        d.sayac.derinlikDusme++;
+        olay(d, 'derinlik-dusme', p, { zemin: z.id });
+      }
       p.tepeY = p.y;
       p.hedefZ = null;
       p.kilitZ = p.zemin && p.zemin.hat !== undefined ? p.zemin.hat : null;
@@ -528,7 +539,7 @@ function hizSinirla(d, p, hiz, sendeliyor) {
   if (d.can.basili > 0 && !d.can.degisti) hiz = Math.min(hiz, O.yurume);
   if (p.itilen >= 0) hiz = Math.min(hiz, O.yurume) * (d.sandiklar[p.itilen].agir ? O.itmeAgir : O.itmeHafif);
   if (p.egik) hiz = Math.min(hiz, O.egik);
-  if (p.camur === 'diz') hiz *= O.camurHiz;
+  if (p.camur === 'diz' || (!p.yer && p.camurZip)) hiz *= O.camurHiz;
   if (sendeliyor) hiz = 0;
   return hiz;
 }
@@ -702,6 +713,8 @@ function kenarTutunmaDene(d, s, g) {
   p.y = ust - O.boy;
   p.z = ustteYer.z;
   p.tutunma = { kenarX, ust, z: ustteYer.z, ustX: ustteYer.x }; // tırmanış, denetlenen bu yerde biter
+  p.erkenBasis = 0; // tutunmadan önceki zıplama basışı tırmanış sonunda zıplatmasın
+  p.kenarAffi = 0;
   p.hedefZ = null;
   p.kilitZ = null;
   olay(d, 'tutun', p);
@@ -745,6 +758,8 @@ function tirmanmaAdim(d) {
     p.vy = 0;
     p.tepeY = p.y;
     p.tutunma = p.tirmanma = null;
+    p.erkenBasis = 0;
+    p.kenarAffi = 0;
     p.egik = !bosMu(d, oyuncuKutusu(p, O.boy));
     // üstteki zemini bul
     const alt = { ...oyuncuKutusu(p), y0: p.y - 0.05, y1: p.y + 0.01 };
@@ -858,10 +873,14 @@ function canCal(d) {
 
 export function cevapHedefi(d) {
   const p = d.oyuncu;
-  for (const c of d.bolum.cevaplar) {
-    if (!icinde3(c, p.x, p.y, p.z)) continue;
-    if (c.kosul && d.kollar[c.kosul.kol] !== c.kosul.cekildi) continue;
-    return c.hedef;
+  // kapı şeridinde (iki bölge arasında) yakın noktaları da dener
+  const kaymalar = [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25], [0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]];
+  for (const [ox, oz] of kaymalar) {
+    for (const c of d.bolum.cevaplar) {
+      if (!icinde3(c, p.x + ox, p.y, p.z + oz)) continue;
+      if (c.kosul && d.kollar[c.kosul.kol] !== c.kosul.cekildi) continue;
+      return c.hedef;
+    }
   }
   return { x: p.x + 10, y: p.y, z: p.z };
 }

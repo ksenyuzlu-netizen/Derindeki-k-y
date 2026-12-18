@@ -10,7 +10,10 @@ const BOS = { x: 0, y: 0, zipla: false, tut: false, can: false };
 function yuru(d, noktalar, hiz, durSn = 0) {
   const olaylar = [];
   let i = 0;
-  const topla = () => { for (const o of d.olaylar) olaylar.push({ ...o, oda: d.oyuncu.oda, tasDonuyor: d.tas.calisiyor }); };
+  const topla = () => {
+    for (const o of d.olaylar) olaylar.push({ ...o, oda: d.oyuncu.oda, tasDonuyor: d.tas.calisiyor });
+    olaylar.push({ tur: '-', oda: d.oyuncu.oda, dusmanDurum: d.dusman.durum });
+  };
   for (let k = 0; k < 60 * 60 && i < noktalar.length && !d.olum; k++) {
     const p = d.oyuncu;
     const n = noktalar[i];
@@ -32,6 +35,9 @@ function anliklar() {
   return l;
 }
 
+// Değirmenci arama durumuna geçti mi (olay yoksa durum geçmişinden)
+const aramaVar = (d, o) => o.some((x) => x.dusmanDurum === 'arama');
+
 const kn = (ad) => BOLUM.kayitNoktalari.findIndex((k) => k.ad === ad);
 
 export function calistir(rapor) {
@@ -50,14 +56,24 @@ export function calistir(rapor) {
     sonuc.push(`açıkta ${(yak.t - gor.t).toFixed(1)} sn'de yakalandı`);
   }
 
-  // 2) Sert saklanma yerinde (H1) 60 sn bekleyen Çınar bulunmaz
+  // 2) Uyarılmış Değirmenci: taş durmuşken ön şeritte koşan Çınar duyulur. Sert saklanma yerine (H1)
+  //    giren 60 sn bulunmaz; aynı koşuyu yapıp açıkta kalan (karşılaştırma) yakalanır.
+  const uyarip = (saklan) => {
+    const d = dunyaKur(BOLUM, { ...a[kn('K5')], tasDurdu: true });
+    // karşılaştırma: ses kaynağının yanında, H1'in 0,4 m dışında açıkta durur
+    const yol = saklan ? [{ x: 31.6, z: -3.7 }, { x: 29.4, z: -3.7 }] : [{ x: 31.6, z: -3.7 }, { x: 31, z: -3.7 }];
+    return { d, o: yuru(d, yol, 1, 60) };
+  };
   {
-    const d = dunyaKur(BOLUM, a[kn('K4')]);
-    const o = yuru(d, [{ x: 24.85, z: -5.4 }, { x: 24.85, z: -3.8 }, { x: 29.4, z: -3.8 }], 0.3, 60);
+    const { d, o } = uyarip(true);
     const h = d.oyuncu.saklaniyor ? BOLUM.saklanmalar[d.oyuncu.saklanma].id : null;
+    dogrula(o.some((x) => x.tur === 'dusman-kusku' && x.sebep === 'ses'), 'koşu duyulmadı: Değirmenci uyarılmadı');
     dogrula(h === 'H1', `Çınar H1'e saklanamadı (${h})`);
-    dogrula(!o.some((x) => x.tur === 'yakalanma') && !d.olum, 'H1\'de saklanan Çınar yakalandı');
-    sonuc.push('H1\'de 60 sn bulunmadı');
+    dogrula(aramaVar(d, o), 'Değirmenci H1 çevresini aramadı (test zayıf)');
+    dogrula(!o.some((x) => x.tur === 'yakalanma') && !d.olum, 'uyarılmışken H1\'de saklanan Çınar yakalandı');
+    const k = uyarip(false);
+    dogrula(k.o.some((x) => x.tur === 'yakalanma'), 'karşılaştırma: aynı yerde açıkta kalan Çınar yakalanmadı (test zayıf)');
+    sonuc.push('uyarılmışken H1\'de 60 sn bulunmadı, açıkta kalan yakalandı');
   }
 
   // 3) Taş dönerken O3'te koşan Çınar duyulmaz; taş durunca (döngünün sessiz 8 sn'si ya da kalıcı) duyulur
