@@ -182,6 +182,8 @@ export const DENEME = {
   // Odak ışıkları (yalnız çizim): her odada doğru yolun en parlak yeri
   isiklar: [
     { x: 21.3, y: 2, z: -9 }, { x: 31.6, y: 2, z: -3.4 }, { x: 40.6, y: 2.6, z: 0 }, { x: 106, y: 1, z: -0.8 },
+    // savak kapısı: kol çekilince gümüş-mavi yanar (güvenli yol rengi, Ö91), çıkışı gösterir
+    { x: 40, y: 1.6, z: -10.5, renk: 'ay', kol: 'SAVAK' },
   ],
 
   // Çanın cevabı: bulunduğun odanın bir sonraki zorunlu geçidi. Sıra önemli: ilk uyan bölge.
@@ -218,7 +220,8 @@ export const DENEME = {
       { x: 27, z: -6 },
       { x: 33.5, z: -6, bekle: 1, bak: { x: 0, z: 1 } }, // ön şeride bakar (H2 sınavı)
     ],
-    nobet: { x: 38, z: -7.2, bak: { x: 0, z: -1 } },
+    // Nöbet taşa dönük; savak yolu (x 40) 3,2 m sağda: yürüyen duyulmaz (3 m), koşan duyulur (9 m).
+    nobet: { x: 36.8, z: -7.2, bak: { x: 0, z: -1 } },
     // Kovalamaca yolu (köşe kesmez). Son nokta durma çizgisi: erişimi (1,45) gürültü alanına (x 90) varmaz.
     yol: [{ x: 40, z: -7.2 }, { x: 40, z: -12.6 }, { x: 62, z: -12.6 }, { x: 62, z: -0.8 }, { x: 88.2, z: -0.8 }],
     // Çuvalın (CUVAL-H2) çevresi: merkez girmez (içinde durup kör kalmasın).
@@ -241,9 +244,9 @@ export const DENEME = {
     { ad: 'K5', tetik: { x0: 30.9, x1: 32.3, y0: -0.2, y1: 0.5, z0: -3.0, z1: -1.6 }, dogus: { x: 31.6, y: 0, z: -1.6, aci: Math.PI / 2 },
       dusman: { durum: 'devriye', x: 36.5, z: -7.2, sira: 1 } },
     { ad: 'K6', tetik: 'kol:SAVAK', dogus: { x: 40.2, y: 1.6, z: 0, aci: Math.PI },
-      dusman: { durum: 'nobet', x: 38, z: -7.2 } },
+      dusman: { durum: 'nobet', x: 36.8, z: -7.2 } },
     { ad: 'K7', tetik: { x0: 38.6, x1: 41.4, y0: -0.2, y1: 1.0, z0: -12.2, z1: -11.2 }, kovalamaca: true, dogus: { x: 40, y: 0, z: -11.8, aci: -Math.PI / 2 },
-      dusman: { durum: 'kovalamaca', x: 38, z: -7.2 } },
+      dusman: { durum: 'kovalamaca', x: 36.8, z: -7.2 } },
     { ad: 'K8', tetik: { x0: 60.6, x1: 63.4, y0: -0.2, y1: 0.5, z0: -5.0, z1: -3.0 }, kovalamaca: true, dogus: { x: 62, y: 0, z: -4, aci: Math.PI / 2 },
       dusman: { durum: 'av', x: 62, z: -11.6 } },
   ],

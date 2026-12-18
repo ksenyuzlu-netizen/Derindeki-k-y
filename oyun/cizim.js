@@ -751,7 +751,7 @@ export class Cizim {
     const b = bolum.bitis;
     this.isiklar = bolum.isiklar.map((s) => {
       const ay = b && s.x >= b.x0 - 2 && s.x <= b.x1 + 2;
-      const renk = ay ? RENK.ay : RENK.isik;
+      const renk = ay || s.renk === 'ay' ? RENK.ay : RENK.isik;
       const kutu = { x0: s.x - 0.4, x1: s.x + 0.4, z0: s.z - 0.4, z1: s.z + 0.4 };
       const zemin = this.zeminBul({ bolum, sandiklar: [] }, s.x, s.y, s.z);
       const ek = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false };
@@ -1235,6 +1235,8 @@ export class Cizim {
     if (devVar) kesHedef = Math.max(kesHedef, ez + 1.3);
 
     // nesneler: yeni görünümünkiler hemen; eski görünümün yalnız kesimle silinecek olanları geçiş boyunca
+    // kola bağlı ışık (savak kapısı): kol çekilene kadar yok
+    for (const s of this.isiklar) if (s.kol) for (const n of s.ns) n.ozelGizle = !d.kollar[s.kol];
     const yeni = g.bit;
     const eski = gec ? gec.eski.bit : 0;
     let on = false;

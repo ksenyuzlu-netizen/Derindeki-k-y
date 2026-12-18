@@ -97,6 +97,16 @@ export function calistir(rapor) {
     dogrula(!o.some((x) => x.tur === 'dusman-kusku'), 'O5\'teki koşu O3\'ten duyuldu');
   }
 
+  // 4b) Kol çekildikten sonra nöbetteki devin yanından savak kapısına YÜRÜYEREK geçilir (dokunmatikte
+  //     sessiz adım zor; iPhone denemesinde burada takıldı). Yalnız ön şerit ve x 40 yolu.
+  {
+    const d = dunyaKur(BOLUM, a[kn('K6')]);
+    const o = yuru(d, [{ x: 37.6, z: 0 }, { x: 31.6, z: -1.8 }, { x: 31.6, z: -3.8 }, { x: 37.4, z: -3.9 }, { x: 39.9, z: -3.9 }, { x: 40, z: -12 }], 0.55, 0);
+    dogrula(!o.some((x) => x.tur === 'dusman-kusku' && x.sebep === 'ses'), 'savak yolunda yürüyen Çınar duyuldu');
+    dogrula(!d.olum && d.kayitNo === kn('K7'), `savak yolunda yürüyen Çınar K7'ye varamadı (kayıt ${d.kayitNo}, ölüm ${!!d.olum})`);
+    sonuc.push('kol sonrası savağa yürüyerek geçildi');
+  }
+
   // 5) Kovalamacanın sonunda gürültü alanına giren Çınar'ı bırakır (dur), yakalamaz
   {
     let dur = false;
