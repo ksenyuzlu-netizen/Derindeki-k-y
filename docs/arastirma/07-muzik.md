@@ -9,7 +9,7 @@
 - **INSIDE, müzik kuralın kendisi.** Öldürücü dalga 6 saniyede bir geliyor ve müzik döngüsüne bağlı. Oyuncu döngüyü öğrenerek hayatta kalıyor [2].
 - **LIMBO, neredeyse sessizlik.** Ayrı bir müzik kanalı yok; müzik ve ses tasarımı tek bütün. Çocuğun ayak sesi bilerek yüksek [3].
 - **Little Nightmares, ses ile müzik iç içe.** İnceleme yazarına göre arada sınır yok. Metal sesler, gemi sis düdüğü, davullu ritimler, bakır üflemeliler var. Çocuk teması tekerleme, müzik kutusu ezgisi ve çocuk sesinden esinleniyor; kahramanın ezgisi onunla birlikte değişiyor [5].
-- **Little Nightmares II, dönen ezgi.** İnceleme yazarına göre ana ezgi birkaç parçada geri geliyor [4]. Ön gösterimde sessiz ormandan sonra uzak bir odadan gelen ezgi oyuncuyu önemli bir karaktere götürüyor. Başka yerde canavarın çaldığı piyano, oyuncunun sesini örtüyor [6].
+- **Little Nightmares II, dönen ezgi.** İnceleme yazarına göre ana ezgi birkaç parçada geri geliyor [4]. Ön gösterimde sessiz ormandan sonra uzak bir odadaki müzik kutusunun ezgisi oyuncuyu önemli bir karaktere götürüyor (müzik kutusu bizde yasaktır). Başka yerde canavarın çaldığı piyano, oyuncunun sesini örtüyor [6].
 
 ## 2. Neden işe yarıyor
 

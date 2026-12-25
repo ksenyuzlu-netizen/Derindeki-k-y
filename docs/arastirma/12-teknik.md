@@ -11,12 +11,12 @@ Bilgi tarihi: 25 Aralık 2026. **[K]** kaynağın söylediği, **[Y]** bizim yor
 | **three.js 0.188.0** (21 Aralık) | `WebGLRenderer` saf WebGL 2 işleri için önerilir, bakımı sürer, büyük yenilik gelmez. `WebGPURenderer` hâlâ "deneysel" [1][2] | **Birinci.** Tamamı kod, GLB ve sıkıştırılmış doku okur. Çarpışma, ses ve oyun döngüsünü biz yazarız |
 | **PlayCanvas 2.25.0** (17 Aralık) | WebGPU ve WebGL 2; animasyon, ses, fizik içinde; editörsüz kurulabilir. Son sürüm iOS Safari'de dokununca ses başlatmayı düzeltti [3][4] | **Yedek.** Daha hazır; üç boyutlu fizik motoru bize gerekmiyor |
 | **Babylon.js 9.40.0** (14 Aralık) | Parça parça alınabilen npm paketleri [5] | Olur, ama bu iki seçeneğe üstünlüğünü gösteren kanıt bulmadık |
-| **Godot 4.8** (10 Aralık) | Web'de yalnızca WebGL 2 ve en sade çizici, WebGPU yok. Hacimsel sis yok. Varsayılan ses kipinde efekt ve yankı yok. Safari'de bilinen WebGL 2 sorunları var; tek iş parçacıklı çıktı iOS'ta iyi çalışır [6][7] | **Elenir.** Ses ve sis bizim için asıl iş; büyük wasm dosyası da ek yük |
+| **Godot 4.8** (10 Aralık) | Web'de yalnızca WebGL 2 ve en sade çizici, WebGPU yok. Hacimsel sis yok, ama derinlik ve yükseklik sisi var. Varsayılan ses kipinde efekt ve yankı yok; öbür ses kipinde var, gecikmesi yüksek. Safari'de bilinen WebGL 2 sorunları var; tek iş parçacıklı çıktı iOS'ta iyi çalışır [6][7] | **Elenir.** Ses bizim için asıl iş: ya efekt ya düşük gecikme seçilir. Safari sorunları da risk. Wasm dosyasının büyük olduğu **[desteksiz]**, kaynak boy vermiyor |
 
 **Safari:** Güncel sürüm 27.3 (14 Aralık 2026); 27.4 beta aşamasında [8]. WebGPU, iOS 26 ile geldi [9]. 27.3, doku yüklemede bir WebGL gerilemesini düzeltti [10].
 
 **Gerçek vakalar [K]:**
-- iOS 27.0'lı iPhone 15 Plus'ta `WebGPURenderer`, gölge dokusu yüzünden açılışların yaklaşık yarısında hata verdi. Kayıt "tarayıcı sorunu" diye kapatıldı [11].
+- iOS 27.0'lı iPhone 15 Plus'ta `WebGPURenderer`, gölge dokusuyla ilgili bir hatayı açılışların yaklaşık yarısında verdi (4 açılışın 2'si, tek kişinin cihazı). Nedeni kesinleşmedi; kayıt "tarayıcı sorunu" etiketiyle, düzeltme planlanmadan kapatıldı [11].
 - iOS 26'da ağır bir three.js uygulaması büyük modeller arasında geçerken çöktü. Günlükte 2048 MB sınır ve çökmeden önce yaklaşık 1,48 GB kullanım görünüyor [12]. Bu tek kişinin tek cihazıdır, genel sınır değildir.
 - Ağır dokulu sayfalar bellek baskısında uyarısız kapanıp yeniden yükleniyor; bazen sonsuz döngüye giriyor [13].
 
@@ -28,7 +28,7 @@ Bilgi tarihi: 25 Aralık 2026. **[K]** kaynağın söylediği, **[Y]** bizim yor
 - **Ses kilidi:** Ses, dokunma anında oluşturulmalı veya `resume()` ile açılmalıdır [18].
 - **Sessiz anahtar:** WebKit mühendisine göre web sesi varsayılan olarak "ambient" sayılır ve sessizde susar; iOS 17'den beri `navigator.audioSession.type = "playback"` bunu önler [19]. Bu tür, başka uygulamanın müziğini durdurabilir [20].
 - **1,5 saniyede devam [Y]:** Sayfa ve modeller yeniden yüklenmez; yalnızca konumlar ve durumlar bellekteki kayıt noktasına döner.
-- **Yayın:** GitHub Pages siteyi `ad.github.io/depo` adresinde açar. Site sınırı 1 GB, aylık trafik esnek 100 GB [21][22]. 60 MB'lık oyun ayda yaklaşık 1.600 ilk açılış demektir [Y].
+- **Yayın:** GitHub Pages siteyi `ad.github.io/depo` adresinde açar. Site sınırı 1 GB, aylık trafik esnek 100 GB [21][22]. 80 MB'lık oyun (5. kuralın üst sınırı) ayda yaklaşık 1.250 tam indirme demektir [Y].
 
 ## 3. Nerede aksıyor
 
@@ -46,12 +46,12 @@ Bilgi tarihi: 25 Aralık 2026. **[K]** kaynağın söylediği, **[Y]** bizim yor
 
 | API işi [29] | Kredi |
 | --- | --- |
-| Dokulu model (Meshy 7.5 / ucuz modeller) | 30 / 15 |
+| Dokulu model, 2K-4K doku (Meshy 7.5 / t3-preview / ucuz modeller) | 30 / 20 / 15 |
 | İskelet / ön denetim | 5 / 1 |
 | Hazır animasyon, tanesi | 3 |
 | Yazıdan hareket (hızlı / iyi) | 3 / 10 |
 
-**Kaba tahmin [Y]:** Çınar 10 animasyonla 65; üç dev altışar animasyonla 159; dördünün birer yeniden denemesi 120; 30 eşya 450. **Toplam yaklaşık 794 kredi**, yani bir aylık Pro. Üretimden önce kesin hesap ve onay gerekir.
+**Kaba tahmin [Y]:** Çınar 10 animasyonla 65; üç dev altışar animasyonla 159; dördünün birer yeniden denemesi 120; 30 eşya 450; dört iskelet denetimi 4. **Toplam yaklaşık 798 kredi**, yani bir aylık Pro. Yeniden denemede iskelet ve animasyon, eşyada yeniden deneme ve üçgen azaltma (işlem başına 5 kredi [29]) bu hesapta yok. Üretimden önce kesin hesap ve onay gerekir.
 
 ## 4. Bizim kurallarımız
 
@@ -62,8 +62,8 @@ Bütün sayılar **bizim önerimizdir**; gri kutuda iPhone'da ölçülüp düzel
 3. **Sahne bütçesi:** Ekranda en fazla 150.000 üçgen, 100 çizim çağrısı, 1 gölgeli ışık. Çınar 15.000, dev 20.000 üçgen.
 4. **Bellek:** Sıkıştırılmış dokular bölüm başına en fazla 150 MB, açılmış sesler 80 MB. Dokular KTX2; eşyada en fazla 1024, karakterde 2048 piksel. Aynı anda tek bölüm bellekte.
 5. **İndirme:** İlk bölüm en fazla 15 MB, bütün oyun 80 MB.
-6. **Müzik:** 3 katman, eşit uzunlukta, en fazla 40 saniyelik döngü. Hepsi aynı `start(şimdi + 0,1 sn)` ile başlar; geçiş yalnızca ses düzeyiyle, 1-2 saniyede.
-7. **Ses:** İlk dokunuşta ses açılır ve tür "playback" yapılır. Aynı anda en fazla 24 ses; sınırda en düşük öncelikli susar. Çan, düşman ve 3 müzik katmanı hiç kesilmez. Telefon araması veya kilitten dönünce ilk dokunuşta ses yeniden açılır.
+6. **Müzik:** 3 katman, eşit uzunlukta, en fazla 40 saniyelik döngü. Hepsi aynı `start(şimdi + 0,1 sn)` ile başlar; geçiş yalnızca ses düzeyiyle yapılır, süreleri 7. rapordadır (kural 2, 3 ve 8).
+7. **Ses:** İlk dokunuşta ses açılır ve tür "playback" yapılır. Aynı anda en fazla 24 ses; sınırda en düşük öncelikli susar. Çan, düşman, Çınar ve 3 müzik katmanı bu sınır yüzünden kesilmez (müziğin bilerek susması 7. rapordadır). Telefon araması veya kilitten dönünce ilk dokunuşta ses yeniden açılır.
 8. **Ses kapalıyken de oynanır:** Çanın yönü ve düşmanın uyarısı her zaman bir de görsel işaret taşır.
 9. **Ölüm:** Kontrol en geç 1,5 saniyede geri gelir: 0,5 kararma, 0,1 sıfırlama, 0,5 açılma, 0,4 pay. Bu sırada 0 dosya indirilir.
 10. **Kayıt:** Her kayıt noktasında 2 KB'tan küçük kayıt, 2 kopya hâlinde localStorage'a yazılır ve `persist()` istenir. Yedek olarak 5 bölümün her biri ayrı bağlantıyla açılabilir.

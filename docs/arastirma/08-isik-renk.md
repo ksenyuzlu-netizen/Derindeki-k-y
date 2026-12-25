@@ -22,11 +22,11 @@ Kısa cevap: önce neyin görünmesi gerektiği seçilir, ışık ona göre konu
 - **Fazla karanlık.** Bit-tech yazarı, ilk oyunda zamanın yarısında mekânları zor seçtiğini, bazen sonraki odanın girişini göremediği için takıldığını yazıyor. Ona göre bu kadar karanlık, ürkütmek için gerekli de değil [6].
 - **Denge zor.** End of Abyss ekibi, yolu bulduracak kadar göstermek ile tedirginliği korumak arasındaki dengeyi sürekli bir zorluk olarak anlatıyor [4].
 - **Fazla işaret.** Belirgin renk işaretlerini bazı oyuncular bekler, bazıları kaba bulur [5].
-- **Yalnız renge güvenmek.** Xbox rehberi bilginin sadece renkle verilmemesini ister. Küçük ekran ve ekran parlaması da görmeyi zorlaştıran durumlar arasındadır [7]. Yorum: iPhone oyuncusu bu gruba girer.
+- **Yalnız renge güvenmek.** Xbox rehberi bilginin sadece renkle verilmemesini ister. Küçük ekranda veya parlayan ekranda yazı okuyanları da etkilenen oyuncular arasında sayar [7]. Yorum: iPhone oyuncusu bu gruba girer.
 
 ## 4. Bizim kurallarımız
 
-**Sayılar benim önerimdir; iPhone'da denenip düzeltilmelidir.** Yalnızca 4,5:1 ve 3:1 oranları Xbox rehberinden gelir [7]. Rehber bunları metin ve önemli görsel öğeler için verir; aşağıdaki kullanım benim yorumumdur.
+**Sayılar benim önerimdir; iPhone'da denenip düzeltilmelidir.** Yalnızca 4,5:1 ve 3:1 oranları Xbox rehberinden gelir [7]. Rehber bunları metin ve önemli görsel öğeler için verir: normal boyda 4,5:1, yalnızca büyük öğelerde (ve etkin olmayan yazıda) 3:1. Aşağıdaki kullanım benim yorumumdur.
 
 1. **Çınar hep seçilir.** Çınar ile hemen arkasındaki zemin arasında parlaklık oranı normalde en az 4,5:1, saklanırken en az 3:1. Çamurda açık-üstü-koyu, parlayan suyun önünde koyu siluet olabilir. Yelek rengi önerisi: soluk ham yün. Sarı kullanılmaz.
 2. **Önce iş, sonra hava.** Tutunma kenarı, itilen eşya ve çıkış arkasına karşı en az 4,5:1; süs eşyaları en çok 2:1. Sis ve toz eklendikten sonra yeniden ölçülür.

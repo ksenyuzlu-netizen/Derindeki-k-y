@@ -14,7 +14,7 @@
 - **Little Nightmares, ses ile müzik iç içe.** İkisini de Lilja yapmış; inceleme yazarı aralarında sınır olmadığını söylüyor. Metal gıcırtısı ve uzun yankı öne çıkıyor [7].
 - **Little Nightmares II, ön gösterim yazarının duydukları** [5].
   - Bir sahnede canavarın çaldığı piyano, oyuncunun hareket sesini örtüyor.
-  - Ormanın sessizliği, evde uzaktan gelen bir ezgiye dönüyor; ezgi oyuncuyı önemli bir karaktere götürüyor.
+  - Ormanın sessizliği, evde uzak bir odadaki müzik kutusunun ezgisine dönüyor; ezgi oyuncuyu önemli bir karaktere götürüyor. (Müzik kutusu bizde yasaktır.)
   - Okulda kavanozda tıkırdayan kalemler hiç susmuyor ve yazarı gergin tutuyor.
 
 ## 2. Neden işe yarıyor

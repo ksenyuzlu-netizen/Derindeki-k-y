@@ -4,10 +4,10 @@
 
 ## 1. Nasıl yapılmış
 
-- **RiME, rol değişimi:** Başta oğlan babasını kaybetmiş gibi görünür. Sonda tersi anlaşılır: ölen çocuktur, yas tutan babadır. Toplanan eşyalar finalde çocuğun odasını doldurur [3]. Yönetmen Raúl Rubio, hazırlığın girişte başladığını, simge ve tekrarla kurulduğunu söyler; istedikleri şaşırtmak değil, oyuncunun kendi sezgisini doğrulamaktır [1].
+- **RiME, rol değişimi:** Başta oğlan babasını kaybetmiş gibi görünür. Sonda tersi anlaşılır: ölen çocuktur, yas tutan babadır. Oyuncu eşyaları topladıysa final biraz değişir: çocuğun odası bu eşyalarla dolar [3]. Yönetmen Raúl Rubio, hazırlığın girişte başladığını, simge ve tekrarla kurulduğunu söyler; istedikleri şaşırtmak değil, oyuncunun kendi sezgisini doğrulamaktır [1].
 - **RiME, söz yerine:** Anlatım beden dili, sözsüz sesler, renk ipuçları ve değişen müzikle yapılır. Karakter güçlenmez; ada giderek kararır ve yıpranır [2].
 - **Brothers, tuşla anlatım:** Her kardeş ayrı çubukla yönetilir. Ağabey ölünce o el boşta kalır, sonda onun tuşu yeniden anlam kazanır. Josef Fares kontrolü ve sonu ilk günden bildiğini söyler [4].
-- **Little Nightmares II, bilerek eksik bırakma:** Stüdyo, oyuncuya ne hissedeceğini veya ne olduğunu söylemediklerini, boşlukları oyuncunun doldurduğunu anlatır [5]. Bir incelemeci, ilk oyundan tanınan tek bir eşyanın ezilmiş hâlini görünce zaman sırasını baştan düşünür [6].
+- **Little Nightmares, bilerek eksik bırakma:** Stüdyonun başkanı Andreas Johnsson, serinin geneli için konuşurken oyuncuya ne hissedeceğini veya ne olduğunu söylemediklerini, boşlukları oyuncunun doldurduğunu anlatır [5]. İkinci oyunda bir incelemeci, ilk oyundan tanınan tek bir eşyanın ezilmiş hâlini görünce zaman sırasını baştan düşünür [6].
 - **Mekânla anlatım:** Harvey Smith'in örneğinde mağarada bir beden, yanında madenci eşyası, tavanda ışık giren bir delik vardır. Oyuncu "yukarıdan düştü" sonucunu kendisi çıkarır [7].
 - **LIMBO ve INSIDE:** Arnt Jensen, oyuncu dünyaya hemen girsin diye yazıyı ve açıklamayı tamamen çıkardıklarını söyler. Bir sahneyi yaklaşık 100 kez deneyip görsel ipuçlarını ayarlarlar [8].
 

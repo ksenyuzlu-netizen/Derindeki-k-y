@@ -7,17 +7,17 @@ Köşeli parantezdeki sayılar Kaynaklar bölümünü gösterir. "Yorum" yazan y
 ## Nasıl yapılmış
 
 - **Ağırlıktan çevikliğe dönüş (Little Nightmares).** Ekip önce nesnelerin büyüklüğüne ve onları taşımanın yavaşlığına odaklanmış, bunun eğlenceli olmadığını görünce karakterin çevikliğini öne çıkarmış. [1]
-- **Basılı tuttukça tutunma.** Karakter yalnızca tutma tuşu basılıyken tutunur; kol, oyuncu çubuğu çevirdikçe döner. İlke: tuşa basmadan bir şey olmaz, uzun animasyon kontrolü elden almaz. [1]
-- **Duruma göre beden.** Çok yüksekte ve kırık parçaların üzerinde parmak ucunda yürür. Eller, nesnenin boyuna, biçimine ve ağırlığına göre yerleşir. [1]
+- **Basılı tuttukça tutunma.** Karakter yalnızca tutma tuşu basılıyken tutunur; kol, oyuncu çubuğu çevirdikçe döner. İlke: tuşa basmadan bir şey olmaz, uzun animasyon kontrolü elden almaz. Yazı, bunun birkaç bilinçli istisnası olduğunu da söyler. [1]
+- **Duruma göre beden.** Çok yüksekte ve kırık parçaların üzerinde parmak ucunda yürür. Nesneyle teması, nesnenin yüksekliğine, biçimine ve ağırlığına göre değişir (ters kinematik). [1]
 - **Gizli yardım.** "Jump Alignment" zıplarken yönü hafifçe hedefe çevirir (platform, kapı kolu, sallanan lamba). "Beam Alignment" yaklaşık doğru yöne basan oyuncuyu kirişin üstünde tutar; fazla sapan yine düşer. [2]
 - **İtme ve tırmanma tek zincir.** Sandalyeyi kapıya itip kola uzanmak gibi. Envanter fikri, dokunma hissini bozacağı için bırakılmış. [2]
 - **Eğilme ve kayma aynı tuşta.** Yürürken basınca emekler, koşarken basınca kayar. [5]
 - **Kesintisiz geçiş (INSIDE).** Baş animatör, oyuncunun yönettiği koşu ile hazır animasyon (uçuruma tutunup çıkma) arasındaki geçişi kendi programlayıp ayarladığını anlatır. Şalter indirmenin, çocuğun uzaklığına ve açısına göre birkaç türü vardır. Tek kusursuz animasyon yerine on iyi animasyon yapmayı yeğler. [3]
-- **Affedici pencereler (Celeste).** Kenardan çıktıktan kısa süre sonra hâlâ zıplanır; yere değmeden az önce basılan tuş hatırlanır; tuş basılıysa zıplamanın tepesinde yerçekimi yarıya iner. [4]
+- **Affedici pencereler (Celeste).** Kenardan çıktıktan kısa süre sonra hâlâ zıplanır; yere değmeden az önce basılıp basılı tutulan tuş hatırlanır; tuş basılıysa zıplamanın tepesinde yerçekimi yarıya iner. [4]
 
 ## Neden işe yarıyor
 
-- Tarsier'e göre yavaş ve zahmetli hareket, oyuncunun karakterle bağını tehlikeye atar. [1]
+- Tarsier'e göre yavaş ve zahmetli hareket, oyuncunun karakterle bağını tehlikeye atabilir. [1]
 - Celeste'in yapımcısı, zor oyunun nazik hissettirmesini zaman ve konum pencerelerinin oyuncu lehine genişletilmesine bağlar. [4]
 - Bir geliştirici rehberine göre oyuncular doğru anı doğal olarak 0,05-0,1 sn kaçırır; örneği 0,12 sn'lik pencere kullanır. [6]
 - Mobil sürümü inceleyen yazar, karakterin avuç içinde daha da savunmasız göründüğünü söyler. [7]

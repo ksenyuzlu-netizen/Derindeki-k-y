@@ -7,7 +7,7 @@ Köşeli sayılar kaynak numarasıdır. "Yorum" yazan yerler benim çıkarımım
 - **Kör ama duyan düşman (Little Nightmares).** Ön gösterimi oynayan yazar, tahtaları gıcırdatmamak için yavaş yürümeyi ve eşya devirmemeyi çabuk öğrenmiş. Bir odada televizyonu açıp düşmanı oraya çekmiş, sonra kaçmış [1].
 - **Sesi örten ses.** Aynı bölümde saatler çalınca düşman birkaç saniye sersemliyor, oyuncu o arada ilerliyor [2]. İkinci oyunda piyano çalan birinin yanından geçiliyor, müzik durunca donmak gerekiyor [3].
 - **Işık kuralı (2. oyun).** Mankenler karanlıkta saldırıyor, ışıkta kımıldayamıyor [3].
-- **Kademeli fark etme (Thief).** Düşmanın bilgisi basamak basamak artıyor. Artış bir gecikmeden geçiyor; oyuncuya tanınan hoşgörü burada ayarlanıyor. Azalma da yavaş oluyor [4].
+- **Kademeli fark etme (Thief).** Düşmanın bilgisi ayrı basamaklarla tutuluyor. Artış bir gecikmeden geçiyor; oyuncuya tanınan hoşgörü burada ayarlanıyor. Gecikme dolunca bilgi ara basamaklara uğramadan hedef basamağa atlıyor. Azalma ise yavaş ve bütün ara basamaklardan geçerek oluyor [4].
 - **Süreölçer (Splinter Cell: Blacklist).** Vücudun yeterince parçası görünürse süre işliyor; uzaklık ve ışık süreyi değiştiriyor. Görüş alanına giren oyuncu en çok birkaç saniyede fark ediliyor. Ses, duvardan değil kapı ve pencerelerden dolaşan yolla ölçülüyor [5].
 - **Arama (Alien: Isolation).** Yaratık sesin çevresinde bir daire içinde arıyor, daire sonraki turlarda daralıyor. "Tehdit göstergesi" dolunca çekiliyor, oyuncu nefes alıyor. Dolaplara bakması, oyuncu bu yolla birkaç kez kurtulduktan sonra başlıyor [6].
 - **Yakalanma.** Yapımcı Lucas Roussel, kanlı ölüm yerine ekranı kararttıklarını, gerisini hayal gücüne bıraktıklarını söylüyor [1].
@@ -46,6 +46,8 @@ Köşeli sayılar kaynak numarasıdır. "Yorum" yazan yerler benim çıkarımım
 8. **Çan:** 12 boydan duyulur, bezde 0. Düşman çalındığı noktaya gider, Çınar'ı izlemez. Ablanın cevabı 1-1,5 saniye sonra gelir. Çan çalınması beklenen yerde düşman en az 3 saniyelik yol uzakta olur.
 9. **Yakalanma:** emin olan düşman hamleden önce 0,5 saniye hazırlanır. Yakalayınca ekran 0,5 saniyede kararır, kan gösterilmez.
 10. **Tutarlılık testi:** aynı hareket 10 kez denendiğinde fark edilme süresi en çok 0,1 saniye oynar. Otomatik testle ölçülür.
+
+**Denetim notu (4. kural kendi sayılarıyla tutmuyor):** Yarıya inen mesafe 5 boyun altına düşerse kural "ekran dışındaki düşman hiç duymaz" demek olur. Değirmenci'de koşma 9 / 2 = 4,5 boy, Terzi'de ipe değme 8 / 2 = 4 boy. Çan da 12 / 2 = 6 boya iner ve uzaktaki düşmanı çekemez. Sayılar değişmeli, çanın bu kuralın dışında olup olmadığı yazılmalı.
 
 **Özgünlük uyarısı:** Değirmenci'nin duyusu, Little Nightmares'ın kör ve duyan düşmanına yakındır. Uzun kol, sargılı yüz, televizyonla oyalama, çalan saat ve halı-tahta zemin kullanılmamalı. Bizi ayıran şey dönen taş ve çandır.
 

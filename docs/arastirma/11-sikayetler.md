@@ -2,7 +2,7 @@
 
 **Kısa cevap:** Okuduğum yorumlarda oyunu bırakanlar en çok iki neden yazıyor: söz dinlemeyen kontrol ve oyunu kilitleyen hata. "Kısa", "tekrar ediyor" ve "korkutmuyor" ise puanı düşürüyor ama tek başına pek bıraktırmıyor.
 
-**Örneklem küçük.** Üç Steam başlığı, Metacritic'te iki sayfa (oyun başına son 100 yorum) ve App Store'da 2 yorum okudum. Şikâyeti olan daha çok yazar; sayılar bütün oyuncuları temsil etmez. Sayımları elle yaptım, yaklaşıktır. LN = Little Nightmares.
+**Örneklem küçük.** Üç Steam başlığı, Metacritic'te iki sayfa (oyun başına son 100 yorum; LN1 için yalnız PlayStation 4, LN3 için yalnız PlayStation 5 sayfası) ve App Store'da 2 yorum okudum. Şikâyeti olan daha çok yazar; sayılar bütün oyuncuları temsil etmez. Sayımları elle yaptım, yaklaşıktır. LN = Little Nightmares.
 
 ## 1. Nasıl yapılmış: oyuncular ne yaşadı
 
@@ -10,9 +10,9 @@
 
 | Neden | Yorum | Örnek |
 | --- | --- | --- |
-| Kontrol ve kamera | 4 | LN1: kütüphanede kendi deyişiyle 80 kez yakalanıp oyunu silmiş [2]. LN2: hastanede fener kontrolü yüzünden bırakmış [3] |
+| Kontrol ve kamera | 4 | LN1: kütüphanede kendi deyişiyle 80 kez yakalanıp oyunu silmiş [2]. LN2: klavyeyle oynarken hastanede fener kontrolü yüzünden bırakmış [3] |
 | Hata, çökme | 4 | LN3: eşiyle oynarken son üçte birde bırakmış [5]. iPhone: çökme yüzünden silmiş, düzeltme bir yıla yakın sürmüş [6] |
-| Aynı evde iki kişi oynanamaması | 2 | LN3: reklamdan öyle sanıp almış [5] |
+| Aynı evde iki kişi oynanamaması | 2 | LN3: öyle sanıp almış, iade istemiş [5]. İkisi de oyuna hiç başlayamamış; bu, yarıda bırakmak değildir |
 | Sıkılma, fazla bulmaca | 1 | LN1 [2] |
 | Başarımların açılmaması | 1 | LN2: iade etmiş [4] |
 
@@ -35,9 +35,9 @@
 ## 3. Nerede aksıyor
 
 - **Ne yapacağını bilip yapamamak.** LN1'i bırakan oyuncu çözümü gördüğünü, bedeni oraya götüremediğini yazıyor [1].
-- **Kaçınılmaz ölüm.** LN2'de tehlikeyi görüp hiçbir şey yapamamak en sinir bozucu an diye anlatılmış [4].
+- **Kaçınılmaz ölüm.** LN2'de tehlikeyi görüp hiçbir şey yapamamak çok sinir bozucu diye anlatılmış [4].
 - **Fazla yardım.** LN3'te arkadaş odaya girip çözümü oyuncudan önce gösteriyor; iki oyuncu keşfin öldüğünü söylüyor [5].
-- **Belli olan tehlike.** Bir oyuncuya göre her tehlikeli odadan önce aynı kapak var; görünce korku bitiyor [5].
+- **Belli olan tehlike.** Bir oyuncuya göre her odanın önünde bir kapak var; görünce kaçılacağı anlaşılıyor ve korku bitiyor [5].
 - **Unutulan araç.** Yeni araçlar bir bölümde veriliyor, sonra geri alınıyor veya kullanılmıyor (3 yorum) [5].
 - **Kopuk bölümler.** Mekânlar arasında bağ kurulamayınca hikâye boş kalıyor (en az 3 yorum) [5].
 - **Karşı görüş:** Kontrolü çok iyi bulan, sakarlığı oyunun çekiciliği sayan ve ölümlerin önceden sezdirildiğini savunan oyuncular da var [1][3][4].

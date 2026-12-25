@@ -27,7 +27,7 @@ Köşeli parantezdeki sayılar en alttaki kaynaklardır. "Yorum" yazan yerler be
 - **Aynı kaçışın tekrarı.** TheSixthAxis incelemecisi Little Nightmares II'de ilk kovalamacayı dehşet verici bulur; dördüncüde etkinin azaldığını ve sahnelerin sinir bozucu olduğunu yazar. "Fazla kovalamaca" eksiler listesindedir [5].
 - **Aynı anda çok tuş.** Aynı incelemeci koşma tuşunu basılı tutarken zıplayıp tam anında tutunmayı uğraştırıcı bulur. Koşarken çok hassas atlayış istenen yerler vardır ve karakter yanlış yöne atlayıp düşebilir [5]. Dokunmatik ekranda bu daha da zor olur (yorum).
 - **Herkes aynı yerde takılmaz.** Outlast 2 denemelerinde çoğunluk bir sahneyi rahat geçerken birkaç kişi hep aynı noktada takılmıştır. Yolu fazla belli etmek de ray üstünde gitme hissi verir [1].
-- **Yapımcı kendi oyununa kördür.** Morin'e göre yapımcıya fazla belli gelen yol genelde tam kararındadır [1]. Carlsen de oyuncunun ne deneyeceğini önceden göremediklerini söyler [2].
+- **Yapımcı kendi oyununa kördür.** Morin, şakayla karışık, yapımcıya fazla belli gelen yolun genelde tam kararında olduğunu söyler [1]. Carlsen de oyuncunun ne deneyeceğini önceden göremediklerini söyler [2].
 
 ## 4. Bizim kurallarımız
 

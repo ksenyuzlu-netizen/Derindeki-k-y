@@ -6,7 +6,7 @@ Köşeli sayılar kaynak numarasıdır. "Yorum" yazan yerler benim çıkarımım
 
 ## 1. Nasıl yapılmış
 
-- **Önce işlev, sonra beden (LN2).** Sanat yönetmeni Per Bergman'a göre bir özellik abartılarak ya da düşmanın nasıl çalışacağı düşünülerek başlanır; bu, tasarımın baskın parçası olur. Kişilik ve görünüş için örnekler sonra aranır. [1]
+- **Önce abartı ya da işlev, sonra kişilik (LN2).** Sanat yönetmeni Per Bergman'a göre bir özellik abartılarak ya da düşmanın nasıl çalışacağı düşünülerek başlanır; bu, tasarımın baskın parçası olur. Kişilik ve görünüş için örnekler sonra aranır. [1]
 - **Öğretmen (LN2).** İki ana esin, sert bakışlı bir film hemşiresi ile boynu uzayan bir Japon efsane yaratığıdır. Oyunda işe yarasın diye boyun üç katına çıkarılmış, model baştan yapılmış, kanat fikri atılmış. Yazara göre asıl tuhaflık, Öğretmen oyuncuyu aramaya başlayınca ortaya çıkıyor. [2]
 - **Aşçılar (LN1).** Dave Mervik'i en çok rahatsız eden ayrıntı, yüz derisinin altını kaşımaları. En sevdiği an ise birinin dışarıda mola vermesi: oyuncu o an onlarla bağ kuruyor. [3]
 - **Üç basamaklı okunurluk (Team Fortress 2).** Renk takımı, siluet sınıfı, göğüste toplanan ayrıntı gerisini anlatır. Beden aşağıda koyu, yukarıda açıktır; kenar ışığı onu arka plandan ayırır. [4]

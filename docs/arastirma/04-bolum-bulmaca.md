@@ -11,12 +11,12 @@
 - **Yazısız öğretme (Limbo):** Oyuncular, üstünde geldikleri kayığın çekilebildiğini anlamamış. Ekip yeni bir sahne kurmuş: oyuncu çekilecek nesnenin yanına düşüyor, karakter kollarını uzatıyor ve öğrenmeden geçilemiyor [5].
 - **Dikkat dağıtanı kaldırma (Limbo, örümcek):** Tuzak aynı ekrandayken oyuncu örümceğe değil tuzağa bakmış. Tuzak yan ekrana alınmış, düştüğü sesle bildirilmiş [5].
 - **Önce olaysız, sonra tehlikeli (Outlast):** Dar aralıktan ilk geçişte bir şey olmuyor; ikincisinde düşman çıkıyor ve aralığa uzanabildiği de öğreniliyor [6].
-- **Nefes odası (Resident Evil 2):** Yönetmen, aralıksız gerilimin yoracağını düşündükleri için güvenli oda yaptıklarını, orada saldırının haksızlık olacağını söylüyor [7].
+- **Nefes odası (Resident Evil 2):** Yeniden yapımın yönetmeni, aralıksız gerilimin yoracağını düşündükleri için güvenli oda yaptıklarını, orada saldırının haksızlık olacağını söylüyor [7].
 
 ## 2. Neden işe yarıyor
 
 - Gerilim, oyuncu sorunu bildiği ama henüz çözmediği anda ve zaman ya da alan azalırken doğuyor [6].
-- Düşmanın davranışı önceden biliniyorsa kovalamaca etkili oluyor; bilinmiyorsa yalnızca "ileri koş" kalıyor [6].
+- Düşmanın davranışı ve tehdidi kovalamacadan önce öğretilirse sahne daha etkili oluyor. Ayrı bir nokta: tek yol varsa ve risk alıp kazanacak bir şey yoksa geriye yalnızca "ileri koş" kalıyor [6].
 - Doğru çözüm kolay uygulanmalı. Oyuncu birkaç kez beceremezse doğru fikri bırakıyor ve ona geç dönüyor. Yanlış yol da yanlış olduğunu açıkça göstermeli [5].
 - Az parçalı bulmaca kısa sürüyor; Inside'ın geç bölümlerinde bile birçok bulmacada tek şalter veya tek eşya var [8].
 - **Yorumumuz:** Çan bu yapıya çok uygun. Aynı hareket hem ipucu hem tehlike verdiği için yeni mekanik eklemeden zorluk artırılabilir.
@@ -25,9 +25,9 @@
 
 - **Ölerek öğrenme:** Limbo bunu bilerek yapmış [5]. LN2 incelemesi ise görülmeden öldüren tuzakları en sevmediği şeylerden sayıyor [9].
 - **Kuralı bozma:** LN2'de yatak altı dakikalarca güvenli öğretiliyor, sonra aynı yer öldürüyor. İnceleme buna "yalan" diyor [9].
-- **Tekrar gerilimi siliyor:** Kusursuz zamanlama isteyen kovalamaca ve son düşman, birkaç saniyenin neşesiz tekrarına dönüyor [9].
+- **Tekrar gerilimi siliyor:** Kusursuzluk isteyen bazı sahneler ezber döngüsüne dönüyor. Oyunun sonlarındaki bir düşman dövüşü, aynı birkaç saniyenin neşesiz tekrarı oluyor [9].
 - **Zayıf son:** LN2'nin son bölümü, akılda kalan bir düşmanı olmadığı için sönük bulunmuş [9].
-- **Tam sessizlik dinlendirmez:** RE2 bestecisine göre sessiz oda "şimdi bir şey olacak" hissi verir [7].
+- **Sessizlik de, yalnız ortam sesi de dinlendirmez:** İlk RE2'nin bestecisine göre sessiz bırakılan veya yalnız ortam sesi çalan oda "şimdi bir şey olacak" hissi verir. Kendi çözümü, içinde hafif tedirginlik olan sakin bir müzik [7].
 - **İpucusuz takılma:** Çizgisel oyunda takılan oyuncunun gidecek başka yeri yok; Limbo'da ipucu sistemi de yok [5].
 
 ## 4. Bizim kurallarımız
@@ -35,7 +35,7 @@
 **Buradaki bütün sayılar bizim önerimizdir, kaynaklardan alınmadı.** Oynanarak düzeltilecek.
 
 1. **Dört adımda düşman:** En az 2 iz (ses, eşya, gölge) → en az 10 saniye zarar veremeden izleme → ölümsüz 1 deneme → gerçek sınav. İlk ölüm ihtimali 4. adımdan önce gelmez.
-2. **Nefes:** Yüksek gerilim en çok 3 dakika sürer; ardından 30-60 saniye güvenli yer gelir. Her bölümde en az 2 nefes yeri olur, buralarda saldırı sayısı 0'dır. Yumuşak bir ortam sesi hep duyulur.
+2. **Nefes:** Yüksek gerilim en çok 3 dakika sürer; ardından 30-60 saniye güvenli yer gelir. Her bölümde en az 2 nefes yeri olur, buralarda saldırı sayısı 0'dır. Yumuşak bir ortam sesi hep duyulur. **Denetim notu:** [7] bunun tek başına yetmediğini söylüyor; sakin bir ezgi eklenip eklenmeyeceği 6. ve 7. raporla birlikte kararlaştırılmalı.
 3. **Bulmaca boyu:** En çok 3 parça ve 2 ekran. Hedef süre 1-3 dakika. Doğru fikir bulununca uygulaması en çok 10 saniye ve 2 deneme alır.
 4. **Öğret, sına, çevir:** Her kural 3 kez görülür: tehlikesiz, tehlikeli, başka bir kuralla birlikte. Bir odada en çok 1 yeni kural öğretilir.
 5. **Söz tutulur:** Güvenli öğretilen saklanma yeri 0 kez öldürür. Kural değişecekse en az 3 saniye önce görünür ve duyulur.
@@ -52,6 +52,8 @@
 | 3. Değirmen | 10-14 | 4 | Taşın sesi → taş dönerken yürüme → taşı kendisi döndürme → nefes → ilk kısa kovalamaca, su oluğu |
 | 4. Bekçinin Gecesi | 8-12 | 3 | Bilerek bir basamak iner: geniş, boş meydan → fener ve gölge → çanın cevabı zayıflar → kuyuda uzun nefes |
 | 5. Set | 7-13 | 5 | Su ve Terzi → su ve Değirmenci → su ve Bekçi → son 1 dakika tehlikesiz, çan çalınır |
+
+**Denetim notu (tablo kurallarla tutmuyor):** 2. kural her bölümde en az 2 nefes yeri istiyor; tabloda 2, 3 ve 4. bölümde birer tane var, 1 ve 5. bölümde hiç yazmıyor. 8. kural suyun 5. bölümden önce en az 2 kez gösterilmesini istiyor; tabloda yükselen su hiç geçmiyor. 1. kuraldaki uzaktan izleme adımı yalnızca Terzi satırında var.
 
 **Özgünlük uyarısı:** LN2'de piyano çalanın yanından, o durdukça donarak geçilen bir sahne var [9]. Değirmen taşı benzer bir ritim kurar. Farkımız, taşı Çınar'ın kendisinin çalıştırması olmalı.
 

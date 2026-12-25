@@ -2,7 +2,7 @@
 
 **Soru:** Oyuncu tehlikeyi sezerken atlayacağı yeri nasıl kaçırmaz?
 
-**Kısa cevap:** Kamera düşmanın uzaklığını saklayabilir, inilecek yeri saklayamaz. Little Nightmares (LN) ikisini birden sakladığı için eleştirildi. Öneri: odalarda derinlik serbest, ölümcül atlayışlarda derinlik kilitli.
+**Kısa cevap:** Kamera düşmanın uzaklığını saklayabilir, inilecek yeri saklayamaz. Little Nightmares (LN) iniş yerinin derinliğini yanılttığı için eleştirildi [6][8]; tehlikenin yakınlığını saklaması ise ekibin sevdiği bir özellikti [1]. Öneri: odalarda derinlik serbest, ölümcül atlayışlarda derinlik kilitli.
 
 Köşeli sayılar kaynak numarasıdır. "Yorum" yazan yerler kaynağın değil, benim çıkarımımdır.
 
@@ -34,7 +34,7 @@ Köşeli sayılar kaynak numarasıdır. "Yorum" yazan yerler kaynağın değil, 
 - **Sallanan ve geciken kamera (LN1):** Açı kayınca "ileri" artık tam sağ ya da sol olmuyor, oyuncu kirişten düşüyor. Mesafesi yeten atlayış, derinlik yanılttığı için kaçıyor. [8]
 - **Oyuncular (LN2):** Bir Steam başlığında dış mekânda derinliğin anlaşılmadığı, kovalamacada dar yere atlamanın sinir bozduğu yazılmış; oyunu bırakan var. Aynı başlıkta sorun yaşamayanlar da var. [9]
 - **Bilinçli bedel (LN1):** Yazıya göre ekip, kalan kamera ve kontrol sorunlarını atmosfer uğruna kabul etti. [1]
-- **Aşırı yumuşatma:** Hızlı harekette kamera geride kalır, tehlike son ana dek görünmez. [5]
+- **Yumuşatmanın sınırı:** Ekranda büyük duran ve çok hızlı giden karakterde kamera geride kalır, gelen düşman son ana dek görünmez. [5]
 
 ## 4. Bizim kurallarımız
 
