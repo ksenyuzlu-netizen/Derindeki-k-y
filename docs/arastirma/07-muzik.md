@@ -1,47 +1,51 @@
 # 07 - Müzik ne zaman girer, ne zaman susar?
 
-**Durum: kısmen eksik.** 4 sayfa gerçekten okundu, hedef 6'ydı; Firecrawl kredisi bitti. Little Nightmares bestecisinin kendi sözleri okunamadı. Köşeli sayılar [1]-[4] sondaki okunmuş kaynaklardır.
+**Durum: büyük ölçüde tamam, bir eksikle.** 7 sayfa açılıp okundu (hedef 6). Eksik olan, Little Nightmares bestecisi Tobias Lilja'nın kendi sözleri: söyleşi sayfası yine açılmadı. Köşeli sayılar sondaki okunmuş kaynaklardır.
 
 ## 1. Nasıl yapılmış
 
-- **Alien: Isolation, müzik sürekli çalmaz.** Ekip baştan duvardan duvara müzik istememiş. En iyi anlardan bazılarının müziksiz anlar olduğunu söylüyorlar: karanlık koridor, duvar gıcırtısı, kımıldayan bir şey [1].
-- **Alien: Isolation, üç katman.** Aynı parça üç katman hâlinde yazılmış, katmanlar oyun sırasında ayrı ayrı açılıp kısılıyor. Oyuncu dolapta saklanırken yaratık uzaktaysa müzik neredeyse ortam sesi gibi; yaratık önünden geçerken tiz yaylılar en yüksekte [1].
-- **Alien: Isolation, saldırı.** Yaratık hücuma geçince kısa bir yükseliş başlıyor ve oyuncuya ulaştığı ana kadar tırmanıyor. Köşeden görünmesi gibi anlarda tek vuruşluk ses de kullanılabiliyor [1].
-- **INSIDE, müzik kuralın kendisi.** Şok dalgası sahnesinde öldürücü dalga 6 saniyede bir geliyor ve müzik döngüsüne bağlı. Oyuncu döngüyü öğrenerek hayatta kalıyor; siper alınca filtre ve ses düzeyi değişiyor. Bazı görsel efektleri de müzik tetikliyor [2].
-- **LIMBO, neredeyse sessizlik.** Eski filmlerden esinle sık sık sessizliğe yakın duruluyor, her anda yalnızca seçilmiş nesneler ses çıkarıyor. Ayrı bir müzik kanalı yok; müzik ve ses tasarımı tek bütün. Sessiz dünyada çocuğun ayak sesi bilerek yüksek [3].
-- **Little Nightmares II, dönen ezgi.** İnceleme yazarına göre ana ezgi birkaç parçada geri geliyor ve ilk oyunun müziğine gönderme yapıyor. Kovalamaca parçaları rahatsız edici, sakin parçalar yalnızlık veriyor. Bir sahnede müziği düşmanın kendisi, piyano başında çalıyor [4].
+- **Alien: Isolation, müzik sürekli çalmaz.** Ekip duvardan duvara müzik istememiş. En iyi anlardan bazıları müziksiz: karanlık koridor, duvar gıcırtısı, kımıldayan bir şey [1].
+- **Alien: Isolation, üç katman.** Aynı parçanın üç katmanı ayrı ayrı açılıp kısılıyor. Oyuncu dolaptayken yaratık uzaktaysa müzik neredeyse ortam sesi; önünden geçerken tiz yaylılar en yüksekte. Hücumda kısa bir yükseliş, yaratık ulaşana kadar tırmanıyor [1].
+- **INSIDE, müzik kuralın kendisi.** Öldürücü dalga 6 saniyede bir geliyor ve müzik döngüsüne bağlı. Oyuncu döngüyü öğrenerek hayatta kalıyor [2].
+- **LIMBO, neredeyse sessizlik.** Ayrı bir müzik kanalı yok; müzik ve ses tasarımı tek bütün. Çocuğun ayak sesi bilerek yüksek [3].
+- **Little Nightmares, ses ile müzik iç içe.** İnceleme yazarına göre arada sınır yok. Metal sesler, gemi sis düdüğü, davullu ritimler, bakır üflemeliler var. Çocuk teması tekerleme, müzik kutusu ezgisi ve çocuk sesinden esinleniyor; kahramanın ezgisi onunla birlikte değişiyor [5].
+- **Little Nightmares II, dönen ezgi.** İnceleme yazarına göre ana ezgi birkaç parçada geri geliyor [4]. Ön gösterimde sessiz ormandan sonra uzak bir odadan gelen ezgi oyuncuyu önemli bir karaktere götürüyor. Başka yerde canavarın çaldığı piyano, oyuncunun sesini örtüyor [6].
 
 ## 2. Neden işe yarıyor
 
 **Kaynakların söylediği**
 - Oyuncu müziğe alışmadığı için müzik girdiğinde etkisi büyük oluyor [1].
-- INSIDE'ın ses yönetmeni en çok ayak seslerinin öne çıktığı sessiz bölümleri seviyor; dünya çıplak kalınca ayrıntılar duyuluyor [2].
+- INSIDE'ın ses yönetmeni en çok ayak seslerinin öne çıktığı sessiz bölümleri seviyor [2].
 - LIMBO'da belirsiz ses, oyuncunun kendi yorumuna yer bırakıyor [3].
 
 **Benim yorumum**
-- Bizde çan hem araç hem ezgi. Müzik sürekli çalarsa ablanın cevabı duyulmaz; bu yüzden sessizlik burada bir süs değil, oynanış şartıdır.
-- INSIDE yöntemi Değirmen'e uyar: taşın dönüşü müziğin ritmi olur, ritim durunca "artık duyuluyorsun" demektir.
+- Çan hem araç hem ezgi. Müzik sürekli çalarsa ablanın cevabı duyulmaz; sessizlik burada oynanış şartıdır.
+- INSIDE yöntemi Değirmen'e uyar: ritim durunca "artık duyuluyorsun" demektir.
 
 ## 3. Nerede aksıyor
 
-- **Müzik düşmanı ele verir.** Alien ekibi, müzik hep yaratığın uzaklığına bağlı olsaydı yerini fazla kolay belli edeceğini söylüyor. Bu yüzden müziği süren ölçüyü oyun boyunca değiştirmişler [1].
-- **Müzik gerçekliği azaltabilir.** Uzaktan gelen korkunç bir ses bazen tek başına daha güçlü; müzik eklemek onu yapaylaştırır [1].
-- **Oyuncu ne zaman ne yapacak belli değil.** Filmdeki gibi önceden zamanlanamıyor; parça değil, kurala bağlı sistem gerekiyor [1].
-- **Düz döngü yorar (yorumum).** LIMBO ortam seslerini küçük parçalara bölüp rastgele birleştirmiş, böylece ses hep değişiyor [3]. Aynı yerde defalarca ölen oyuncu için bu bizde de gerekli.
+- **Müzik düşmanı ele verir.** Hep yaratığın uzaklığına bağlı olsaydı yerini fazla belli ederdi. Alien ekibi müziği süren ölçüyü oyun boyunca değiştirmiş [1].
+- **Müzik gerçekliği azaltabilir.** Uzaktan gelen korkunç bir ses bazen tek başına daha güçlü [1].
+- **Yalnız kulakla çözülen yer.** Little Nightmares II'de doğru kapı, yaklaştıkça yükselen sesle bulunuyor. İncelemeci, işitme engelliler için neredeyse çözülemez buluyor ve daha açık görsel ipucu istiyor [7].
+- **Düz döngü yorar (yorumum).** LIMBO ortam seslerini küçük parçalara bölüp rastgele birleştirmiş [3]. Aynı yerde defalarca ölen oyuncu için bizde de gerekli.
 
 ## 4. Bizim kurallarımız
 
 **Aşağıdaki bütün sayılar benim önerimdir, kaynaklardan alınmadı. Oynanarak ayarlanmalı.**
 
-1. **Çoğunlukla sus.** Her bölümde sürenin en çok %40'ında müzik olsun. Her bölümde en az bir kez, 45 saniye veya daha uzun müziksiz bir yer bulunsun.
-2. **Çana yer aç.** Çınar çanı çalınca müzik 0,3 saniyede en az 12 dB kısılsın, ablanın cevabı bitene kadar öyle kalsın, sonra 3 saniyede geri gelsin.
-3. **Üç katman, fazlası yok.** Zemin, tedirginlik, tehlike. Yükselme 1 saniye, alçalma 4-6 saniye sürsün; düşman kararsızken katman saniyede bir açılıp kapanmasın diye en az 5 saniye beklesin.
-4. **Müzik düşmanı haber vermesin.** Düşman ekranda görünmeden veya kendi sesi duyulmadan tehlike katmanı açılmasın: 0 istisna. İlk haber hep düşmanın kendi sesi olsun.
+1. **Çoğunlukla sus.** Her bölümün en az %60'ı müziksiz olsun, yani müzik en çok %40. Her bölümde en az bir müziksiz yer 45 saniye veya daha uzun sürsün. (6. rapor %50 diyordu; çana daha çok yer açtığı için %60 seçildi, iki raporda da aynı.)
+2. **Çana yer aç.** Çınar çanı çalınca müzik 0,3 saniyede en az 12 dB kısılsın, ablanın cevabı bitene kadar öyle kalsın, 3 saniyede geri gelsin.
+3. **Üç katman, fazlası yok.** Zemin, tedirginlik, tehlike. Yükselme 1 saniye, alçalma 4-6 saniye sürsün; alçalmadan önce en az 5 saniye beklesin.
+4. **Müzik düşmanı önceden haber vermesin; bilinen düşmanın halini izlesin. (Değişti.)**
+   - Düşman görünmeden veya kendi sesi duyulmadan katman yükselmesi: 0. İlk haber hep düşmanın sesidir.
+   - Sonrasında şüpheli düşman tedirginlik, fark eden düşman tehlike katmanını açar. Müzik, düşmanın kendi sesinden en az 0,3 saniye sonra başlar. Uzaklık tek başına katman değiştirmez.
+   - *Gerekçe:* Lilja'nın, müziğin düşmanın uyanıklığını gösterdiğini söylediği aktarılıyor (doğrulanmadı, 5. bölüm). Bu, eski başlıkla ("müzik düşmanı haber vermesin") çelişir, kuralın özüyle çelişmez: biri bilinen düşmanın halini, öbürü görülmeyen düşmanın yerini anlatır. Yeri saklama kısmı [1]'e dayandığı için korundu; hali izleme kısmı benim önerim olarak eklendi.
 5. **Tek ezgi, 5 nota.** Ezgi çanın notasıyla başlasın. Oyun boyunca yalnızca ilk 4 nota duyulsun; 5. nota tek bir kez, finalde yukarıdaki çandan gelsin. Ezgi bölüm başına en çok 2 kez geçsin.
-6. **Her düşmana tek ses rengi.** Terzi: gerilmiş tel. Değirmenci: taş ritmi. Bekçi: tek uzun nefesli nota. Bir düşmanın rengi başka bölümde 0 kez kullanılsın; Set'te üçü birleşsin. Müzik kutusu ve çocuk mırıltısı kullanılmasın.
-7. **Değirmen'de müzik saattir.** Döngü 12 saniye: 8 saniye taş döner ve ritim vardır, 4 saniye taş durur ve müzik tamamen susar. Durmadan 1 saniye önce ritim yavaşlayarak uyarsın. (Süreler 3 ve 6 numaralı raporlarla karşılaştırılmalı.)
-8. **Ölünce baştan başlama.** Yakalanınca müzik 0,2 saniyede kesilsin, dönüşte yalnızca zemin katmanı girsin. Aynı yerde arka arkaya 3 ölümden sonra tehlike katmanı 6 dB daha kısık gelsin.
-9. **Ses kapalıyken de oynanabilsin.** Müziğin verdiği her uyarının ekranda bir karşılığı olsun: %100. Örnek: taş yavaşlarken un tozu da azalır.
+6. **Her düşmana tek ses rengi.** Terzi: gerilmiş tel. Değirmenci: taş ritmi. Bekçi: tek uzun nefesli nota. Bir düşmanın rengi başka bölümde 0 kez kullanılsın; Set'te üçü birleşsin. Özgünlük için müzik kutusu, tekerleme, çocuk sesi ve piyano çalan düşman yok; Bekçi'nin notası sis düdüğüne, taş ritmi büyük davula benzemesin [5][6].
+7. **Değirmen'de müzik saattir.** Tur 10 saniye: taş 6 saniye döner ve ritim vardır, 4 saniye durur ve müzik tamamen susar. Dönüşün son 1 saniyesinde ritim yavaşlayarak uyarır. Taşlı odalar bölümün en çok yarısı olsun; yoksa 1. kuraldaki %40 aşılabilir.
+   *Karşılaştırma:* 3. rapor 6/4, 6. rapor 8/5, bu rapor 8/4 diyordu. Tek sayı kalsın diye 6/4 seçildi; gerekçesi 6. raporun 4. kuralında.
+8. **Ölünce baştan başlama.** Yakalanınca müzik 0,2 saniyede kesilsin, dönüşte yalnızca zemin katmanı girsin. Arka arkaya 3 ölümden sonra tehlike katmanı 6 dB daha kısık gelsin.
+9. **Ses kapalıyken de oynanabilsin.** Müziğin verdiği her uyarının ekranda karşılığı olsun: %100. Örnek: taş yavaşlarken un tozu da azalır.
 
 **Bölüm akışı (önerim)**
 
@@ -55,25 +59,24 @@
 
 ## 5. Emin olunamayanlar
 
-- **Little Nightmares bestecisinin sözleri.** The Sound Architect söyleşisi güvenlik sertifikası hatası verdi, denetimi kapatıp zorlamadım. Arama özetine göre Tobias Lilja müziğin çoğunun düşman karşılaşmalarında ve önemli hikâye anlarında çaldığını, düşmanın ne kadar uyanık olduğunu da gösterdiğini söylüyor. **Doğrulanmadı.** Kural 4 bununla çelişebilir; önce bu söyleşi okunmalı.
-- **Tek ezgi fikri.** Journey'nin müziğinin tek ezgiden geliştiği yalnızca arama özetinde görüldü. Kural 5 buna değil, bizim hikâyemize dayanıyor.
-- **Müziği düşmanın değil oyuncunun bilgisine bağlamak.** Electron Dance'te bu yönde bir eleştiri var görünüyor, okunamadı.
-- **Oyuncu yorumları.** Müzik şikâyetleri için yorum sayfası okunamadı; bu bölüm eksik.
-- **LN II bilgisi** tek bir inceleme yazarının görüşüdür, yapımcı sözü değildir.
-- **iPhone.** Üç katmanı Safari'de eş zamanlı çalmak ve ses kilidi 12 numaralı görevde denenmeli.
+- **Lilja'nın müzik sözleri doğrulanmadı.** Yalnızca arama özetinde görülenler: müziğin çoğu düşman karşılaşmalarında ve önemli olaylarda çalıyor; müzik yoğunlaşınca tehlikede olduğunu anlıyorsun; birden çok düşman varsa sistem en saldırganını izliyor. Söyleşi açılırsa 4. kurala yeniden bakılmalı.
+- **Lilja podcast'i:** Döküm üyeliksiz yalnızca ilk 4 dakikayı gösteriyor; müzik bölümü (32. dakikadan sonra) kapalı. Kural çıkarılmadı.
+- **Set bölümünde %60 müziksizlik** kovalamacayla zor olabilir; 10. raporla karşılaştırılmalı.
+- **[4]-[7]** basın yazarlarının görüşüdür. **Oyuncu yorumları** okunmadı.
+- **iPhone:** Üç katmanı Safari'de eş zamanlı çalmak ve ses kilidi 12. görevde denenmeli.
 
 ## 6. Kaynaklar
 
 **Açılıp okunanlar**
-1. [AudioTechnology: Listen or Die](https://www.audiotechnology.com/features/listen-or-die) - Alien: Isolation ses ekibi ve bestecileriyle söyleşi (yapımcı sözü)
-2. [Audiokinetic: INSIDE - Game Audio Using Wwise](https://www.audiokinetic.com/en/blog/inside-game-audio-using-wwise) - Martin Stig Andersen ve Jakob Schmid'in sunumunun yazılı özeti (videoları izlenmedi)
+1. [AudioTechnology: Listen or Die](https://www.audiotechnology.com/features/listen-or-die) - Alien: Isolation ses ekibi ve bestecileri (yapımcı sözü)
+2. [Audiokinetic: INSIDE](https://www.audiokinetic.com/en/blog/inside-game-audio-using-wwise) - Andersen ve Schmid'in sunumunun yazılı özeti (videolar izlenmedi)
 3. [Audiokinetic: LIMBO söyleşisi](https://audiokinetic.com/en/blog/interview-with-martin-stig-andersen-composer-and-sound-designer-on-playdeads-limbo) - Martin Stig Andersen (yapımcı sözü)
-4. [GameMusic: Little Nightmares II incelemesi](https://gamemusic.net/a-possessed-music-box/) - inceleme
+4. [GameMusic: Little Nightmares II müziği](https://gamemusic.net/a-possessed-music-box/) - inceleme
+5. [GameMusic: Little Nightmares müziği](https://gamemusic.net/little-nightmares-original-soundtrack/) - inceleme
+6. [NME: Little Nightmares II ilk izlenim](https://www.nme.com/features/little-nightmares-2-first-impressions-tarsier-studios-flaunts-its-mastery-of-pint-sized-immersive-horror-2855266) - ön gösterim yazısı
+7. [GameSpot: Little Nightmares 2](https://www.gamespot.com/reviews/little-nightmares-2-review/1900-6417641/) - inceleme
 
 **Açılamayanlar (kurallara dayanak yapılmadı)**
-- [The Sound Architect: Tobias Lilja söyleşisi](https://thesoundarchitect.co.uk/?p=18494) - sertifika hatası
-- [Video Gamers Podcast: Tobias Lilja](https://www.audioscrape.com/podcast/video-gamers-podcast/episode/composing-fear--tobias-lilja-on-little-nightmares--game-audio--gaming-podcast-2) - kredi bitti
-- [GameMusic: Little Nightmares müziği](https://gamemusic.net/little-nightmares-original-soundtrack/) - kredi bitti
-- [Electron Dance: The Warning Orchestra](https://www.electrondance.com/the-warning-orchestra/) - kredi bitti
-- [Audio Gang: Smart Combat Music](https://www.audiogang.org/?p=2452) - kredi bitti
-- [Game Developer: Journey müziği](https://www.gamedeveloper.com/audio/reimagining-the-journey-score-a-decade-on-to-create-a-new-symphony) - kredi bitti
+- The Sound Architect, Tobias Lilja söyleşisi: [1. adres](https://thesoundarchitect.co.uk/?p=18494), [2. adres](https://www.thesoundarchitect.co.uk/littlenightmaresinterview/) - ikisi de sertifika hatası, denetim kapatılmadı
+- Video Gamers Podcast, Tobias Lilja: [ilk adres](https://audioscrape.com/podcast/video-gamers-podcast/episode/composing-fear--tobias-lilja-on-little-nightmares--game-audio--gaming-podcast) yalnız önizleme, [ikinci adres](https://www.audioscrape.com/podcast/video-gamers-podcast/episode/composing-fear--tobias-lilja-on-little-nightmares--game-audio--gaming-podcast-2) 404
+- İlk denemede kredi bitti, bu kez denenmedi: [Electron Dance](https://www.electrondance.com/the-warning-orchestra/), [Audio Gang](https://www.audiogang.org/?p=2452), [Game Developer: Journey](https://www.gamedeveloper.com/audio/reimagining-the-journey-score-a-decade-on-to-create-a-new-symphony)
