@@ -9,14 +9,14 @@ namespace Santral
     public class Oyun : MonoBehaviour
     {
         class EsyaG { public Esya e; public Transform t, kol; public Material[] m; public int no; }
-        public OyunAkil o; Dunya d; Parcaciklar p; Goruntu g; DevGorunum dv; Sesler ses; Kumanda k; Arayuz ar; Transform elSag, elSol, surgu, panjur, salKam; readonly List<EsyaG> esya = new List<EsyaG>(); Material[] elMal; Material fenerCam; readonly Vector4[] ortam = new Vector4[6], elOrtam = new Vector4[6]; bool basladi, hazir; float namluIsik, kivIsik, tozBek, sicraIsik; Vector3 kivYer, cikisYer; string hata; float kivBek; Vector3 sars; int kareNo; static Oyun ben; const float EL = 1.1887f; Vector3 fYer, fYon;
+        public OyunAkil o; Dunya d; Parcaciklar p; Goruntu g; DevGorunum dv; Sesler ses; Kumanda k; Arayuz ar; Transform elSag, elSol, surgu, panjur, salKam; readonly List<EsyaG> esya = new List<EsyaG>(); Material[] elMal; Material fenerCam; readonly Vector4[] ortam = new Vector4[6], elOrtam = new Vector4[6]; bool basladi, hazir; float namluIsik, kivIsik, tozBek, sicraIsik; Vector3 kivYer, cikisYer; string hata, ariza; float kivBek; Vector3 sars; int kareNo; static Oyun ben; const float EL = 1.1887f; Vector3 fYer, fYon;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Basla() { if (ben != null) return; var g = new GameObject("Oyun"); DontDestroyOnLoad(g); ben = g.AddComponent<Oyun>(); }
 
         IEnumerator Start()
         {
-            Application.targetFrameRate = -1; QualitySettings.vSyncCount = 1; Input.multiTouchEnabled = true; Input.simulateMouseWithTouches = false; Screen.sleepTimeout = SleepTimeout.NeverSleep; QualitySettings.shadows = ShadowQuality.Disable; QualitySettings.pixelLightCount = 0; QualitySettings.skinWeights = SkinWeights.FourBones; RenderSettings.fog = false; RenderSettings.ambientLight = Color.black; Shader.globalMaximumLOD = 600;
+            useGUILayout = false; Application.logMessageReceived += (m, iz, tur) => { if (tur == LogType.Exception && ariza == null) ariza = m; }; Application.targetFrameRate = -1; QualitySettings.vSyncCount = 1; Input.multiTouchEnabled = true; Input.simulateMouseWithTouches = false; Screen.sleepTimeout = SleepTimeout.NeverSleep; QualitySettings.shadows = ShadowQuality.Disable; QualitySettings.pixelLightCount = 0; QualitySettings.skinWeights = SkinWeights.FourBones; RenderSettings.fog = false; RenderSettings.ambientLight = Color.black; Shader.globalMaximumLOD = 600;
             foreach (var c in FindObjectsByType<Camera>(FindObjectsSortMode.None)) Destroy(c.gameObject); yield return null; bool guclu = SystemInfo.graphicsMemorySize == 0 || SystemInfo.graphicsMemorySize > 700; var adim = new Action[] { () => d = new Dunya(guclu), () => p = new Parcaciklar(d), () => { dv = new DevGorunum(d); dv.Hazirla(); }, Kur, () => { g = Goruntu.Kur(transform, 1); gameObject.AddComponent<AudioListener>(); ses = new Sesler(transform); k = new Kumanda(); ar = new Arayuz(d); hazir = true; } };
             foreach (var a in adim) { try { a(); } catch (Exception e) { hata = e.ToString(); Debug.LogException(e); yield break; } yield return null; }
             Resources.UnloadUnusedAssets(); GC.Collect();
@@ -108,7 +108,7 @@ namespace Santral
         void OnGUI()
         {
             if (Event.current.type != EventType.Repaint) return; if (hata != null) { GUI.Label(new Rect(20, 20, Screen.width - 40, Screen.height - 40), hata); return; }
-            if (hazir) ar.Ciz(o, k, Time.unscaledDeltaTime);
+            if (hazir) ar.Ciz(o, k, Time.unscaledDeltaTime); if (ariza != null) GUI.Label(new Rect(20, 4, Screen.width - 40, 60), ariza); // yalnızca arıza olursa: ekran görüntüsünden bulunabilsin
         }
     }
 }

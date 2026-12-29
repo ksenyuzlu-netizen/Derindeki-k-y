@@ -31,7 +31,7 @@ namespace Santral
         void OnPostRender()
         {
             if (hdr == null) return; Graphics.Blit(hdr, b[0], cila, 0); for (int i = 1; i < 5; i++) Graphics.Blit(b[i - 1], b[i], cila, 1); for (int i = 4; i > 0; i--) Graphics.Blit(b[i], b[i - 1], cila, 2);
-            cila.SetTexture("_Parlak", b[0]); cila.SetVector("_Cila", new Vector4(.10f, poz * (1 - karart) * (1 - karart), .010f, 1.05f)); cila.SetVector("_Cila2", new Vector4(yara, .035f, Mathf.Repeat(zaman * 7.13f, 1), Mathf.Repeat(zaman * 3.71f, 1))); cila.SetVector("_Ton", ton); Graphics.Blit(hdr, (RenderTexture)null, cila, 3);
+            cila.SetTexture("_Parlak", b[0]); cila.SetVector("_Cila", new Vector4(.10f, poz * (1 - karart) * (1 - karart), .010f, 1.05f)); cila.SetVector("_Cila2", new Vector4(yara, .035f, Mathf.Repeat(zaman * 7.13f, 1), Mathf.Repeat(zaman * 3.71f, 1))); cila.SetVector("_Ton", ton); GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear; Graphics.Blit(hdr, (RenderTexture)null, cila, 3);
         }
     }
 }

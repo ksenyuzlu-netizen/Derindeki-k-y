@@ -16,7 +16,7 @@ Shader "Santral/Mimari"
             float3 N = normalize(i.n), T = Guvenli(i.t.xyz), B = cross(N, T) * i.t.w; float4 d = tex2D(_MainTex, i.uv.xy), arm = tex2D(_Arm, i.uv.xy); float3 nt = NormalAc(tex2D(_Nor, i.uv.xy), _Ayar.z);
             float yer = saturate(N.y * 4 - 3); float2 q = yer > 0.5 ? i.w.xz : float2(i.w.x + i.w.z, i.w.y); float g1 = tex2D(_SGurultu, q * 0.071).r, g2 = tex2D(_SGurultu, q * 0.31 + 0.37).g;
             float kir = saturate((g1 * 0.7 + g2 * 0.45 - 0.42) * 2.2); float akinti = (1 - yer) * saturate((tex2D(_SGurultu, float2(q.x * 0.55, q.y * 0.035)).b - 0.47) * 4.0); float dip = (1 - yer) * saturate(1.0 - i.w.y * 0.75 + (g2 - 0.5));
-            float3 renk = d.rgb * _Renk.rgb; renk *= lerp(1, 0.55, kir * 0.7 * _Ayar.w); renk *= lerp(float3(1,1,1), float3(0.46, 0.40, 0.34), akinti * 0.6 * _Ayar.w); renk *= lerp(float3(1,1,1), float3(0.40, 0.43, 0.38), dip * _Ayar.w);
+            float3 renk = d.rgb * _Renk.rgb; renk *= lerp(1, 0.55, kir * 0.7 * _Ayar.w); renk *= lerp(float3(1,1,1), float3(0.46, 0.40, 0.34), akinti * 0.42 * _Ayar.w); renk *= lerp(float3(1,1,1), float3(0.40, 0.43, 0.38), dip * _Ayar.w);
             float puruz = arm.g * _Ayar.x; float islak = yer * saturate((g1 * 0.8 + g2 * 0.35 + (0.35 - arm.r * 0.12) - 0.78 + saturate(-i.w.y * 1.4)) * 2.6) * step(i.w.y, 0.05); islak = max(islak, max(akinti * 0.45, dip * 0.45) * _Ayar.w);
             float gol = yer * saturate(islak * 1.9 - 0.9); renk *= lerp(1, 0.60, islak); puruz = lerp(puruz, 0.32, islak); puruz = lerp(puruz, 0.055, gol);
             float2 dal = (tex2D(_SGurultu, i.w.xz * 0.9 + _SZaman * float2(0.011, 0.017)).rg - 0.5) * 0.02; nt = normalize(lerp(nt, float3(dal, 1), gol)); 

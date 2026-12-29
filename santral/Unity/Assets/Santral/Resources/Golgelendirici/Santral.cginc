@@ -28,14 +28,16 @@ float FenerGolge(float3 wp, float nl)
 }
 float FenerSekil(float c)
 {   // sicak merkez, halka ve yumusak kenar
-    float k = saturate((c - _SFenerYon.w) / max(_SFenerRenk.w - _SFenerYon.w, 1e-3)); float kenar = k * k * (3 - 2 * k); float ic = saturate((c - 0.955) * 22.0);
-    return kenar * (0.34 + 0.12 * sin(k * 9.0) * (1 - k)) + ic * ic * 0.95;
+    float k = saturate((c - _SFenerYon.w) / max(_SFenerRenk.w - _SFenerYon.w, 1e-3)); float kenar = k * k * (0.35 + 0.65 * k);
+    return kenar * (0.36 + 0.10 * sin(k * 9.0) * (1 - k)) + 0.85 * k * exp((c - 1.0) * 62.0);
 }
 void Isik(float3 L, float3 V, float3 N, float3 renk, float puruz, inout float3 dif, inout float3 spc)
 {
     float nl = saturate(dot(N, L)); if (nl <= 0.0) return; float3 H = normalize(L + V); float nh = saturate(dot(N, H)), lh = saturate(dot(L, H)); float a = puruz * puruz, a2 = a * a + 1e-4; float d = nh * nh * (a2 - 1.0) + 1.00001;
     dif += renk * nl; spc += renk * nl * min(a2 / (d * d * max(0.1, lh * lh) * (puruz * 4.0 + 2.0)), 60.0);
 }
+// uzaktaki ince kivrimli parlak yuzey piksel piksel titremesin: normal hizli degisiyorsa puruzu artir
+float PuruzYumusat(float p, float3 n) { float3 x = ddx(n), y = ddy(n); float v = min(0.35, (dot(x, x) + dot(y, y)) * 0.6); return sqrt(sqrt(saturate(p * p * p * p + v))); }
 float SisMiktari(float3 wp)
 {
     float u = distance(wp, _WorldSpaceCameraPos); float y = saturate(1.15 - wp.y * 0.16); return 1.0 - exp(-u * _SSis.w * (0.55 + 0.9 * y));
@@ -51,7 +53,7 @@ float3 Aydinlat(Yuz s, float3 pisik, float3 wp)
 {
     float3 V = normalize(_WorldSpaceCameraPos - wp); float3 dif = 0, spc = 0; float puruz = max(s.puruz, 0.045);
     float3 l = _SFener.xyz - wp; float u2 = dot(l, l); float3 L = l * rsqrt(max(u2, 1e-4)); float c = dot(-L, _SFenerYon.xyz);
-    if (c > _SFenerYon.w && _SFenerRenk.r + _SFenerRenk.g > 0.001) { float son = saturate(1.0 - u2 * u2 * _SFener.w * _SFener.w); float g = FenerGolge(wp, saturate(dot(s.n, L))); Isik(L, V, s.n, _SFenerRenk.rgb * (FenerSekil(c) * son * son / (u2 * 0.45 + 3.5) * g), puruz, dif, spc); }
+    if (c > _SFenerYon.w && _SFenerRenk.r + _SFenerRenk.g > 0.001) { float son = saturate(1.0 - u2 * u2 * _SFener.w * _SFener.w); float g = FenerGolge(wp, saturate(dot(s.n, L))); Isik(L, V, s.n, _SFenerRenk.rgb * (FenerSekil(c) * son * son / (u2 * 0.45 + 5.5) * g), puruz, dif, spc); }
     for (int i = 0; i < 4; i++) { float3 q = _SNokta[i].xyz - wp; float d2 = dot(q, q); float w = saturate(1.0 - d2 * _SNokta[i].w); if (w > 0.0) Isik(q * rsqrt(max(d2, 1e-4)), V, s.n, _SNoktaRenk[i].rgb * (w * w / (d2 + 0.25)), puruz, dif, spc); }
     float3 f0 = lerp(0.04, s.renk, s.metal); float nv = saturate(dot(s.n, V)); float3 dr = s.renk * (1 - s.metal);
     float fr = pow(1 - nv, 5) * (1 - puruz) * (1 - puruz) + 0.0; float3 R = reflect(-V, s.n); float olcu = dot(pisik, float3(0.33, 0.4, 0.27)); float kaba = saturate(puruz * 1.5 - 0.15);

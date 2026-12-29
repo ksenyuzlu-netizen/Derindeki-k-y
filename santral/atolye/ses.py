@@ -35,7 +35,10 @@ YAZ=0
 def yaz(ad,x,k=.9,dog=False):
     global YAZ
     if SEC and not ad.startswith(SEC): return
-    x=np.asarray(x); x=nrm(x,k) if not dog else x; x=x.T if x.ndim==2 and x.shape[0]==2 else x; assert np.isfinite(x).all(),ad; 
+    x=np.asarray(x); x=nrm(x,k) if not dog else x
+    if x.ndim==1 and not ad.startswith(('muzik','ortam','nefes','ugultu','dev_nefes','baslik')):   # duyulmayan kuyrugu at
+        i=np.flatnonzero(np.abs(x)>.0022*np.abs(x).max()); x=zarf(x[:min(len(x),i[-1]+2000)],.0005,.12)
+    x=x.T if x.ndim==2 and x.shape[0]==2 else x; assert np.isfinite(x).all(),ad; 
     with sf.SoundFile(f'{O}/{ad}.ogg','w',SR,1 if x.ndim==1 else 2,format='OGG',subtype='VORBIS') as d:   # uzun dosya tek seferde yazilinca kutuphane cokuyor
         for i in range(0,len(x),16384): d.write(x[i:i+16384])
     YAZ+=1

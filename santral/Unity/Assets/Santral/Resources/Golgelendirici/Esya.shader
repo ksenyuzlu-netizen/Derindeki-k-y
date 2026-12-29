@@ -15,7 +15,7 @@ Shader "Santral/Esya"
         {
             float3 N = normalize(i.n), T = Guvenli(i.t.xyz), B = cross(N, T) * i.t.w; float4 d = tex2D(_MainTex, i.uv), arm = tex2D(_Arm, i.uv); float3 nt = NormalAc(tex2D(_Nor, i.uv), _Ayar.z);
             float g = tex2D(_SGurultu, float2(i.w.x + i.w.z, i.w.y) * 0.23).r; float toz = saturate(N.y) * saturate(g * 1.4 - 0.35) * _Ayar.w; float3 renk = d.rgb * _Renk.rgb * lerp(1, 0.58, saturate(g * 1.7 - 0.6) * _Ayar.w); renk = lerp(renk, float3(0.17, 0.155, 0.13), toz * 0.5);
-            Yuz s; s.renk = renk; s.n = normalize(nt.x * T + nt.y * B + nt.z * N); s.puruz = lerp(arm.g * _Ayar.x, 0.85, toz * 0.6); s.metal = arm.b * _Ayar.y * (1 - toz); s.ao = arm.r; s.isima = _Isima.rgb * (_Isima.w < 0.5 ? 0.0 : _Isima.w < 1.5 ? _SGucHam.x : _Isima.w < 2.5 ? _SGucHam.y : _SGucHam.z);
+            Yuz s; s.renk = renk; s.n = normalize(nt.x * T + nt.y * B + nt.z * N); s.puruz = lerp(arm.g * _Ayar.x, 0.85, toz * 0.6); s.puruz = PuruzYumusat(s.puruz, s.n); s.metal = arm.b * _Ayar.y * (1 - toz); s.ao = arm.r; s.isima = _Isima.rgb * (_Isima.w < 0.5 ? 0.0 : _Isima.w < 1.5 ? _SGucHam.x : _Isima.w < 2.5 ? _SGucHam.y : _SGucHam.z);
             return float4(Aydinlat(s, IsikAc(i.e), i.w), 1);
         }
         ENDCG

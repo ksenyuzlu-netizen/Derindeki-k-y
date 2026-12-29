@@ -24,8 +24,8 @@ Shader "Santral/Canli"
         float4 frag(F i) : SV_Target
         {
             float3 N = normalize(i.n), T = Guvenli(i.t.xyz), B = cross(N, T) * i.t.w; float4 d = tex2D(_MainTex, i.uv), arm = tex2D(_Arm, i.uv); float3 nt = NormalAc(tex2D(_Nor, i.uv), _Ayar.z);
-            Yuz s; s.renk = d.rgb * _Renk.rgb * lerp(1, 0.7, _Ayar.w); s.n = normalize(nt.x * T + nt.y * B + nt.z * N); float p = arm.g * _Ayar.x; s.puruz = lerp(p, p * 0.42 + 0.04, _Ayar.w); s.metal = _Ayar.y; s.ao = arm.r * arm.r; s.isima = _Isima.rgb;
-            if (_Kivil > 0.001) { float g = tex2D(_SGurultu, i.w.xy * 0.9 + _SZaman * float2(3.1, 5.7)).r + tex2D(_SGurultu, i.w.zy * 1.3 - _SZaman * float2(4.3, 2.9)).g - 1.0; float h = saturate(1 - abs(g) * 26.0); s.isima += float3(0.35, 0.65, 1.0) * (h * h * 9.0 * _Kivil); }
+            Yuz s; s.renk = d.rgb * _Renk.rgb * lerp(1, 0.7, _Ayar.w); s.n = normalize(nt.x * T + nt.y * B + nt.z * N); float p = arm.g * _Ayar.x; s.puruz = lerp(p, p * 0.42 + 0.04, _Ayar.w); s.puruz = PuruzYumusat(s.puruz, s.n); s.metal = _Ayar.y; s.ao = arm.r * arm.r; s.isima = _Isima.rgb;
+            if (_Kivil > 0.001) { float ad = floor(_SZaman * 24.0) * 0.37; float g = tex2Dlod(_SGurultu, float4(i.w.xy * 0.31 + ad * float2(3.1, 5.7), 0, 3.5)).r - tex2Dlod(_SGurultu, float4(i.w.zy * 0.27 - ad * float2(4.3, 2.9), 0, 3.5)).g; float h = saturate(1 - abs(g) * 16.0); s.isima += float3(0.35, 0.65, 1.0) * ((h * h * h * 7.0 + 0.03) * _Kivil); }
             return float4(Aydinlat(s, IsikAc(Ortam(s.n)), i.w) * _Kisma, 1);
         }
         ENDCG

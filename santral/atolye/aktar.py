@@ -11,10 +11,10 @@ kod=lambda a:np.clip(np.round(np.sqrt(np.clip(a,0,RANGE)/RANGE)*255),0,255).asty
 def temizle(im):
     """isik haritasi: ayni parca icinde kenar koruyan yumusatma, sonra disa tasirma"""
     a=im[:,:,:3].copy(); m=im[:,:,3]>.5; et,_=nd.label(m)
-    for _ in range(2):   # parlak benekleri at: komsu ortancasinin cok ustundeki noktalar
+    for _ in range(3):   # parlak benekleri at: komsu ortancasinin cok ustundeki noktalar
         l=np.where(m,a.max(2),np.nan); K=[np.where(np.roll(et,(dy,dx),(0,1))==et,np.roll(l,(dy,dx),(0,1)),np.nan) for dy in range(-2,3) for dx in range(-2,3)]
         with np.errstate(all='ignore'): import warnings; warnings.simplefilter('ignore'); o=np.nan_to_num(np.nanmedian(np.stack(K),0))
-        k=np.minimum(1,(o*1.5+.0015)/np.maximum(a.max(2),1e-6)); a*=k[:,:,None]
+        k=np.minimum(1,(o*1.18+.0003)/np.maximum(a.max(2),1e-6)); a*=k[:,:,None]
     for tur in range(2):
         t=np.zeros_like(a); w=np.zeros(m.shape,np.float32); l=a.mean(2); y=nd.uniform_filter(l,3)*.45+.004
         for dy in range(-2,3):
@@ -52,6 +52,7 @@ def malzeme(m,tur,ortY):
     if n.startswith('mounted_fluorescent_lights_glass'): isima=[2.0,2.4,2.6,1.]
     if n.startswith('security_light_glass') or n.startswith('security_light_bulb'): isima=[1.8,.09,.03,3.]
     boy=1024 if tur=='Mimari' or n in('sac','yesil','pas','baklava') or 'portable_gen' in n or 'utility_box_02' in n else 512
+    if n.startswith('rollershutter'): renk=[renk[0]*.38,renk[1]*.36,renk[2]*.33]   # kirli, boyasi solmus kepenk
     MAL.append(dict(ad=n,tur=tur,doku=doku(yol,boy) if yol else '',renk=renk,ayar=ayar,isima=isima)); return len(MAL)-1
 def modeller():
     bpy.ops.wm.open_mainfile(filepath=SRC); C=bpy.context.scene.collection; L=[]; top=0
