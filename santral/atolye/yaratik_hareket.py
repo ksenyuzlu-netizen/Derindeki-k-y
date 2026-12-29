@@ -4,13 +4,9 @@ import sys, struct, numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial.transform import Rotation as R
 from bicim import u
-from yaratik_govde import J
-P=lambda p:u(np.array(J[p] if isinstance(p,str) else p,float))
-B=[('Kok',(0,.05,0),None),('Kalca','hips','Kok'),('Bel','spine','Kalca'),('Gogus','chest','Bel'),('Boyun',(0,-.02,2.30),'Gogus'),('Bas','neck','Boyun')]
-for s in'LR': B+=[('Omuz'+s,'clav'+s,'Gogus'),('Kol'+s,'arm'+s,'Omuz'+s),('Onkol'+s,'fore'+s,'Kol'+s),('El'+s,'hand'+s,'Onkol'+s),('Uyluk'+s,'thigh'+s,'Kalca'),('Baldir'+s,'shin'+s,'Uyluk'+s),('Ayak'+s,'foot'+s,'Baldir'+s)]
-NAMES=[b[0] for b in B]; IX={n:i for i,n in enumerate(NAMES)}; POS=np.array([P(b[1]) for b in B]); PAR=[IX[b[2]] if b[2] else -1 for b in B]
+from yaratik2_iskelet import B,NAMES,IX,PAR,POS as YER,JP as POS,A
 REST={s:POS[IX['Ayak'+s]] for s in'LR'}; FPS=30
-LAG=dict(Bel=.02,Gogus=.05,Boyun=.09,Bas=.12,OmuzL=.05,OmuzR=.05,KolL=.07,KolR=.07,OnkolL=.12,OnkolR=.12,ElL=.17,ElR=.17)
+LAG=dict(Bel=.02,Gogus=.05,Boyun=.09,Bas=.12,OmuzL=.05,OmuzR=.05,KolL=.07,KolR=.07,OnkolL=.12,OnkolR=.12,ElL=.17,ElR=.17,ParmakL=.21,ParmakR=.21)
 # temel durus: one bukuk, sag kol agirliktan sarkik
 BASE=dict(Kalca=(12,0,0),Bel=(14,0,3),Gogus=(16,0,3),Boyun=(-14,0,0),Bas=(-20,0,0),OmuzL=(4,0,0),OmuzR=(6,0,6),KolL=(-26,0,18),KolR=(-22,0,-20),OnkolL=(-34,0,4),OnkolR=(-20,0,-4),ElL=(-14,0,0),ElR=(-10,0,0))
 def q(a): return R.from_euler('YXZ',[a[1],a[0],a[2]],degrees=True)
@@ -20,6 +16,7 @@ def solve(pose,hip,feet):
     for i,n in enumerate(NAMES):
         if n[:-1] in('Uyluk','Baldir','Ayak'): continue
         a_=pose.get(n,(0,0,0)); p=PAR[i]
+        if n[:-1]=='Parmak': e=pose['El'+n[-1]][0]; a_=(np.clip(-16-e*.9,-52,38)+a_[0],0,0)   # pence bilekle birlikte acilir kapanir
         if n[:-1]=='Kol': a_=(a_[0]-sum(pose[k][0]-BASE[k][0] for k in('Kalca','Bel','Gogus','Omuz'+n[-1])),a_[1],a_[2])   # govde egilse de kol yercekimine gore kalir
         L[i]=q(a_)
         G[i]=L[i] if p<0 else G[p]*L[i]; W[i]=POS[i] if p<0 else W[p]+G[p].apply(POS[i]-POS[p])
@@ -32,7 +29,7 @@ def solve(pose,hip,feet):
         def frame(v,h_): z=v/np.linalg.norm(v); x_=np.cross(h_,z); x_/=np.linalg.norm(x_); return np.stack([x_,np.cross(z,x_),z],1)
         rp=np.array([0,0,1.]); g1=R.from_matrix(frame(kn-h,pole)@frame(POS[b]-POS[a],rp).T); g2=R.from_matrix(frame(t-kn,pole)@frame(POS[c]-POS[b],rp).T); g3=q((f[3],0,0))
         L[a]=G[k].inv()*g1; L[b]=g1.inv()*g2; L[c]=g2.inv()*g3; G[a],G[b],G[c]=g1,g2,g3; W[a],W[b],W[c]=h,kn,t
-    return np.array([r.as_quat() for r in L]),G,W
+    D=[G[i]*A[i] for i in range(len(B))]; return np.array([(D[i] if PAR[i]<0 else D[PAR[i]].inv()*D[i]).as_quat() for i in range(len(B))]),D,W
 def add(a,b): return {k:tuple(np.add(a.get(k,(0,0,0)),b.get(k,(0,0,0)))) for k in set(a)|set(b)}
 def keyed(dur,keys):
     """keys: [(t, poz farki, kalca, ayaklar)] -> her kare"""
@@ -71,7 +68,7 @@ H_VUR=dict(Kalca=(30,0,0),Bel=(24,0,0),Gogus=(22,0,0),Boyun=(-26,0,0),Bas=(-28,0
 WD=dict(L=(-.12,0,.16,0),R=(.14,0,-.10,0))
 def vur(): return keyed(2.6,[(0,{},(0,-.1,0)),(.75,W_VUR,(0,.0,-.12),WD),(1.12,add(W_VUR,dict(Gogus=(-5,0,0),KolL=(-8,0,0),KolR=(-8,0,0))),(0,.02,-.15),WD),(1.30,H_VUR,(0,-.46,.12),WD),(1.42,add(H_VUR,dict(Gogus=(6,0,0))),(0,-.52,.12),WD),(1.95,H_VUR,(0,-.46,.10),WD),(2.6,{},(0,-.1,0))])
 def kukre():
-    A=dict(Kalca=(-10,0,0),Bel=(-18,0,0),Gogus=(-30,0,0),Boyun=(10,0,0),Bas=(-26,0,0),OmuzL=(0,0,14),OmuzR=(0,0,-14),KolL=(34,0,34),KolR=(34,0,-34),OnkolL=(-30,0,0),OnkolR=(-30,0,0),ElL=(-30,0,0),ElR=(-26,0,0)); C=dict(Bel=(16,0,0),Gogus=(20,0,0),Boyun=(10,0,0),Bas=(24,0,0),KolL=(-20,0,-10),KolR=(-20,0,10),OnkolL=(-40,0,0),OnkolR=(-34,0,0))
+    A=dict(Kalca=(-10,0,0),Bel=(-18,0,0),Gogus=(-28,0,0),Boyun=(16,0,0),Bas=(6,0,0),OmuzL=(0,0,16),OmuzR=(0,0,-16),KolL=(2,0,50),KolR=(0,0,-54),OnkolL=(-26,0,16),OnkolR=(-24,0,-16),ElL=(-30,0,0),ElR=(-26,0,0)); C=dict(Bel=(16,0,0),Gogus=(20,0,0),Boyun=(10,0,0),Bas=(24,0,0),KolL=(-20,0,-10),KolR=(-20,0,10),OnkolL=(-40,0,0),OnkolR=(-34,0,0))
     f=keyed(2.8,[(0,{},(0,-.1,0)),(.55,C,(0,-.26,0),WD),(.95,A,(0,.0,.04),WD),(2.0,add(A,dict(Gogus=(-4,0,0),Bas=(-4,0,0))),(0,-.01,.04),WD),(2.8,{},(0,-.1,0))])
     for i,(p,h,_) in enumerate(f):
         t=i/FPS; e=np.clip((t-.85)*6,0,1)*np.clip((2.15-t)*5,0,1); p['Bas']=tuple(np.add(p['Bas'],e*np.array([3*np.sin(t*67),5*np.sin(t*51),6*np.sin(t*59)]))); p['Gogus']=tuple(np.add(p['Gogus'],e*np.array([1.5*np.sin(t*71),0,1.2*np.sin(t*63)])))
@@ -126,5 +123,5 @@ if __name__=='__main__':
     st=lambda s:struct.pack('<B',len(s))+s.encode(); C=bake()
     with open(sys.argv[1],'wb') as f:
         f.write(b'SNH1'+struct.pack('<iii',len(B),len(C),FPS))
-        for i,n in enumerate(NAMES): f.write(st(n)+struct.pack('<i3f',PAR[i],*POS[i]))
+        for i,n in enumerate(NAMES): f.write(st(n)+struct.pack('<i3f',PAR[i],*YER[i]))
         for n,(Q,H,l,s) in C.items(): f.write(st(n)+struct.pack('<iif',len(Q),l,s)); f.write(np.round(Q*32767).astype('<i2').tobytes()); f.write(H.astype('<f4').tobytes()); print(f'{n:8} {len(Q)/FPS:.2f} sn hiz {s:.2f} m/sn')

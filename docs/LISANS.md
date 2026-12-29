@@ -20,7 +20,6 @@ Lisans: https://polyhaven.com/license
 | metal_toolbox | Mateusz Sadek | https://polyhaven.com/a/metal_toolbox |
 | modular_industrial_pipes_01 | Jorge Camacho | https://polyhaven.com/a/modular_industrial_pipes_01 |
 | mounted_fluorescent_lights | Ulan Cabanilla | https://polyhaven.com/a/mounted_fluorescent_lights |
-| old_gas_mask | Michał Wiśniewski | https://polyhaven.com/a/old_gas_mask |
 | old_military_compressor | Brian Speight | https://polyhaven.com/a/old_military_compressor |
 | overhead_crane | Timothy3D | https://polyhaven.com/a/overhead_crane |
 | portable_generator | James Ray Cock | https://polyhaven.com/a/portable_generator |
@@ -116,7 +115,18 @@ Kayıtlar kesildi, katmanlandı ve yeniden işlendi; oyuna ham hâliyle girmedi.
 
 ## Bu projede yapılanlar
 
-Yaratık, hareketleri, eller, mekân, ışık haritaları, gölgelendiriciler, müzik, sentez sesler, simgeler ve başlık yazısı bu projede kodla üretildi. Yazı tipi kullanılmadı.
+Yaratığın hareketleri, eller, mekân, ışık haritaları, gölgelendiriciler, müzik, sentez sesler, simgeler ve başlık yazısı bu projede kodla üretildi. Yazı tipi kullanılmadı.
+
+## Yaratığın üretiminde kullanılan açık modeller
+
+Yaratığın resmi, şekli ve boyası bu projede, aşağıdaki açık modeller bu makinede çalıştırılarak üretildi. Modellerin kendisi oyunun içinde ve depoda yok.
+
+| Model | İş | Lisans | Kaynak |
+|---|---|---|---|
+| RealVisXL V5.0 Lightning | tasarım resmi ve boya | CreativeML Open RAIL++-M | https://huggingface.co/SG161222/RealVisXL_V5.0_Lightning |
+| controlnet-depth-sdxl-1.0 | boyayı şekle oturtma | Open RAIL++ | https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0 |
+| BiRefNet | arka plan ayırma | MIT | https://huggingface.co/ZhengPeng7/BiRefNet |
+| TripoSG | resimden 3B şekil | MIT | https://github.com/VAST-AI-Research/TripoSG |
 
 ## Araçlar
 

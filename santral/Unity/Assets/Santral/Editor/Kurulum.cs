@@ -43,14 +43,14 @@ namespace Santral.EditorAraclari
 
     public class Iceri : AssetPostprocessor
     {
-        public override uint GetVersion() { return 4; }
+        public override uint GetVersion() { return 5; }
         static string Ad(string y) { return Path.GetFileNameWithoutExtension(y); }
         public static bool Srgb(string y) { string a = Ad(y); return a.EndsWith("_r") || a == "izler" || a == "arayuz" || a == "baslik"; }
         void OnPreprocessTexture()
         {
             if (!assetPath.Contains("/Santral/Resources/Doku/")) return; var i = (TextureImporter)assetImporter; string a = Ad(assetPath); bool isik = a.StartsWith("isik_"), pano = a.StartsWith("pano_"), ui = a == "arayuz" || a == "baslik", ham = isik || pano || ui || a == "gurultu" || a == "parcacik";
             i.textureType = TextureImporterType.Default; i.sRGBTexture = Srgb(assetPath); i.npotScale = TextureImporterNPOTScale.None; i.isReadable = false; i.mipmapEnabled = !isik && !ui; i.streamingMipmaps = false; i.filterMode = ham && !(a == "gurultu" || a == "parcacik") ? FilterMode.Bilinear : FilterMode.Trilinear; i.anisoLevel = ham ? 1 : 4; i.wrapMode = isik || ui || a == "izler" || a == "parcacik" ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; i.alphaSource = ui || a == "izler" || a == "gurultu" || a == "parcacik" ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None; i.alphaIsTransparency = ui; i.maxTextureSize = 2048;
-            var p = i.GetPlatformTextureSettings("WebGL"); p.overridden = true; p.maxTextureSize = a.StartsWith("yaratik") ? 2048 : a.EndsWith("_a") ? 512 : 1024; p.format = ham ? (isik || pano ? TextureImporterFormat.RGB24 : TextureImporterFormat.RGBA32) : a.EndsWith("_n") ? TextureImporterFormat.ASTC_6x6 : a == "izler" || a.StartsWith("yaratik") || a.StartsWith("el_") || a.StartsWith("tabanca") ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_8x8; p.compressionQuality = 50; i.SetPlatformTextureSettings(p);
+            var p = i.GetPlatformTextureSettings("WebGL"); p.overridden = true; p.maxTextureSize = a.StartsWith("yaratik") || a.StartsWith("maske") ? 2048 : a.EndsWith("_a") ? 512 : 1024; p.format = ham ? (isik || pano ? TextureImporterFormat.RGB24 : TextureImporterFormat.RGBA32) : a.EndsWith("_n") ? TextureImporterFormat.ASTC_6x6 : a == "izler" || a.StartsWith("yaratik") || a.StartsWith("maske") || a.StartsWith("el_") || a.StartsWith("tabanca") ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_8x8; p.compressionQuality = 50; i.SetPlatformTextureSettings(p);
         }
         void OnPreprocessAudio()
         {

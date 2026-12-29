@@ -154,7 +154,7 @@ namespace Santral
             Vector3 o = Goz, d = Bak; uz = h.Isin(o, d, 60, out yuzey); vn = o + d * uz; if (!devVar || dev == null || !dev.Uyanik) return -1; float t; float u = (devYer + Vector3.up * (devYuk + 1.4f) - o).magnitude, yr = .05f + u * .022f; // ~1.3 derece yardım
             Vector3 on = new Vector3(Mathf.Sin(devYon), 0, Mathf.Cos(devYon)); Vector3 bana = yer - devYer; bana.y = 0; bool yuzu = Vector3.Dot(on, bana.normalized) > .12f || devTers > .5f;
             if (yuzu && Kure(o, d, devCekirdek, .20f + yr, out t) && t < uz + .3f) { vn = o + d * (t - .15f); uz = t; return 2; }
-            if (Kure(o, d, devBas, .19f + yr * .6f, out t) && t < uz + .3f) { vn = o + d * (t - .12f); uz = t; return 1; }
+            if (Kure(o, d, devBas, .23f + yr * .6f, out t) && t < uz + .3f) { vn = o + d * (t - .12f); uz = t; return 1; }
             for (int i = 0; i < 6; i++) { Vector3 c = devYer + Vector3.up * (devTers > .5f ? devYuk - i * .38f : devYuk + .35f + i * .38f); if (Kure(o, d, c, .34f + yr * .5f, out t) && t < uz + .3f) { vn = o + d * (t - .25f); uz = t; return 0; } }
             return -1;
         }
@@ -256,8 +256,8 @@ namespace Santral
             if (final_ == 0 && sure > .3f) { final_ = 1; anaHedef = .55f; gucAna = .55f; cal("salter", new Vector3(0, 6, 40), .6f); cal("patla", new Vector3(-4.6f, 6.5f, 39), .6f); }
             if (final_ == 1 && sure > 1.2f) { final_ = 2; anaHedef = gucAna = .22f; cal("salter", new Vector3(0, 6, 48), .8f); } if (final_ == 2 && sure > 2.0f) { final_ = 3; anaHedef = gucAna = 0; cal("salter", new Vector3(0, 6, 56), 1); ortamKis = 0; } if (final_ == 3 && sure > 2.7f) { final_ = 4; cal("fener", Yok, .8f); gucSabit = 0; }
             if (final_ == 4 && sure > 3.6f) { final_ = 5; cal("dev_miril", Goz - Bak * 1.2f, 1); }
-            if (final_ == 5 && sure > 6.3f) { final_ = 6; devVar = true; Vector3 b = new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)); devYer = yer + b * 2.15f; devYer.y = h.YumusakZemin(devYer.x, devYer.z); devYuk = 0; devTers = 0; devYon = yon + Mathf.PI; devKlip = "tut"; cal("fener", Yok, .8f); egim = -.19f; cekirdekGuc = .2f; cekirdekHedef = .2f; }
-            if (final_ == 6) { devT = sure < 7.05f ? .02f : (sure - 7.05f) * 1.7f + .3f; egim = Mathf.MoveTowards(egim, -.19f, dt); Vector3 b = new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)); if (sure > 7.05f) { cekirdekHedef = 2.4f; devYer -= b * dt * .75f; if (Bir("fk")) { cal("korku", Yok, 1); cal("kap", Yok, 1); sarsinti = 1; bulanik = .8f; korkuEk = 1; } bulanik = Mathf.Max(bulanik, .35f); sarsinti = Mathf.Max(sarsinti, .7f); } if (sure > 8.1f) { final_ = 7; karart = 1; devVar = false; cal("vurus", Yok, 1); } }
+            if (final_ == 5 && sure > 6.3f) { final_ = 6; devVar = true; Vector3 b = new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)); devYer = yer + b * 2.15f; devYer.y = h.YumusakZemin(devYer.x, devYer.z); devYuk = 0; devTers = 0; devYon = yon + Mathf.PI; devKlip = "tut"; cal("fener", Yok, .8f); egim = .05f; cekirdekGuc = .2f; cekirdekHedef = .2f; }
+            if (final_ == 6) { devT = sure < 7.05f ? .02f : (sure - 7.05f) * 1.7f + .3f; egim = Mathf.MoveTowards(egim, .05f, dt); Vector3 b = new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)); if (sure > 7.05f) { cekirdekHedef = 2.4f; devYer -= b * dt * .40f; if (Bir("fk")) { cal("korku", Yok, 1); cal("kap", Yok, 1); sarsinti = 1; bulanik = .8f; korkuEk = 1; } bulanik = Mathf.Max(bulanik, .35f); sarsinti = Mathf.Max(sarsinti, .7f); } if (sure > 8.1f) { final_ = 7; karart = 1; devVar = false; cal("vurus", Yok, 1); } }
             if (final_ == 7 && sure > 9.3f && Bir("fn")) cal("dev_miril", Yok, .6f);
             if (final_ == 7 && sure > 11.2f) Gec(Bolum.Son);
         }
@@ -322,7 +322,7 @@ namespace Santral
                     case Is.Tavanda: devKlip = "tavan"; yuruT += dt * Mathf.Max(.35f, dev.hiz / 2.2f); devT = yuruT; break; case Is.Dusuyor: devKlip = "dus"; devT = Mathf.Max(0, t - .62f); break; case Is.Carpil: devKlip = "carpil"; devT = t; break; case Is.Ol: devKlip = "ol"; devT = t; break; case Is.Kap: devKlip = "kap"; devT = t * kz; break; case Is.Tut: devKlip = "tut"; devT = t; break; default: devKlip = "bekle"; devT = zaman; break;
                 }
             }
-            if (!devVar || devKemikli) return; Vector3 on = new Vector3(Mathf.Sin(devYon), 0, Mathf.Cos(devYon)); float yn = devTers > .5f ? -1 : 1, tb = devTers > .5f ? devYuk + .75f : devYuk; devCekirdek = devYer + Vector3.up * (tb + yn * 1.72f) + on * .32f; devBas = devYer + Vector3.up * (tb + yn * 2.42f) + on * .42f; if (devKlip == "tut") { devBas = devYer + Vector3.up * 2.0f + on * .8f; devCekirdek = devYer + Vector3.up * 1.4f + on * .55f; } else if (devKlip == "surun") { devBas = devYer + Vector3.up * 1.15f + on * .95f; devCekirdek = devYer + Vector3.up * .85f + on * .55f; }
+            if (!devVar || devKemikli) return; Vector3 on = new Vector3(Mathf.Sin(devYon), 0, Mathf.Cos(devYon)); float yn = devTers > .5f ? -1 : 1, tb = devTers > .5f ? devYuk + .75f : devYuk; devCekirdek = devYer + Vector3.up * (tb + yn * 1.52f) + on * .42f; devBas = devYer + Vector3.up * (tb + yn * 1.98f) + on * .78f; if (devKlip == "tut") { devBas = devYer + Vector3.up * 1.60f + on * 1.06f; devCekirdek = devYer + Vector3.up * 1.22f + on * .52f; } else if (devKlip == "surun") { devBas = devYer + Vector3.up * .92f + on * 1.04f; devCekirdek = devYer + Vector3.up * .62f + on * .48f; }
         }
 
         // ================================================================ eldeki eşyaların duruşu (kamera uzayı)
