@@ -94,8 +94,25 @@ def carpil():
 def ol():
     k1=dict(Bel=(10,0,8),Gogus=(18,0,10),Bas=(26,10,14),KolL=(20,0,-6),KolR=(18,0,10),OnkolL=(10,0,0)); K=dict(L=(-.10,.02,-.42,62),R=(.12,.02,-.52,62)); D_=dict(Kalca=(70,0,4),Bel=(12,6,8),Gogus=(2,8,10),Boyun=(6,10,0),Bas=(24,34,10),KolL=(-96,0,34),KolR=(-74,0,-30),OnkolL=(-10,0,0),OnkolR=(-24,0,0),ElL=(40,0,0))
     return keyed(4.2,[(0,{},(0,-.1,0)),(.5,k1,(.04,-.30,-.08),dict(L=(-.05,0,.05,0),R=(.1,0,-.35,12))),(.95,add(k1,dict(Bel=(8,0,0))),(.02,-.74,-.10),K),(1.9,add(k1,dict(Gogus=(-14,0,0),Bas=(-34,0,0))),(.0,-.72,-.12),K),(2.6,add(k1,dict(Kalca=(26,0,0))),(0,-.80,.02),K),(3.05,D_,(0,-1.06,.20),dict(L=(-.12,.02,-.60,74),R=(.16,.02,-.64,74))),(4.2,D_,(0,-1.08,.20),dict(L=(-.12,.02,-.60,74),R=(.16,.02,-.64,74)))])
+# ---- kapma: kollar iki yana acilip birden kapanir; tutma: yuz yuze, titreyen kavrama; surunme: dort ayak uzerinde kosu
+W_KAP=dict(Kalca=(-8,0,0),Bel=(-10,0,4),Gogus=(-20,0,-4),Boyun=(6,0,0),Bas=(2,0,22),OmuzL=(0,0,18),OmuzR=(0,0,-18),KolL=(-34,0,66),KolR=(-36,0,-68),OnkolL=(8,0,24),OnkolR=(6,0,-24),ElL=(-30,0,0),ElR=(-26,0,0))
+H_KAP=dict(Kalca=(16,0,0),Bel=(14,0,0),Gogus=(10,0,0),Boyun=(-14,0,0),Bas=(-6,0,-10),OmuzL=(0,0,-10),OmuzR=(0,0,10),KolL=(-78,0,-26),KolR=(-80,0,24),OnkolL=(4,0,-10),OnkolR=(6,0,10),ElL=(26,0,0),ElR=(26,0,0))
+def kap(): return keyed(1.9,[(0,{},(0,-.1,0)),(.50,W_KAP,(0,-.22,-.16),WD),(.74,add(W_KAP,dict(Gogus=(-5,0,0),Bas=(0,0,6))),(0,-.26,-.20),WD),(.90,H_KAP,(0,-.26,.30),dict(L=(-.10,0,.42,0),R=(.12,0,-.40,14))),(1.15,add(H_KAP,dict(KolL=(6,0,-14),KolR=(6,0,14))),(0,-.30,.30),dict(L=(-.10,0,.42,0),R=(.12,0,-.40,14))),(1.9,{},(0,-.1,0))])
+T_TUT=dict(Kalca=(12,0,0),Bel=(12,0,0),Gogus=(14,0,0),Boyun=(-26,0,0),Bas=(-28,0,0),OmuzL=(0,0,-6),OmuzR=(0,0,6),KolL=(-52,0,-10),KolR=(-54,0,10),OnkolL=(-40,0,-22),OnkolR=(-40,0,22),ElL=(20,0,-14),ElR=(20,0,14))
+def tut():
+    o=[]
+    for i in range(48):
+        p=i/48; t=2*np.pi*p; tw=np.exp(-((p-.30)/.02)**2)-.8*np.exp(-((p-.36)/.02)**2)+.9*np.exp(-((p-.78)/.018)**2)
+        o.append((add(add(BASE,T_TUT),dict(Kalca=(1.5*np.sin(t*3),2*np.sin(t),0),Gogus=(3*np.sin(t*2),3*np.sin(t+.6),2*np.sin(t*3)),Boyun=(4*np.sin(t*2+.4),0,0),Bas=(5*np.sin(t*2+1)+9*tw,8*np.sin(t)+10*tw,14*np.sin(t+.5)+22*tw),KolL=(4*np.sin(t*4),0,3*np.sin(t*3)),KolR=(4*np.sin(t*4+1),0,-3*np.sin(t*3)),ElL=(8*np.sin(t*5),0,0),ElR=(8*np.sin(t*5+2),0,0))),np.array([.02*np.sin(t),-.22+.02*np.sin(t*2),.12]),dict(L=(-.12,0,.26,0),R=(.14,0,-.30,8))))
+    return o
+def surun():
+    o=[]; n=18
+    for i in range(n):
+        p=i/n; c=sn(p); d=sn(p+.25); z=.55
+        o.append((add(BASE,dict(Kalca=(52+7*sn(p*2),-9*c,4*c),Bel=(6+6*sn(p*2+.1),7*c,0),Gogus=(-4-6*sn(p*2+.2),10*c,-5*c),Boyun=(-34,0,0),Bas=(-40+5*sn(p*2),12*d,16*c),OmuzL=(0,0,8),OmuzR=(0,0,-8),KolL=(-34+40*c,0,16),KolR=(-38-40*c,0,-16),OnkolL=(-14-26*max(0,d),0,0),OnkolR=(-12-26*max(0,-d),0,0),ElL=(34-20*c,0,0),ElR=(34+20*c,0,0))),np.array([.05*c,-.60+.07*abs(d),0]),dict(L=(-.26,max(0,.26*sn(p-.25)),z*sn(p+.5)*.9-.05,20+18*c),R=(.26,max(0,-.26*sn(p-.25)),z*c*.9-.05,20-18*c))))
+    return o
 WALK=(1.5,1.22,.62); RUN=(.72,1.75,.40)
-CLIPS=dict(bekle=(bekle,1,0),yuru=(lambda:gait(*WALK,.20,-.13,.030,15,.055,6),1,WALK[1]/WALK[2]/WALK[0]),kos=(lambda:gait(*RUN,.34,-.24,.055,40,.030,26),1,RUN[1]/RUN[2]/RUN[0]),savur=(savur,0,0),vur=(vur,0,0),kukre=(kukre,0,0),sersem=(sersem,0,0),zipla=(zipla,0,0),tavan=(tavan,1,0),dus=(dus,0,0),carpil=(carpil,1,0),ol=(ol,0,0))
+CLIPS=dict(bekle=(bekle,1,0),yuru=(lambda:gait(*WALK,.20,-.13,.030,15,.055,6),1,WALK[1]/WALK[2]/WALK[0]),kos=(lambda:gait(*RUN,.34,-.24,.055,40,.030,26),1,RUN[1]/RUN[2]/RUN[0]),savur=(savur,0,0),vur=(vur,0,0),kukre=(kukre,0,0),sersem=(sersem,0,0),zipla=(zipla,0,0),tavan=(tavan,1,0),dus=(dus,0,0),carpil=(carpil,1,0),ol=(ol,0,0),kap=(kap,0,0),tut=(tut,1,0),surun=(surun,1,3.6))
 def bake():
     out={}
     for n,(f,loop,spd) in CLIPS.items():

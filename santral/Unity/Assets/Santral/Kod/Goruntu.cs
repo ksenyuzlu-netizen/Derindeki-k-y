@@ -7,7 +7,7 @@ namespace Santral
     public class Goruntu : MonoBehaviour
     {
         public Camera dunyaKam; Material cila; RenderTexture hdr; readonly RenderTexture[] b = new RenderTexture[5]; RenderTextureFormat bicim; int kademe, sw, sh; float ort = 16, bekle = 4, iyi; static readonly float[] OLCEK = { 1f, .85f, .72f, .6f, .5f };
-        public float karart, yara, zaman; public Vector4 ton = new Vector4(1.02f, 1, .97f, .88f); public float poz = 4f; public float Olcek { get { return OLCEK[kademe]; } }
+        public float karart, yara, zaman, bulanik, korku, camSu, flas; public bool Huzmeli { get { return kademe < 3; } } public Vector4 ton = new Vector4(1.02f, 1, .97f, .88f); public float poz = 4.8f; public float Olcek { get { return OLCEK[kademe]; } }
 
         public static Goruntu Kur(Transform ust, int kademe)
         {
@@ -31,7 +31,7 @@ namespace Santral
         void OnPostRender()
         {
             if (hdr == null) return; Graphics.Blit(hdr, b[0], cila, 0); for (int i = 1; i < 5; i++) Graphics.Blit(b[i - 1], b[i], cila, 1); for (int i = 4; i > 0; i--) Graphics.Blit(b[i], b[i - 1], cila, 2);
-            cila.SetTexture("_Parlak", b[0]); cila.SetVector("_Cila", new Vector4(.10f, poz * (1 - karart) * (1 - karart), .010f, 1.05f)); cila.SetVector("_Cila2", new Vector4(yara, .035f, Mathf.Repeat(zaman * 7.13f, 1), Mathf.Repeat(zaman * 3.71f, 1))); cila.SetVector("_Ton", ton); GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear; Graphics.Blit(hdr, (RenderTexture)null, cila, 3);
+            cila.SetTexture("_Parlak", b[0]); cila.SetVector("_Cila", new Vector4(.10f, poz * (1 - karart) * (1 - karart), .010f, 1.05f)); cila.SetVector("_Cila2", new Vector4(yara, .035f + .025f * korku, Mathf.Repeat(zaman * 7.13f, 1), Mathf.Repeat(zaman * 3.71f, 1))); cila.SetVector("_Cila3", new Vector4(bulanik, korku, camSu, flas)); cila.SetVector("_Ton", ton); GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear; Graphics.Blit(hdr, (RenderTexture)null, cila, 3);
         }
     }
 }

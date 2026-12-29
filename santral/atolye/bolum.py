@@ -20,7 +20,7 @@ def mat(n,doku=None,renk=(1,1,1),puruz=None,emis=None,olcek=2.0):
     MAT[n]=m; return m
 T=lambda n:f'{DL}/tex/{n}_diff.jpg'
 DUVAR=mat('duvar',T('concrete_wall_007'),olcek=2.6); KALIP=mat('kalip',T('concrete_layers_02'),(.75,.75,.72),olcek=2.4); ZEMIN=mat('zemin',T('concrete_floor_damaged_01'),(1.25,1.2,1.15),olcek=2.8); SIVA=mat('siva',T('cracked_concrete_wall'),(.62,.62,.58),olcek=2.6); BOYA=mat('boya',T('blue_plaster_weathered'),(.55,.62,.58),olcek=2.2)
-SAC=mat('sac',T('metal_plate_02'),(1.1,1.05,1),olcek=1.8); PAS=mat('pas',T('rusty_metal_04'),(.8,.8,.8),olcek=1.6); BAKLAVA=mat('baklava',T('metal_plate'),(.9,.9,.85),olcek=1.1); YESIL=mat('yesil',T('green_metal_rust'),(1.1,1.15,1.1),olcek=1.8); KAYA=mat('moloz',T('concrete_debris'),(.8,.8,.8),olcek=1.2)
+SAC=mat('sac',T('metal_plate_02'),(1.1,1.05,1),olcek=1.8); PAS=mat('pas',T('rusty_metal_04'),(.8,.8,.8),olcek=1.6); BAKLAVA=mat('baklava',T('metal_plate'),(.9,.9,.85),olcek=1.1); YESIL=mat('yesil',T('green_metal_rust'),(.62,.56,.50),olcek=1.8); KAYA=mat('moloz',T('concrete_debris'),(.8,.8,.8),olcek=1.2)
 SIYAH=mat('siyah',None,(.012,.012,.013),.5); SARI=mat('sari',T('rusty_painted_metal'),(1.2,.95,.25),olcek=1.5); CAM=mat('cam',None,(.02,.025,.025),.1)
 LA=mat('isik_ana',None,(.8,.8,.8),.4,(1,.80,.52,34)); LK=mat('isik_acil',None,(.5,.05,.02),.4,(1,.07,.02,30)); LS=mat('isik_sabit',None,(.8,.8,.8),.4,(.80,.95,1,14))
 def nes(n,bm,m,zone,duz=True):

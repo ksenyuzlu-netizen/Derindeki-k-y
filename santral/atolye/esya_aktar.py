@@ -50,3 +50,5 @@ def kolm(bm):
     M(-.030,0,.12,.012,.026,.26); M(.030,0,.12,.012,.026,.26); bmesh.ops.create_cone(bm,cap_ends=True,segments=14,radius1=.012,radius2=.012,depth=.11,matrix=Matrix.Rotation(math.pi/2,4,'Y'))
 def sap(bm): bmesh.ops.create_cone(bm,cap_ends=True,segments=18,radius1=.021,radius2=.021,depth=.15,matrix=Matrix.Translation((0,0,.26))@Matrix.Rotation(math.pi/2,4,'Y'))
 yap('salter',[plaka]); yap('kol',[kolm,sap]); print('ESYA TAMAM')
+# patlayan varil
+q=yukle('Barrel_01'); W('varil',bicim.ayikla(birles(list(q.values()),ucgen=2000)))

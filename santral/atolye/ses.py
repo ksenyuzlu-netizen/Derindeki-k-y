@@ -137,3 +137,25 @@ if ist('korna','nefes_al'):
     f=233*(1-.03*np.exp(-t*2)); p=2*np.pi*np.cumsum(f)/SR; x=np.tanh(4*(np.sin(p)+.6*np.sin(1.189*p)+.3*np.sin(2.01*p)))*g; yaz('korna',yanki(bant(x,180,1500),4.5,1.1,1600),.5)
     n=al('1103',2,4.2); yaz('nefes_al',zarf(n,.1,.5),.6)
 print('SES',YAZ,'dosya')
+if ist('kapi_vur','cam_vur','kap','cirpin','buhar','varil','belir','yuksel','cinla'):
+    ku=vuruslar(al('0359'),4,.6,.4); ge=[kirp(al(k)) for k in('0303','0304','0322')]; zo=[kirp(al(k)) for k in('2106','2107','2108','2110','2112')]; gp=vuruslar(al('0616'),6,1.2,1.5); gc=kirp(al('2472')); mod=lambda L,s,k:sum(np.sin(2*np.pi*f*T(s)+i)*np.exp(-T(s)*q)*a for i,(f,q,a) in enumerate(L))*k
+    # kepenge disaridan inen omuz: tok govde + butun sac levhanin titremesi
+    for i in range(3):
+        sr=zarf(nrm(ust(hiz(gc,1.5+.2*i),250))[int((.6+.5*i)*SR):][:int(1.1*SR)],.002,.7)*np.exp(-T(1.1)*3.2); yaz(f'kapi_vur{i+1}',np.tanh(1.9*yanki(kat((gum(125-8*i,30,1.,5),0,1.2),(nrm(alt(hiz(al('2453' if i else '2452'),.5),1300)),0,.8),(sr,.015,.75),(nrm(hiz(ku[i],.5)),.0,.5),(mod(((93,4,1),(147,5,.7),(231,7,.5),(388,10,.3)),1.,.3),0,1)),2.8,.55)))
+    # pencere parmakligina inen pence: demir cinlamasi + govde
+    yaz('cam_vur',np.tanh(1.9*yanki(kat((gum(140,34,.9,6),0,1.1),(nrm(hiz(ku[1],.62)),0,.9),(nrm(hiz(ge[0],.8)),.03,.7),(mod(((212,3,1),(341,3.6,.8),(587,5,.6),(913,7,.4),(1490,10,.25)),1.8,.3),0,1),(nrm(hiz(kirp(al('1022',0,6))[:int(1.8*SR)],.9)),.08,.25),(zarf(np.tanh(2*maske(hiz(zo[4][:SR],.55))),.01,.4),.05,.55)),3.,.5)))
+    # atilma: hizla yaklasan nefesli hirilti
+    for i,z in enumerate((3,1)):
+        x=zarf(np.tanh(2.4*maske(hiz(zo[z][:int(.75*SR)],.60))),.02,.25); r=np.linspace(.15,1,len(x))**1.6; yaz(f'kap{i+1}',yanki(kat((x*r,0,1),(nrm(bant(gur(1.),300,2400))*np.linspace(0,1,SR)**2.5,.05,.35),(gum(90,38,.6,6),.88,.9),(nrm(hiz(ku[2],.6)),.88,.4)),1.8,.35))
+    # cirpinma: kumas, deri, nefes
+    v=vuruslar(al('2453'),1,.4)[0]
+    for i in range(3): yaz(f'cirpin{i+1}',kat((nrm(bant(gur(.22),700,4200))*np.exp(-((T(.22)-.07-.02*i)/.045)**2),0,.6),(nrm(hiz(v,1.2+.15*i)),.02,.8),(nrm(hiz(ku[i],1.1)),.05,.18)),.7)
+    n=T(2.6); y=ust(gur(2.6),900)*.6+bant(gur(2.6),2600,7000)*.8; yaz('buhar',yanki(kat((y*np.minimum(1,n/.03)*np.exp(-n*1.1)*(1+.25*np.sin(2*np.pi*11*n)),0,1),(nrm(hiz(ge[1],1.3))[:SR//2],0,.35),(gum(110,60,.2,16),0,.5)),2.2,.35),.75)
+    # varil: ilk catlama, alev govdesi, parca yagmuru
+    for i in range(2):
+        a=nrm(vuruslar(al('0437' if i else '0438'),1,.9)[0]); g=alt(gur(2.4),700-90*i,3); g=g/np.abs(g).max()*np.exp(-T(2.4)*2.4)*np.minimum(1,T(2.4)/.012); yaz(f'varil{i+1}',np.tanh(2.6*yanki(kat((nrm(hiz(a,.42)),0,1),(g,.0,1.3),(gum(98,22,1.9,2.6),0,1.5),(nrm(kirp(al('1022',0,8))[:int(2.6*SR)]),.35,.28),(nrm(hiz(ge[2],.7)),.5,.25),(nrm(al(('2039','2041')[i])),.02,.4)),3.4,.5)))
+    # belirme: ters yutulan nefes + alt titresim + ince tel
+    b=yanki(nrm(maske(hiz(zo[2][:SR],.5))),2.4,1.2)[::-1][-int(1.1*SR):]; t=T(3.2); tz=sum(np.sin(2*np.pi*f*t*(1+.0015*np.sin(2*np.pi*5.3*t+f)))*a for f,a in((622,1),(659,.9),(698.5,.7),(1318,.35)))*np.exp(-t*1.15)*np.minimum(1,t/.006); yaz('belir',np.tanh(1.7*yanki(kat((zarf(b,.3,.01),0,.35),(gum(74,27,2.4,1.7),1.0,1.3),(tz*.22,1.0,1),(nrm(hiz(gp[1],.5)),1.0,.35)),3.4,.6))[int(1.0*SR)-int(.25*SR):])
+    # gerilim yukselisi: teller ve gurultu daralarak tirmanir, birden kesilir
+    t=T(3.1); u=t/3.1; f=np.cumsum(110*2**(u*1.6))/SR; te=sum(((f*k+p)%1-.5) for k,p in((1,.1),(1.06,.4),(1.5,.7),(2.01,.2))); y=ust(alt(te,1500),120)*.5+nrm(bant(gur(3.1),400,3500))*.35*u; yaz('yuksel',yanki(zarf(y*u**2.4,.02,.02),1.4,.3),.8)
+    t=T(3.6); yaz('cinla',(np.sin(2*np.pi*5230*t)+.5*np.sin(2*np.pi*7410*t))*np.exp(-t*1.25)*np.minimum(1,t/.05),.28)

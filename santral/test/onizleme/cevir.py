@@ -6,6 +6,7 @@ def dok(s):
     s=re.sub(r'tex2Dlod\((\w+), float4\(',r'\1.SampleLevel4(\1_s, float4(',s); s=re.sub(r'tex2D\((\w+),',r'\1.Sample(\1_s,',s)
     return re.sub(r'SampleLevel4\((\w+), float4\(((?:[^()]|\([^()]*\))*), 0, ([^()]*)\)\)',r'SampleLevel(\1, \2, \3)',s)
 STUB='''float4x4 unity_ObjectToWorld; float4x4 unity_MatrixVP; float3 _WorldSpaceCameraPos;
+#define UNITY_MATRIX_VP unity_MatrixVP
 struct appdata_img { float4 vertex : POSITION; float2 texcoord : TEXCOORD0; };
 float4 UnityObjectToClipPos(float4 v){ return mul(unity_MatrixVP, mul(unity_ObjectToWorld, float4(v.xyz,1))); }
 float3 UnityObjectToWorldNormal(float3 n){ return normalize(mul((float3x3)unity_ObjectToWorld, n)); }

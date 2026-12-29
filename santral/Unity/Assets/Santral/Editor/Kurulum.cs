@@ -35,7 +35,7 @@ namespace Santral.EditorAraclari
         public int callbackOrder { get { return -100; } }
         public void OnPreprocessBuild(BuildReport r)
         {
-            Kurulum.Ayarla(); foreach (var y in new[] { "bolum", "Model/yaratik", "Model/hareket", "Model/prob", "Doku/yaratik_r", "Doku/isik_ana", "Doku/arayuz", "Ses/ates1", "Golgelendirici/Canli", "Golgelendirici/Cila" }) if (Resources.Load(y) == null) throw new BuildFailedException("Eksik kaynak: " + y);
+            Kurulum.Ayarla(); foreach (var y in new[] { "bolum", "Model/yaratik", "Model/hareket", "Model/prob", "Doku/yaratik_r", "Doku/isik_ana", "Doku/arayuz", "Ses/ates1", "Model/izler", "Model/varil", "Doku/izler", "Ses/kap1", "Golgelendirici/Canli", "Golgelendirici/Cila", "Golgelendirici/Cikartma" }) if (Resources.Load(y) == null) throw new BuildFailedException("Eksik kaynak: " + y);
             foreach (var g in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Santral" })) { var s = AssetDatabase.LoadAssetAtPath<Shader>(AssetDatabase.GUIDToAssetPath(g)); if (s != null && ShaderUtil.ShaderHasError(s)) throw new BuildFailedException("Golgelendirici hatasi: " + s.name); }
             foreach (var g in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Santral/Resources/Doku" })) { var i = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as TextureImporter; if (i != null && i.sRGBTexture != Iceri.Srgb(i.assetPath)) i.SaveAndReimport(); }
         }
@@ -43,14 +43,14 @@ namespace Santral.EditorAraclari
 
     public class Iceri : AssetPostprocessor
     {
-        public override uint GetVersion() { return 3; }
+        public override uint GetVersion() { return 4; }
         static string Ad(string y) { return Path.GetFileNameWithoutExtension(y); }
-        public static bool Srgb(string y) { string a = Ad(y); return a.EndsWith("_r") || a == "arayuz" || a == "baslik"; }
+        public static bool Srgb(string y) { string a = Ad(y); return a.EndsWith("_r") || a == "izler" || a == "arayuz" || a == "baslik"; }
         void OnPreprocessTexture()
         {
             if (!assetPath.Contains("/Santral/Resources/Doku/")) return; var i = (TextureImporter)assetImporter; string a = Ad(assetPath); bool isik = a.StartsWith("isik_"), pano = a.StartsWith("pano_"), ui = a == "arayuz" || a == "baslik", ham = isik || pano || ui || a == "gurultu" || a == "parcacik";
-            i.textureType = TextureImporterType.Default; i.sRGBTexture = Srgb(assetPath); i.npotScale = TextureImporterNPOTScale.None; i.isReadable = false; i.mipmapEnabled = !isik && !ui; i.streamingMipmaps = false; i.filterMode = ham && !(a == "gurultu" || a == "parcacik") ? FilterMode.Bilinear : FilterMode.Trilinear; i.anisoLevel = ham ? 1 : 4; i.wrapMode = isik || ui || a == "parcacik" ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; i.alphaSource = ui || a == "gurultu" || a == "parcacik" ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None; i.alphaIsTransparency = ui; i.maxTextureSize = 2048;
-            var p = i.GetPlatformTextureSettings("WebGL"); p.overridden = true; p.maxTextureSize = a.StartsWith("yaratik") ? 2048 : a.EndsWith("_a") ? 512 : 1024; p.format = ham ? (isik || pano ? TextureImporterFormat.RGB24 : TextureImporterFormat.RGBA32) : a.EndsWith("_n") ? TextureImporterFormat.ASTC_6x6 : a.StartsWith("yaratik") || a.StartsWith("el_") || a.StartsWith("tabanca") ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_8x8; p.compressionQuality = 50; i.SetPlatformTextureSettings(p);
+            i.textureType = TextureImporterType.Default; i.sRGBTexture = Srgb(assetPath); i.npotScale = TextureImporterNPOTScale.None; i.isReadable = false; i.mipmapEnabled = !isik && !ui; i.streamingMipmaps = false; i.filterMode = ham && !(a == "gurultu" || a == "parcacik") ? FilterMode.Bilinear : FilterMode.Trilinear; i.anisoLevel = ham ? 1 : 4; i.wrapMode = isik || ui || a == "izler" || a == "parcacik" ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; i.alphaSource = ui || a == "izler" || a == "gurultu" || a == "parcacik" ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None; i.alphaIsTransparency = ui; i.maxTextureSize = 2048;
+            var p = i.GetPlatformTextureSettings("WebGL"); p.overridden = true; p.maxTextureSize = a.StartsWith("yaratik") ? 2048 : a.EndsWith("_a") ? 512 : 1024; p.format = ham ? (isik || pano ? TextureImporterFormat.RGB24 : TextureImporterFormat.RGBA32) : a.EndsWith("_n") ? TextureImporterFormat.ASTC_6x6 : a == "izler" || a.StartsWith("yaratik") || a.StartsWith("el_") || a.StartsWith("tabanca") ? TextureImporterFormat.ASTC_5x5 : TextureImporterFormat.ASTC_8x8; p.compressionQuality = 50; i.SetPlatformTextureSettings(p);
         }
         void OnPreprocessAudio()
         {

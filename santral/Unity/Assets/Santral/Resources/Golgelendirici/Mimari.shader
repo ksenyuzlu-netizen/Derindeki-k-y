@@ -21,7 +21,7 @@ Shader "Santral/Mimari"
             float gol = yer * saturate(islak * 1.9 - 0.9); renk *= lerp(1, 0.60, islak); puruz = lerp(puruz, 0.32, islak); puruz = lerp(puruz, 0.055, gol);
             float2 dal = (tex2D(_SGurultu, i.w.xz * 0.9 + _SZaman * float2(0.011, 0.017)).rg - 0.5) * 0.02; nt = normalize(lerp(nt, float3(dal, 1), gol)); 
             Yuz s; s.renk = renk; s.n = normalize(nt.x * T + nt.y * B + nt.z * N); s.puruz = puruz; s.metal = _Ayar.y * arm.b; s.ao = lerp(1, arm.r, 0.8); s.isima = 0;
-            float3 a = tex2D(_IsikS, i.uv.zw).rgb, b = tex2D(_IsikA, i.uv.zw).rgb, c = tex2D(_IsikC, i.uv.zw).rgb; float3 pis = IsikAc(a * a * _SGuc.x + b * b * _SGuc.y + c * c * _SGuc.z); pis *= 0.72 + 0.28 * saturate(dot(s.n, N) * 1.6 - 0.6);
+            float3 a = tex2D(_IsikS, i.uv.zw).rgb, b = tex2D(_IsikA, i.uv.zw).rgb, c = tex2D(_IsikC, i.uv.zw).rgb; float3 pis = IsikAc(a * a * _SGuc.x + b * b * _SGuc.y + c * c * _SGuc.z); pis *= (0.72 + 0.28 * saturate(dot(s.n, N) * 1.6 - 0.6)) * DevGolgesi(i.w);
             return float4(Aydinlat(s, pis, i.w), 1);
         }
         ENDCG

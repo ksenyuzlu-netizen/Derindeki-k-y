@@ -6,7 +6,7 @@ namespace Santral
     /// <summary>Yönlü sesler, ortam, nefes, kalp ve dövüş aşamasına göre müzik.</summary>
     public class Sesler
     {
-        readonly Dictionary<string, AudioClip[]> klip = new Dictionary<string, AudioClip[]>(); readonly List<AudioSource> havuz = new List<AudioSource>(); readonly Transform kok; int son; readonly Dictionary<string, int> sonCesit = new Dictionary<string, int>();
+        readonly Dictionary<string, AudioClip[]> klip = new Dictionary<string, AudioClip[]>(); readonly List<AudioSource> havuz = new List<AudioSource>(); readonly Transform kok; readonly float[] tiz = new float[22]; float sonKat = 1; int son; readonly Dictionary<string, int> sonCesit = new Dictionary<string, int>();
         /// <summary>Kesintisiz döngü: sıkıştırılmış sesin başındaki ve sonundaki kısa boşluk duyulmasın diye iki kaynak üst üste biner.</summary>
         class Cift
         {
@@ -28,24 +28,24 @@ namespace Santral
         AudioSource Kaynak(string ad) { var g = new GameObject(ad); g.transform.SetParent(kok, false); var s = g.AddComponent<AudioSource>(); s.playOnAwake = false; s.dopplerLevel = 0; return s; }
         static void Uc(AudioSource s, float en, float cok) { s.spatialBlend = 1; s.rolloffMode = AudioRolloffMode.Logarithmic; s.minDistance = en; s.maxDistance = cok * 3; s.spread = 40; }
         Cift Dongu(string ad) { AudioClip[] c; var d = new Cift { a = Kaynak(ad), b = Kaynak(ad + "_2") }; if (klip.TryGetValue(ad, out c)) d.a.clip = d.b.clip = c[0]; else Debug.LogWarning("Ses yok " + ad); d.a.priority = d.b.priority = 0; d.a.volume = d.b.volume = 0; return d; }
-        static float Uzaklik(string ad) { return ad.StartsWith("dev_kukre") || ad == "dev_yumruk" || ad == "dev_ol" || ad == "guc_gel" || ad.StartsWith("kepenk") || ad == "korna" || ad == "elektrik" || ad == "patla" ? 9 : ad.StartsWith("dev_") || ad == "sicra_buyuk" || ad == "salter" || ad == "gicir" ? 5 : 2.2f; }
+        static float Uzaklik(string ad) { return ad == "varil" || ad == "kapi_vur" || ad == "cam_vur" || ad.StartsWith("dev_kukre") || ad == "dev_yumruk" || ad == "dev_ol" || ad == "guc_gel" || ad.StartsWith("kepenk") || ad == "korna" || ad == "elektrik" || ad == "patla" ? 9 : ad.StartsWith("dev_") || ad == "sicra_buyuk" || ad == "salter" || ad == "gicir" || ad == "buhar" || ad == "kap" ? 5 : 2.2f; }
 
         public void Cal(string ad, Vector3 yer, float guc)
         {
             AudioClip[] c; if (!klip.TryGetValue(ad, out c)) { Debug.LogWarning("Ses yok " + ad); return; } int n = Random.Range(0, c.Length), e; if (c.Length > 1 && sonCesit.TryGetValue(ad, out e) && e == n) n = (n + 1) % c.Length; sonCesit[ad] = n;
             AudioSource s = null; for (int i = 0; i < havuz.Count; i++) { son = (son + 1) % havuz.Count; if (!havuz[son].isPlaying) { s = havuz[son]; break; } } if (s == null) { son = (son + 1) % havuz.Count; s = havuz[son]; s.Stop(); }
-            bool ic = yer.y < -500; if (ic) { s.spatialBlend = 0; s.transform.localPosition = Vector3.zero; } else { Uc(s, Uzaklik(ad), 60); s.transform.position = yer; } s.clip = c[n]; s.volume = Mathf.Clamp01(guc * Duzey(ad)); s.pitch = Random.Range(.94f, 1.06f); s.priority = ic || ad.StartsWith("dev_") ? 32 : 128; s.Play();
+            bool ic = yer.y < -500; if (ic) { s.spatialBlend = 0; s.transform.localPosition = Vector3.zero; } else { Uc(s, Uzaklik(ad), 60); s.transform.position = yer; } s.clip = c[n]; s.volume = Mathf.Clamp01(guc * Duzey(ad)); tiz[son] = Random.Range(.94f, 1.06f); s.pitch = tiz[son] * sonKat; s.priority = ic || ad.StartsWith("dev_") ? 32 : 128; s.Play();
         }
-        static float Duzey(string ad) { return ad.StartsWith("adim") ? .55f : ad == "ates" ? .95f : ad == "kovan" ? .4f : ad == "fener" || ad == "al" ? .5f : ad == "dev_miril" ? .75f : 1; }
+        static float Duzey(string ad) { return ad.StartsWith("adim") ? .55f : ad == "ates" ? .95f : ad == "kovan" ? .4f : ad == "fener" || ad == "al" ? .5f : ad == "dev_miril" ? .75f : ad == "buhar" ? .6f : 1; }
         static void Git(Cift s, float v, float dt, float hz = 1.2f) { s.Git(v, dt, hz); }
 
         public void Guncelle(OyunAkil o, float dt, bool basladi)
         {
-            if (!basladi) return; bool oyn = o.bolum != Bolum.Baslik && o.bolum != Bolum.Son; float z = o.yer.z; float sal = Mathf.Clamp01((z - 30) / 6) * o.ortamKis, tun = Mathf.Clamp01((34 - z) / 6) * o.ortamKis; Git(baslik, o.bolum == Bolum.Baslik || (o.bolum == Bolum.Son && o.sure > .5f) ? .75f : 0, dt, .5f); Git(tunel, oyn ? tun * .7f : 0, dt); Git(salon, oyn ? sal * .7f : 0, dt); Git(ugultu, oyn ? (z > 24 && z < 33.5f ? .28f * o.gucSabit : sal * .22f * o.AnaGuc) : 0, dt, 3);
+            if (!basladi) return; bool oyn = o.bolum != Bolum.Baslik && o.bolum != Bolum.Son; float kat = Mathf.Lerp(.5f, 1, o.zamanKat); if (Mathf.Abs(kat - sonKat) > .004f) { sonKat = kat; for (int i = 0; i < havuz.Count; i++) if (havuz[i].isPlaying) havuz[i].pitch = tiz[i] * kat; foreach (var c in new[] { salon, devNefes, nefes, yorgun, muzik[1], muzik[2], muzik[3] }) c.a.pitch = c.b.pitch = .4f + .6f * kat; } float z = o.yer.z; float sal = Mathf.Clamp01((z - 30) / 6) * o.ortamKis, tun = Mathf.Clamp01((34 - z) / 6) * o.ortamKis; Git(baslik, o.bolum == Bolum.Baslik || (o.bolum == Bolum.Son && o.sure > .5f) ? .75f : 0, dt, .5f); Git(tunel, oyn ? tun * .7f : 0, dt); Git(salon, oyn ? sal * .7f : 0, dt); Git(ugultu, oyn ? (z > 24 && z < 33.5f ? .28f * o.gucSabit : sal * .22f * o.AnaGuc) : 0, dt, 3);
             yorgunluk = Mathf.MoveTowards(yorgunluk, o.kosuyor && o.hiz > 2.6f || o.can < 40 ? 1 : 0, dt * (o.kosuyor ? .28f : .16f)); float canli = o.bolum == Bolum.Olu || !oyn ? 0 : 1; Git(yorgun, canli * yorgunluk * .5f, dt); Git(nefes, canli * (1 - yorgunluk) * (o.Dovuste || o.bolum == Bolum.Final ? .5f : .28f), dt);
             bool dn = o.devVar && o.bolum != Bolum.Zafer; if (dn) devNefes.a.transform.position = devNefes.b.transform.position = o.devBas; Git(devNefes, dn ? .85f : 0, dt, 2);
             for (int i = 1; i < 4; i++) { float v = o.Muzik == i && oyn ? i == 3 ? .62f : .55f : 0; Git(muzik[i], v, dt, v > 0 ? .8f : .45f); }
-            if (o.can < 50 && canli > 0) { kalpBekle -= dt; if (kalpBekle <= 0) { kalpBekle = Mathf.Lerp(.52f, .95f, o.can / 50); Cal("kalp", OyunAkil.Yok, Mathf.Lerp(1, .45f, o.can / 50)); } }
+            float kr = Mathf.Max(o.can < 50 ? 1 - o.can / 50 * .7f : 0, Mathf.Clamp01((o.korku - .5f) * 2)); if (kr > .04f && canli > 0) { kalpBekle -= dt; if (kalpBekle <= 0) { kalpBekle = Mathf.Lerp(1.0f, .5f, kr); Cal("kalp", OyunAkil.Yok, Mathf.Lerp(.28f, 1f, kr)); } }
         }
     }
 }
