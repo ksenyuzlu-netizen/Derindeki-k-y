@@ -119,7 +119,7 @@ def duvar_delikli(z,on,m,zone,x0,x1,h,delik,kal,alt=0.):
     for a0,a1 in zip(xs,xs[1:]):
         for c0,c1 in zip(ys,ys[1:]):
             if any(d[0]<=a0 and a1<=d[1] and d[2]<=c0 and c1<=d[3] for d in delik): continue
-            q=[(a0,c0,z),(a1,c0,z),(a1,c1,z),(a0,c1,z)]; yuzey(q if on>0 else q[::-1],m,zone,max(1,int((a1-a0)/1.5)),max(1,int((c1-c0)/1.5)))
+            q=[(a0,c0,z),(a1,c0,z),(a1,c1,z),(a0,c1,z)]; yuzey(q if on<0 else q[::-1],m,zone,max(1,int((a1-a0)/1.5)),max(1,int((c1-c0)/1.5)))
     for d in delik:
         for q in([(d[0],d[2],z),(d[0],d[2],z+kal),(d[0],d[3],z+kal),(d[0],d[3],z)],[(d[1],d[3],z),(d[1],d[3],z+kal),(d[1],d[2],z+kal),(d[1],d[2],z)],[(d[0],d[3],z),(d[0],d[3],z+kal),(d[1],d[3],z+kal),(d[1],d[3],z)],[(d[1],d[2],z),(d[1],d[2],z+kal),(d[0],d[2],z+kal),(d[0],d[2],z)]): yuzey(q if kal>0 else q[::-1],KALIP,zone)
 T_KAPI=(-.95,.95,0,2.35); S_KAPI=(1.5,3.5,0,2.6); PENCERE=(-3.7,.3,1.05,2.35)

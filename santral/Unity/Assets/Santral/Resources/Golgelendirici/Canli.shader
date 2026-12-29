@@ -11,7 +11,8 @@ Shader "Santral/Canli"
         struct G { float4 v : POSITION; float3 n : NORMAL; float4 t : TANGENT; float2 uv : TEXCOORD0; };
         struct F { float4 p : SV_POSITION; float2 uv : TEXCOORD0; float3 w : TEXCOORD1; float3 n : TEXCOORD2; float4 t : TEXCOORD3; };
         F vert(G i) { F o; o.p = UnityObjectToClipPos(i.v);
-            if (_El > 0.5) {   // eldeki esya duvara girmesin: derinligi one sikistir
+            if (_El > 0.5) {   // eldeki esya: kendi gorus acisi, derinligi one sikisik (duvara girmez)
+                o.p.xy *= _El;
             #if defined(UNITY_REVERSED_Z)
                 o.p.z = o.p.w - (o.p.w - o.p.z) * 0.12;
             #else

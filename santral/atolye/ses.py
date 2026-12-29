@@ -128,4 +128,9 @@ if ist('muzik','vurgu','korku','baslik'):
     t=T(5); yaz('vurgu',np.tanh(1.8*yanki(kat((np.tanh(3*zarf(tel(N(0),3.2,900,.03),.004,2.4)),0,1),(davul(.8),0,1.2),(nrm(hiz(gp[1],.5)),.02,.4)),3.5,.6)))
     s=2.6; t=T(s); cig=sum(np.sin(2*np.pi*np.cumsum(f*(1+.02*np.sin(2*np.pi*7*t+f)))/SR) for f in(740,784,831,1110,1175,1480,2093)); yaz('korku',np.tanh(2.4*yanki(kat((nrm(cig)*np.exp(-t*1.1),0,.8),(nrm(bant(gur(s),900,5000))*np.exp(-t*3),0,.35),(davul(.7),0,1.4),(np.tanh(3*zarf(tel(N(1),2.4,1400,.04),.002,1.5)),0,.8)),3.,.5)))
     x=np.tile(dongu(al('3545'),2),3)[:int(30*SR)]; yaz('baslik',dongu(nrm(alt(x,900))*.8+zarf(tel(N(0),30,160),2,2)[:len(x)]*.5+nrm(alt(hiz(gic,.4)[:len(x)],900))*.12,3.),.7)
+if ist('korna','nefes_al'):
+    t=T(7.5); g=np.zeros(len(t))
+    for k in range(3): m=(t>=k*2.4)&(t<k*2.4+1.5); u=t[m]-k*2.4; g[m]=np.minimum(1,u*9)*np.minimum(1,(1.5-u)*7)
+    f=233*(1-.03*np.exp(-t*2)); p=2*np.pi*np.cumsum(f)/SR; x=np.tanh(4*(np.sin(p)+.6*np.sin(1.189*p)+.3*np.sin(2.01*p)))*g; yaz('korna',yanki(bant(x,180,1500),4.5,1.1,1600),.5)
+    n=al('1103',2,4.2); yaz('nefes_al',zarf(n,.1,.5),.6)
 print('SES',YAZ,'dosya')
