@@ -1,0 +1,66 @@
+#ifndef SANTRAL_CGINC
+#define SANTRAL_CGINC
+#include "UnityCG.cginc"
+// Tek geciste: onceden hesaplanmis isik + golgeli el feneri + 4 hareketli nokta isik + kutu izdusumlu yansima + sis
+float4 _SFener, _SFenerYon, _SFenerRenk; float4x4 _SFenerVP; sampler2D _SGolge; float4 _SGolgeAyar;
+float4 _SNokta[4], _SNoktaRenk[4]; float4 _SGuc, _SGucHam; float4 _SSis; float4 _SPanoAyar, _SPanoMerkez, _SPanoKutuA, _SPanoKutuB; sampler2D _SPano; sampler2D _SGurultu; float _SZaman;
+
+struct Yuz { float3 renk; float3 n; float puruz; float metal; float ao; float3 isima; };
+
+float3 PanoOku(float3 r, float mip)
+{
+    float2 uv = float2(atan2(r.x, r.z) * 0.15915494 + 0.5, asin(clamp(r.y, -0.9999, 0.9999)) * 0.31830989 + 0.5);
+    float3 c = tex2Dlod(_SPano, float4(uv, 0, mip)).rgb; return c * c * _SPanoAyar.x;
+}
+float3 KutuIzdusum(float3 wp, float3 r)
+{
+    if (_SPanoAyar.y < 0.5) return r;
+    float3 ir = 1.0 / (abs(r) + 1e-4) * (step(0.0, r) * 2.0 - 1.0); float3 a = (_SPanoKutuB.xyz - wp) * ir, b = (_SPanoKutuA.xyz - wp) * ir; float3 m = max(a, b); float t = max(min(m.x, min(m.y, m.z)), 0.0);
+    return normalize(wp + r * t - _SPanoMerkez.xyz);
+}
+float FenerGolge(float3 wp, float nl)
+{
+    if (_SGolgeAyar.x < 0.5) return 1.0;
+    float4 p = mul(_SFenerVP, float4(wp, 1)); if (p.w <= 0.01) return 1.0; float2 uv = p.xy / p.w * 0.5 + 0.5; float d = length(wp - _SFener.xyz) * _SGolgeAyar.y - (0.0022 + 0.0035 * (1.0 - nl)); float t = _SGolgeAyar.z, s = 0;
+    s += step(d, tex2Dlod(_SGolge, float4(uv + float2(-0.7, -0.35) * t, 0, 0)).r); s += step(d, tex2Dlod(_SGolge, float4(uv + float2(0.35, -0.7) * t, 0, 0)).r);
+    s += step(d, tex2Dlod(_SGolge, float4(uv + float2(0.7, 0.35) * t, 0, 0)).r); s += step(d, tex2Dlod(_SGolge, float4(uv + float2(-0.35, 0.7) * t, 0, 0)).r);
+    return s * 0.25;
+}
+float FenerSekil(float c)
+{   // sicak merkez, halka ve yumusak kenar
+    float k = saturate((c - _SFenerYon.w) / max(_SFenerRenk.w - _SFenerYon.w, 1e-3)); float kenar = k * k * (3 - 2 * k); float ic = saturate((c - 0.955) * 22.0);
+    return kenar * (0.34 + 0.12 * sin(k * 9.0) * (1 - k)) + ic * ic * 0.95;
+}
+void Isik(float3 L, float3 V, float3 N, float3 renk, float puruz, inout float3 dif, inout float3 spc)
+{
+    float nl = saturate(dot(N, L)); if (nl <= 0.0) return; float3 H = normalize(L + V); float nh = saturate(dot(N, H)), lh = saturate(dot(L, H)); float a = puruz * puruz, a2 = a * a + 1e-4; float d = nh * nh * (a2 - 1.0) + 1.00001;
+    dif += renk * nl; spc += renk * nl * min(a2 / (d * d * max(0.1, lh * lh) * (puruz * 4.0 + 2.0)), 60.0);
+}
+float SisMiktari(float3 wp)
+{
+    float u = distance(wp, _WorldSpaceCameraPos); float y = saturate(1.15 - wp.y * 0.16); return 1.0 - exp(-u * _SSis.w * (0.55 + 0.9 * y));
+}
+float3 SisUygula(float3 c, float3 wp)
+{
+    float3 v = wp - _WorldSpaceCameraPos; float f = SisMiktari(wp); float3 g = _SSis.rgb;
+    // fenerin havada biraktigi isik
+    float uz = length(v); float3 yon = v / max(uz, 1e-3); float c0 = saturate(dot(yon, _SFenerYon.xyz)); g += _SFenerRenk.rgb * 0.0016 * pow(c0, 24.0) * saturate(uz * 0.25);
+    return lerp(c, g, f);
+}
+float3 Aydinlat(Yuz s, float3 pisik, float3 wp)
+{
+    float3 V = normalize(_WorldSpaceCameraPos - wp); float3 dif = 0, spc = 0; float puruz = max(s.puruz, 0.045);
+    float3 l = _SFener.xyz - wp; float u2 = dot(l, l); float3 L = l * rsqrt(max(u2, 1e-4)); float c = dot(-L, _SFenerYon.xyz);
+    if (c > _SFenerYon.w && _SFenerRenk.r + _SFenerRenk.g > 0.001) { float son = saturate(1.0 - u2 * u2 * _SFener.w * _SFener.w); float g = FenerGolge(wp, saturate(dot(s.n, L))); Isik(L, V, s.n, _SFenerRenk.rgb * (FenerSekil(c) * son * son / (u2 * 0.45 + 3.5) * g), puruz, dif, spc); }
+    for (int i = 0; i < 4; i++) { float3 q = _SNokta[i].xyz - wp; float d2 = dot(q, q); float w = saturate(1.0 - d2 * _SNokta[i].w); if (w > 0.0) Isik(q * rsqrt(max(d2, 1e-4)), V, s.n, _SNoktaRenk[i].rgb * (w * w / (d2 + 0.25)), puruz, dif, spc); }
+    float3 f0 = lerp(0.04, s.renk, s.metal); float nv = saturate(dot(s.n, V)); float3 dr = s.renk * (1 - s.metal);
+    float fr = pow(1 - nv, 5) * (1 - puruz) * (1 - puruz) + 0.0; float3 R = reflect(-V, s.n); float olcu = dot(pisik, float3(0.33, 0.4, 0.27)); float kaba = saturate(puruz * 1.5 - 0.15);
+    // puruzsuz yuzey panoyu, puruzlu metal cevresinin ortalama isigini yansitir
+    float3 yans = lerp(PanoOku(KutuIzdusum(wp, R), puruz * 6.0) * saturate(olcu * 2.4 + 0.10), pisik, kaba) * (f0 + fr) * s.ao;
+    float3 r = dr * (pisik * s.ao + dif) + spc * f0 * 2.4 + yans + s.isima; r = min(max(r, 0.0), 48.0); return SisUygula(r, wp);
+}
+// pismis isigin karanlik ucunu acar, parlak ucunu yumusatir
+float3 IsikAc(float3 e) { return e * 2.6 / (1.0 + e * 1.1); }
+float3 Guvenli(float3 t) { return t * rsqrt(max(dot(t, t), 1e-6)); }
+float3 NormalAc(float4 t, float guc) { float3 n = t.xyz * 2 - 1; n.xy *= guc; return normalize(n); }
+#endif

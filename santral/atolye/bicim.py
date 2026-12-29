@@ -17,7 +17,7 @@ def ayikla(o,mw=None,uv2=None,groups=None):
     tri=tri.reshape(-1,3)
     if mw is not None and np.linalg.det(np.array(mw)[:3,:3])<0: tri=tri[:,::-1]
     key=np.concatenate([np.round(P*1e4),np.round(N*60),np.round(UV*8192),np.round(U2*16384),W],1).astype(np.int64); _,first,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); inv=inv.reshape(-1)
-    d=dict(P=u(P[first]).astype(np.float32),N=u(N[first]),T=np.concatenate([u(T[first]),-W[first]],1),UV=UV[first],U2=U2[first],F=inv[tri][:,::-1],mat=mat,vi=vi[first])
+    d=dict(P=u(P[first]).astype(np.float32),N=u(N[first]),T=np.concatenate([u(T[first]),-W[first]],1),UV=UV[first],U2=U2[first],F=inv[tri][:,::-1],mat=mat,vi=vi[first],inv=inv)
     if groups is not None:
         w=np.zeros((len(m.vertices),len(groups)),np.float32); nm=[groups.index(x.name) for x in o.vertex_groups]
         for v in m.vertices:
@@ -25,11 +25,13 @@ def ayikla(o,mw=None,uv2=None,groups=None):
         ix=np.argsort(-w,1)[:,:4]; ww=np.take_along_axis(w,ix,1); ww/=ww.sum(1,keepdims=True); d['BI']=ix[d['vi']]; d['BW']=ww[d['vi']]
     return d
 def yaz(path,d,subs=None):
-    """SNT1 | koseler, dizinler, alt parcalar, bayrak(1=uv2, 2=kemik)"""
-    n=len(d['P']); subs=subs or [d['F']]; fl=(1 if 'U2' in d and np.any(d['U2']) else 0)|(2 if 'BI' in d else 0); s8=lambda a:np.clip(np.round(np.asarray(a)*127),-127,127).astype(np.int8).tobytes()
+    """SNT1 | koseler, dizinler, alt parcalar, bayrak(1=uv2, 2=kemik, 4=uc isik grubu kose rengi)"""
+    n=len(d['P']); subs=subs or [d['F']]; fl=(1 if 'U2' in d and np.any(d['U2']) else 0)|(2 if 'BI' in d else 0)|(4 if 'RENK' in d else 0); s8=lambda a:np.clip(np.round(np.asarray(a)*127),-127,127).astype(np.int8).tobytes()
     with open(path,'wb') as f:
         f.write(b'SNT1'+struct.pack('<iii',n,len(subs),fl)); f.write(np.asarray(d['P'],'<f4').tobytes()); f.write(s8(d['N'])); f.write(s8(d['T'])); f.write(np.asarray(d['UV'],'<f4').tobytes())
         if fl&1: f.write(np.clip(np.round(d['U2']*65535),0,65535).astype('<u2').tobytes())
         if fl&2: f.write(d['BI'].astype(np.uint8).tobytes()); f.write(np.clip(np.round(d['BW']*255),0,255).astype(np.uint8).tobytes())
+        if fl&4:
+            for g in range(3): f.write(d['RENK'][:,g].astype(np.uint8).tobytes())
         for s in subs: f.write(struct.pack('<i',s.size)); f.write(s.astype('<u4').tobytes())
     return n,sum(len(s) for s in subs)

@@ -46,6 +46,23 @@ def pisir(src,g,out,th):
     for n,(x,y,z) in (dict(salon=(3.8,1.9,47.2)) if g!='sabit' else dict(salon=(3.8,1.9,47.2),tunel=(0,1.6,12.),oda=(0,1.7,29.2))).items():
         co.location=(-x,-z,y); co.rotation_euler=(math.pi/2,0,math.pi); S.render.filepath=f'{out}/pano_{n}_{g}.exr'; bpy.ops.render.render(write_still=True); i=bpy.data.images.load(S.render.filepath); q=np.empty(512*256*4,np.float32); i.pixels.foreach_get(q); np.save(f'{out}/pano_{n}_{g}.npy',q.reshape(256,512,4)[:,:,:3]); print('pano',n,g,flush=True)
     print('TAMAM',g)
+PROB=dict(tunel=((0,.7,1.),(1,1.4,2.),(1,2,12)),oda=((-3.6,.5,24.9),(1.8,1.2,1.7),(5,3,5)),salon=((-8.4,.3,34.4),(2.8,2.5,2.5),(7,5,13)))
+def prob(src,out,th):
+    """yaratik ve eller icin ortam isigi: kucuk kuplerin alti yuzu"""
+    bpy.ops.wm.open_mainfile(filepath=src); S=bpy.context.scene; C=S.collection; S.render.engine='CYCLES'; c=S.cycles; c.samples=128; c.max_bounces=4; c.diffuse_bounces=3; c.sample_clamp_indirect=6; S.render.threads_mode='FIXED'; S.render.threads=th
+    w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1); V=[];F=[]; D=np.array([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],float)
+    for z in('tunel','oda','salon'):
+        a,d,n=PROB[z]
+        for k in range(n[2]):
+            for j in range(n[1]):
+                for i in range(n[0]):
+                    p=np.array(a)+np.array(d)*(i,j,k)
+                    for e in D:
+                        e=np.array([-e[0],-e[2],e[1]]); q=np.array([-p[0],-p[2],p[1]]); u=np.roll(e,1); v=np.cross(e,u); b=len(V); V+=[q+.015*(e+x*u+y*v) for x,y in((-1,-1),(1,-1),(1,1),(-1,1))]; F.append((b,b+1,b+2,b+3))
+    me=bpy.data.meshes.new('prob'); me.from_pydata([tuple(v) for v in V],[],F); o=bpy.data.objects.new('prob',me); C.objects.link(o); m=bpy.data.materials.new('prob'); m.use_nodes=True; me.materials.append(m); a=me.color_attributes.new('I','FLOAT_COLOR','CORNER'); me.color_attributes.active_color=a; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
+    b=S.render.bake; b.use_pass_direct=b.use_pass_indirect=True; b.use_pass_color=False; b.target='VERTEX_COLORS'
+    for g in('sabit','ana','acil'): ac(g); bpy.ops.object.bake(type='DIFFUSE',target='VERTEX_COLORS'); q=np.empty(len(a.data)*4,np.float32); me.color_attributes['I'].data.foreach_get('color',q); q=q.reshape(-1,4,4)[:,:,:3].mean(1).reshape(-1,6,3); np.save(f'{out}/prob_{g}.npy',q); print('prob',g,q.shape,q.mean(),q.max(),flush=True)
 if __name__=='__main__':
     if sys.argv[1]=='hazirla': hazirla(*sys.argv[2:4])
+    elif sys.argv[1]=='prob': prob(sys.argv[2],sys.argv[3],int(sys.argv[4]))
     else: pisir(*sys.argv[2:5],int(sys.argv[5]))
