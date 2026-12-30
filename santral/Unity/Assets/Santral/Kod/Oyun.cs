@@ -103,7 +103,7 @@ namespace Santral
                 case "sudan": p.Buhar(y + Vector3.up * .1f, Vector3.up * .55f); d.Halka(y, 2.6f); d.Halka(y + Vector3.right * .5f, 1.8f); p.Sicra(y, 1.9f, 60); break;
                 case "kabarcik": d.Halka(y, 1.4f); p.Sicra(y, .5f, 14); break;
                 case "damla": p.Sicra(new Vector3(y.x, 0, y.z), .3f, 2); break;
-                case "nefes": p.Nefes(y, n); break;
+                case "nefes": p.Nefes(y, n, Mathf.Clamp01(.85f * o.fenerGuc + .3f * o.gucSabit + (y.z > 33 ? .5f * o.AnaGuc + .4f * o.gucAcil : 0))); break;
                 case "varil": p.Patlama(y); patYer = y; patIsik = 1; atesSure = 9; for (int i = 0; i < 5; i++) d.Halka(y + new Vector3(UnityEngine.Random.Range(-2.5f, 2.5f), 0, UnityEngine.Random.Range(-2.5f, 2.5f)), 1.6f); break;
                 case "buhar": p.Buhar(y, n); break;
                 case "kapitoz": p.Duman(y, n * .5f + Vector3.down * .4f, 7, .5f, 1.8f, new Color(.05f, .046f, .04f, .2f)); p.Yagmur(y, .8f, 14); break;
