@@ -33,11 +33,13 @@ namespace Santral
         // ================================================================ kepenk
         void KepenkZorla()
         {
-            if (zorBek > 0) return; zorBek = .11f; cikisHedef = Mathf.Min(YETER + .01f, Mathf.Max(cikisHedef, cikisKapi) + .019f); kapiSarsHiz = R(-1.6f, 1.6f); sarsinti = Mathf.Max(sarsinti, .3f); salla = .6f; geriHiz += 2; if (rs.NextDouble() < .55) cal("gicir", kepenk.yer, .55f); cal(rs.NextDouble() < .5 ? "mermi_metal" : "adim_m", kepenk.yer, .35f); if (rs.NextDouble() < .3) efekt("kivilcim", new Vector3(rs.NextDouble() < .5 ? -1.2f : 1.2f, cikisKapi * KANAT, 65.9f), Vector3.back);
+            if (zorBek > 0) return; zorBek = .11f; cikisHedef = Mathf.Min(YETER + .01f, Mathf.Max(cikisHedef, cikisKapi) + .019f + Mathf.Min(4, kacDeneme) * .003f); kapiSarsHiz = R(-1.6f, 1.6f); sarsinti = Mathf.Max(sarsinti, .3f); salla = .6f; geriHiz += 2; if (rs.NextDouble() < .55) cal("gicir", kepenk.yer, .55f); cal(rs.NextDouble() < .5 ? "mermi_metal" : "adim_m", kepenk.yer, .35f); if (rs.NextDouble() < .3) efekt("kivilcim", new Vector3(rs.NextDouble() < .5 ? -1.2f : 1.2f, cikisKapi * KANAT, 65.9f), Vector3.back);
             if (rs.NextDouble() < .25) cal("inilti", Yok, .35f);
         }
         void CikisKapisi(float dt)
         {
+            // eğik gelen oyuncu kepenge dayanınca köşeye kaymasın
+            if ((KepenkBekler || EgilIste) && yer.z > 65.1f && Mathf.Abs(yer.x) > .55f && Mathf.Abs(yer.x) < 1.4f) yer.x = Mathf.MoveTowards(yer.x, Mathf.Sign(yer.x) * .55f, dt * 2.4f);
             zorBek -= dt; bool son = bolum == Bolum.Final || bolum == Bolum.Son; if (son) cikisHedef = .055f; else if (KepenkBekler) cikisHedef = Mathf.Max(SIKISIK, cikisHedef - dt * .010f);
             cikisKapi = Mathf.MoveTowards(cikisKapi, cikisHedef, dt * (son ? 2.2f : cikisHedef < cikisKapi ? .02f : cikisKapi < SIKISIK ? .1f : .35f)); if (!kepenkAcik && bolum == Bolum.Zafer && cikisKapi >= YETER - .001f) { kepenkAcik = true; cal("mekanizma", kepenk.yer, 1); cal("kapi_vur", kepenk.yer, .5f); sarsinti = Mathf.Max(sarsinti, .4f); }
             h.KutuYuk(cikisNo, cikisKapi * KANAT); kepenk.yer.y = Mathf.Clamp(cikisKapi * KANAT, .45f, 1.5f);
@@ -65,10 +67,20 @@ namespace Santral
             if (kacYavas > 0) { devKlip = "sersem"; devT = .25f; } else { devKlip = "surun"; devT = yuruT; } if (kacSon < 0) { kacSon = R(1.6f, 2.8f); cal(u < 6 ? "kap" : "dev_miril", devYer + Vector3.up, 1); } else kacSon -= dt;
             if (u < 1.55f && !alti) { devKlip = "kap"; devT = .8f; devYon = Mathf.Atan2(d.x, d.z); kacDeneme++; can = 0; cal("kap", Yok, 1); cal("vurus", Yok, 1); cal("vurgu", Yok, 1); sarsinti = 1; bulanik = .8f; yaraIz = 1; muzikNo = 0; Yavas(.6f); Gec(Bolum.Olu); }
         }
+        /// <summary>Düşüşün başladığı andan beri geçen süre; kaçışta yakalanınca önce yaratıkla yüz yüze kalınır.</summary>
+        public float DusT { get { return kacis >= 0 ? sure - 1.05f : sure; } }
+        void KacYakala(float dt)
+        {   // tutar ve kendine çevirir; yüzü tam karşında kükrer, sonra yere bırakır
+            Vector3 d = devYer - yer; d.y = 0; if (d.sqrMagnitude < .01f) d = Vector3.back; d.Normalize(); if (sure < 1.3f) { float hy = Mathf.Atan2(d.x, d.z), f = Mathf.Repeat(hy - yon + Mathf.PI, 2 * Mathf.PI) - Mathf.PI; yon += Mathf.Clamp(f, -dt * 13, dt * 13); egim = Mathf.MoveTowards(egim, .05f, dt * 4); } if (sure < 1.05f) goz = Mathf.MoveTowards(goz, 1.58f, dt * 4);
+            float u = Mathf.Lerp(2.1f, 1.72f, Mathf.Clamp01((sure - .3f) / .7f)); devVar = true; devYer = yer + d * u; devYer.y = yer.y; devYuk = 0; devYon = Mathf.Atan2(-d.x, -d.z); devKlip = "tut"; devT = sure < .3f ? .02f : (sure - .3f) * 1.7f + .3f; cekirdekHedef = 2.4f; if (sure > .3f && Bir("yk")) { cal("korku", Yok, 1); cal("dev_kukre", devYer + Vector3.up * 1.6f, 1); sarsinti = 1; bulanik = .8f; } if (sure > .3f && sure < 1.1f) { sarsinti = Mathf.Max(sarsinti, .6f); bulanik = Mathf.Max(bulanik, .3f); } if (sure > 1.05f && Bir("yd")) { cal("vurus", Yok, 1); sarsinti = 1; }
+        }
         void KacistanDevam()
         {
-            int n = kacDeneme; KacisSifirla(); kacDeneme = n; Gec(Bolum.Zafer); sure = 8.6f; foreach (var a in new[] { "zisik", "zkapi", "zsik" }) oldu.Add(a); cikisKapi = cikisHedef = SIKISIK; yer = new Vector3(0, 0, 55); for (int i = 0; i < 20 && !h.Gecilir(yer); i++) yer.x = (i % 2 == 0 ? 1 : -1) * (.6f + i * .3f); yer.y = h.Zemin(yer.x, yer.z); yon = Mathf.Atan2(-yer.x, 66 - yer.z); egim = 0; can = 70; yaraIz = 0; egik = false; goz = 1.62f; hizV = itme = Vector3.zero; devVar = false; devYer = new Vector3(0, 0, 47); fenerAcik = true; muzikNo = 0; acilHedef = 0; anaHedef = .5f; cekirdekHedef = 1; doldur = -1; sarjor = 8; yedek = Mathf.Max(yedek, 8); karart = 1; ortamKis = 1; bulanik = camSu = flas = yavasSure = 0; tutulma = -1; elektrik = 0; dev.evre = Evre.Bitti;
+            int n = kacDeneme; KacisSifirla(); oldu.Remove("yk"); oldu.Remove("yd"); kacDeneme = n; Gec(Bolum.Zafer); sure = 8.6f; foreach (var a in new[] { "zisik", "zkapi", "zsik" }) oldu.Add(a); cikisKapi = cikisHedef = SIKISIK; yer = new Vector3(0, 0, 55); for (int i = 0; i < 20 && !h.Gecilir(yer); i++) yer.x = (i % 2 == 0 ? 1 : -1) * (.6f + i * .3f); yer.y = h.Zemin(yer.x, yer.z); yon = Mathf.Atan2(-yer.x, 66 - yer.z); egim = 0; can = 70; yaraIz = 0; egik = false; goz = 1.62f; hizV = itme = Vector3.zero; devVar = false; devYer = new Vector3(0, 0, 47); fenerAcik = true; muzikNo = 0; acilHedef = 0; anaHedef = .5f; cekirdekHedef = 1; doldur = -1; sarjor = 8; yedek = Mathf.Max(yedek, 8); karart = 1; ortamKis = 1; bulanik = camSu = flas = yavasSure = 0; tutulma = -1; elektrik = 0; dev.evre = Evre.Bitti;
         }
+
+        /// <summary>Yalnız deneme için: doğrudan avludan başlar.</summary>
+        void DisaridanBasla() { KacistanDevam(); kacis = 4; kepenkAcik = true; cikisKapi = YETER; yer = new Vector3(0, 0, 67.2f); yon = 0; Gec(Bolum.Final); sonT = -1; }
 
         // ================================================================ dışarısı
         void CikisVur(float g) { kapiSarsHiz = 3.6f * g; cal("kapi_vur", new Vector3(0, 1.3f, 66.1f), g); sarsinti = Mathf.Max(sarsinti, .55f * g); korkuEk = .4f * g; kapiKor = 1; efekt("kapitoz", new Vector3(0, 2.2f, 66.5f), Vector3.forward); }

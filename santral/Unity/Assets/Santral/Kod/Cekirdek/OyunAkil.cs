@@ -167,7 +167,7 @@ namespace Santral
                 if (e.alindi) continue; if (e.tur == Tur.Pano && !sigortaVar) continue; if (e.tur == Tur.Ilk && can >= 100) continue; if (e.tur == Tur.Salter && (!Dovuste || e.bekle > 0)) continue; Vector3 d = e.yer - o; Vector3 y = d; y.y = 0; float menzil = e.tur == Tur.Salter || e.tur == Tur.Pano ? 2.2f : 1.9f; if (y.magnitude > menzil) continue;
                 float a = Vector3.Dot(d.normalized, bak); float puan = a + (1 - y.magnitude / menzil) * .25f; if (y.magnitude < .8f) puan = Mathf.Max(puan, .6f); if (puan > en) { en = puan; hedef = e; }
             }
-            if (KepenkBekler) { Vector3 y = kepenk.yer - o; y.y = 0; if (y.magnitude < 1.7f && Vector3.Dot(y.normalized, new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon))) > .25f) hedef = kepenk; }
+            if (KepenkBekler) { kepenk.yer.x = Mathf.Clamp(yer.x, -1.1f, 1.1f); Vector3 y = kepenk.yer - o; y.y = 0; if (y.magnitude < 1.7f && Vector3.Dot(y.normalized, new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon))) > .25f) hedef = kepenk; }
             if (!g.kullan || hedef == null) return; var s = hedef; hedef = null; switch (s.tur)
             {
                 case Tur.Tabanca: s.alindi = true; silahVar = true; sarjor = 8; yedek += 8; cal("mekanizma", Yok, .8f); atesBekle = .8f; break;
@@ -199,7 +199,7 @@ namespace Santral
                 case Bolum.Uyanis: Uyanis(dt); break;
                 case Bolum.Dovus: karart = Mathf.MoveTowards(karart, 0, dt * .8f); MermiKalmadi(dt); break;
                 case Bolum.Olu:
-                    goz = Mathf.MoveTowards(goz, .28f, dt * 1.5f); karart = Mathf.MoveTowards(karart, sure > 1.1f ? 1 : 0, dt * .8f); if (sure > 3.4f) { if (kacis >= 0) KacistanDevam(); else KapidanDevam(); } break;
+                    if (kacis >= 0) KacYakala(dt); if (DusT > 0) goz = Mathf.MoveTowards(goz, .28f, dt * 1.5f); karart = Mathf.MoveTowards(karart, DusT > (kacis >= 0 ? .35f : 1.1f) ? 1 : 0, dt * (kacis >= 0 ? 1.6f : .8f)); if (sure > 3.4f) { if (kacis >= 0) KacistanDevam(); else KapidanDevam(); } break;
                 case Bolum.Zafer:
                     if (sure > 3.2f && Bir("zisik")) { acilHedef = 0; anaHedef = .5f; cal("guc_gel", new Vector3(0, 5, 50), .9f); } if (sure > 6.5f && Bir("zkapi")) { cikisHedef = SIKISIK; cal("kepenk_ac", new Vector3(0, 1.4f, 65.9f), 1); } if (cikisKapi >= SIKISIK - .001f && Bir("zsik")) { cal("gicir", new Vector3(0, .8f, 65.9f), 1); cal("kapi_vur", new Vector3(0, .8f, 65.9f), .7f); efekt("kivilcim", new Vector3(1.1f, .8f, 65.8f), Vector3.back); kapiSarsHiz = 2; sarsinti = Mathf.Max(sarsinti, .3f); titreme = .6f; } if (sure > 14 && Bir("zg")) cal("gicir", new Vector3(-7, 6, 44), .8f); karart = Mathf.MoveTowards(karart, 0, dt * .8f);
                     if (kacis >= 0) Kacis(dt); else if (sure > 9.5f && cikisKapi >= SIKISIK - .001f && (yer.z > 57 || sure > 40)) { kacis = 0; kacSon = -1; } if (yer.z > 66.55f) { Gec(Bolum.Final); sonT = -1; muzikNo = 0; devVar = false; } break;
@@ -269,9 +269,9 @@ namespace Santral
         public string dene;
         void Dene()
         {
-            silahVar = true; sarjor = 8; yedek = 24; foreach (var a in new[] { "t1", "oda", "carpma" }) oldu.Add(a); foreach (var e in esyalar) if (e.tur == Tur.Tabanca || e.tur == Tur.Sigorta || ((dene == "salon" || dene == "yara" || dene == "final") && e.tur == Tur.Pano)) e.alindi = true;
+            silahVar = true; sarjor = 8; yedek = 24; foreach (var a in new[] { "t1", "oda", "carpma" }) oldu.Add(a); foreach (var e in esyalar) if (e.tur == Tur.Tabanca || e.tur == Tur.Sigorta || ((dene == "salon" || dene == "yara" || dene == "final" || dene == "disari") && e.tur == Tur.Pano)) e.alindi = true;
             if (dene == "oda") { sigortaVar = true; pencere = 60; yer = nokta["sigorta_kutu"] + new Vector3(-1f, 0, .1f); yer.y = 0; yon = Mathf.PI / 2; }
-            else if ((dene == "salon" || dene == "yara")) KapidanDevam(); else if (dene == "final") { acilHedef = 0; anaHedef = gucAna = .5f; DevKur(); KacistanDevam(); }
+            else if ((dene == "salon" || dene == "yara")) KapidanDevam(); else if (dene == "final" || dene == "disari") { acilHedef = 0; anaHedef = gucAna = .5f; DevKur(); if (dene == "final") KacistanDevam(); else DisaridanBasla(); }
         }
         void KapidanDevam()
         {
