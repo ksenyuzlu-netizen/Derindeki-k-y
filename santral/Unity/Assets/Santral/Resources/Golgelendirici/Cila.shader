@@ -49,7 +49,7 @@ Shader "Santral/Cila"
                 float leke = tex2D(_SGurultu, i.uv * float2(1.6, 0.9) + 0.21).g; c += tex2D(_Parlak, uv).rgb * (_Cila.x * (0.7 + 1.5 * saturate(leke * 2.4 - 1.1))); c *= _Cila.y; float l = dot(c, float3(0.21, 0.72, 0.07)); c = lerp(l.xxx, c, _Ton.w * (1 - _Cila3.y * 0.22)) * _Ton.rgb; c = Aces(c * 0.8);
                 float y = dot(c, float3(0.21, 0.72, 0.07)); c *= lerp(float3(0.80, 1.01, 1.10), float3(1.05, 1.0, 0.93), smoothstep(0.02, 0.42, y)); c = max(0, c - 0.0025) * 1.0025; c *= 1.0 + damla * 0.7;   // golgeler soguk, isiklar sicak
                 float kose = saturate(1 - r2 * _Cila.w * (1 + _Cila3.y * 0.6)); c *= kose * kose * 0.35 + kose * 0.65; float g1 = tex2D(_SGurultu, i.uv * float2(1.7, 1.0) * 1.3).r; float kenar = saturate(r2 * 3.4 - 0.55 + (g1 - 0.5) * 0.7) * _Cila2.x; c = lerp(c, float3(0.085, 0.006, 0.004) * (0.6 + g1), saturate(kenar));
-                float gr = tex2D(_SGurultu, i.uv * float2(7.1, 4.0) + _Cila2.zw).a - 0.5; c += gr * _Cila2.y * (1 - y * 0.6); c = lerp(c, float3(0.93, 0.96, 1.0), saturate(_Cila3.w)); return float4(saturate(c), 1);
+                float gr = tex2D(_SGurultu, i.uv * float2(7.1, 4.0) + _Cila2.zw).a - 0.5; c += gr * _Cila2.y * (1 - y * 0.6); c = lerp(c, float3(0.93, 0.96, 1.0), saturate(_Cila3.w)); return float4(pow(saturate(c), 1.55), 1);   // ekran egrisi: golgeler derin kalsin
             }
             ENDCG }
         Pass { CGPROGRAM   // 4: yansima panosunu karistir (sabit, ana, acil)
