@@ -1,0 +1,38 @@
+# Santral'i yayimlar: santral/yayin.json icindeki Unity paylasim kimliginden derlemeyi alir, gh-pages/santral klasorune koyar.
+# Gizli anahtar kullanmaz. Derindeki Koy dosyalarina dokunmaz.
+name: Santral yayin
+on:
+  push:
+    branches: [claude/kind-knuth-2xy6pf]
+    paths: [santral/yayin.json]
+permissions:
+  contents: write
+concurrency: santral-yayin
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kaynak, sparse-checkout: santral/yayin.json, sparse-checkout-cone-mode: false }
+      - uses: actions/checkout@v4
+        with: { path: site, ref: gh-pages, fetch-depth: 1 }
+      - name: Derlemeyi al
+        run: |
+          set -euo pipefail
+          kimlik=$(jq -r .paylasim kaynak/santral/yayin.json); [[ "$kimlik" =~ ^[A-Za-z0-9_-]+$ ]]
+          curl -fsS --retry 3 -o bilgi.json "https://build-automation.services.api.unity.com/v2/shares/$kimlik"
+          test "$(jq -r .build bilgi.json)" = "$(jq -r .derleme kaynak/santral/yayin.json)"
+          adres=$(jq -r '[.links.artifacts[]? | select(.primary) | .files[0].href][0] // .links.download_primary.href' bilgi.json)
+          echo "::add-mask::$adres"
+          curl -fsSL --retry 3 -o oyun.zip "$adres" 2>/dev/null || { echo "indirilemedi"; exit 1; }
+          rm bilgi.json; ls -l oyun.zip; mkdir oyun; unzip -q oyun.zip -d oyun; find oyun -type f -printf '%s %P\n'
+      - name: Yayina koy
+        run: |
+          set -euo pipefail
+          kok=$(dirname "$(find oyun -name index.html | head -1)"); test -d "$kok/Build"
+          test -z "$(find "$kok" -type f -size +99M)"
+          rm -rf site/santral; cp -r "$kok" site/santral; cp kaynak/santral/yayin.json site/santral/surum.json
+          cd site; test -z "$(git status --porcelain -- . ':!santral')"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add santral; git commit -qm "Santral derleme $(jq -r .derleme santral/surum.json)"; git push -q origin gh-pages
