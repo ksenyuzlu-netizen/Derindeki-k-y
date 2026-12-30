@@ -72,7 +72,7 @@ float3 Aydinlat(Yuz s, float3 pisik, float3 wp)
 {
     float3 V = normalize(_WorldSpaceCameraPos - wp); float3 dif = 0, spc = 0; float puruz = max(s.puruz, 0.045);
     float3 l = _SFener.xyz - wp; float u2 = dot(l, l); float3 L = l * rsqrt(max(u2, 1e-4)); float c = dot(-L, _SFenerYon.xyz);
-    if (c > _SFenerYon.w && _SFenerRenk.r + _SFenerRenk.g > 0.001) { float son = saturate(1.0 - u2 * u2 * _SFener.w * _SFener.w); float g = FenerGolge(wp, saturate(dot(s.n, L))); Isik(L, V, s.n, _SFenerRenk.rgb * (FenerSekil(c) * son * son / (u2 * 0.45 + 5.5) * g), puruz, dif, spc); }
+    if (c > _SFenerYon.w && _SFenerRenk.r + _SFenerRenk.g > 0.001) { float son = saturate(1.0 - u2 * u2 * _SFener.w * _SFener.w); float g = FenerGolge(wp, saturate(dot(s.n, L))); Isik(L, V, s.n, _SFenerRenk.rgb * (FenerSekil(c) * son * son / (u2 * 0.45 + 5.5 + 9.0 / (u2 + 0.8)) * g), puruz, dif, spc); }
     for (int i = 0; i < 4; i++) { float3 q = _SNokta[i].xyz - wp; float d2 = dot(q, q); float w = saturate(1.0 - d2 * _SNokta[i].w); if (w > 0.0) Isik(q * rsqrt(max(d2, 1e-4)), V, s.n, _SNoktaRenk[i].rgb * (w * w / (d2 + 0.25)), puruz, dif, spc); }
     float3 f0 = lerp(0.04, s.renk, s.metal); float nv = saturate(dot(s.n, V)); float3 dr = s.renk * (1 - s.metal);
     float fr = pow(1 - nv, 5) * (1 - puruz) * (1 - puruz) + 0.0; float3 R = reflect(-V, s.n); float olcu = dot(pisik, float3(0.33, 0.4, 0.27)); float kaba = saturate(puruz * 1.5 - 0.15);
