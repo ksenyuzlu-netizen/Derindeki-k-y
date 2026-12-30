@@ -140,7 +140,7 @@ boru([(1.44,.32,.3),(1.44,.32,15),(1.44,1.4,15.2),(1.44,1.4,24.2)],.10,PAS,Z,12)
 for i in range(5): kablo((1.36-.03*i,2.45+.04*i,.4),(1.36-.03*i,2.45+.04*i,8+i),.12,Z); kablo((1.36-.03*i,2.45+.04*i,8+i),(1.3,2.5,16+i*.7),.16+.06*i,Z); kablo((1.3,2.5,16+i*.7),(1.2,2.5,24.2),.1,Z)
 for j,z in enumerate((4.9,11.9,18.9)):
     esya('caged_hanging_light',0,2.42,z,90,.62,Z,ucgen=2600); yuzey([(-.05,2.415,z-.3),(-.05,2.415,z+.3),(.05,2.415,z+.3),(.05,2.415,z-.3)][::-1],LS if j!=1 else SIYAH,Z)['mimari']=0
-    if j!=1: lamba('sabit',0,2.36,z,46,SOGUK,aci=160,r=.2)
+    if j!=1: lamba('sabit',0,2.36,z,46,SOGUK,aci=160,r=.2); lamba('sabit',0,2.2,z,11,SOGUK,tip='POINT',r=.15); ISIK.pop()   # yan isik: kemerin otesi birden kararmasin
 esya('barrel_03',-1.22,0,8.6,30,.95,Z,carp=True); esya('Barrel_01',-1.18,0,9.35,100,.95,Z,ucgen=2000,carp=True); esya('ladder_sectioned_01',1.35,0,20.4,-90,1,Z,ucgen=3500,pitch=8)
 for i in range(26): 
     x=rng.choice([-1,1])*rng.uniform(.9,1.55); s=rng.uniform(.03,.10); z=rng.uniform(1,23.5); tas(x,s*.3,z,s*.8,Z)
