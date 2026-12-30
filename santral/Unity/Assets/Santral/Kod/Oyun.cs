@@ -24,7 +24,7 @@ namespace Santral
 
         void Kur()
         {
-            o = new OyunAkil(d.harita, d.nokta, d.noktaYon, Environment.TickCount & 0xffff); o.cal = (a, q, s) => { if (ses != null) ses.Cal(a, q, s); }; o.efekt = Efekt; p.damla = q => { if (UnityEngine.Random.value < .3f) d.Halka(q, .25f); };
+            o = new OyunAkil(d.harita, d.nokta, d.noktaYon, Environment.TickCount & 0xffff); { string ad = Application.absoluteURL ?? ""; o.dene = ad.EndsWith("#oda") ? "oda" : ad.EndsWith("#salon") ? "salon" : null; } o.cal = (a, q, s) => { if (ses != null) ses.Cal(a, q, s); }; o.efekt = Efekt; p.damla = q => { if (UnityEngine.Random.value < .3f) d.Halka(q, .25f); };
             Material E(string dk, Vector4 r, Vector4 a) => d.Mal("Canli", dk, r, a); var bir = Vector4.one; var doku = new Vector4(1, 1, 1, 0);
             var me = E("el", bir, new Vector4(1, 0, 1, 0)); var mt = E("tabanca", bir, doku); var mf = E("fener", bir, doku); fenerCam = E("", new Vector4(.1f, .1f, .1f, 1), new Vector4(.2f, 0, 0, 0)); elMal = new[] { me, mt, mf, fenerCam }; foreach (var m in elMal) m.SetFloat("_El", EL);
             salKam = new GameObject("Eller").transform; salKam.SetParent(d.kok, false); elSag = El("el_sag", new[] { me }, salKam); El("tabanca", new[] { mt }, elSag); surgu = El("surgu", new[] { mt }, elSag); elSol = El("el_sol", new[] { me }, salKam); El("fener", new[] { mf, fenerCam }, elSol);

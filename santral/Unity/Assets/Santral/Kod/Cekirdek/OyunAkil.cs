@@ -188,7 +188,7 @@ namespace Santral
         {
             switch (bolum)
             {
-                case Bolum.Baslik: karart = Mathf.MoveTowards(karart, .0f, dt * .5f); yer = nokta["baslangic"] + new Vector3(.35f, 0, .8f); BaslikSiluet(); yon = -.16f + Mathf.Sin(zaman * .21f) * .05f; egim = -.02f + Mathf.Sin(zaman * .33f) * .012f; fenerAcik = false; if (g.dokun && sure > .4f) { Sifirla(); Gec(Bolum.Kesif); cal("kepenk_kapan", yer + new Vector3(0, 1.4f, -1.6f), 1); } break;
+                case Bolum.Baslik: karart = Mathf.MoveTowards(karart, .0f, dt * .5f); yer = nokta["baslangic"] + new Vector3(.35f, 0, .8f); BaslikSiluet(); yon = -.16f + Mathf.Sin(zaman * .21f) * .05f; egim = -.02f + Mathf.Sin(zaman * .33f) * .012f; fenerAcik = false; if (g.dokun && sure > .4f) { Sifirla(); Gec(Bolum.Kesif); cal("kepenk_kapan", yer + new Vector3(0, 1.4f, -1.6f), 1); if (dene != null) Dene(); } break;
                 case Bolum.Kesif:
                     karart = Mathf.MoveTowards(karart, 0, dt * (sure < 1.2f ? 0 : .45f)); if (sure > 2.4f && Bir("carpma")) sarsinti = .8f; if (yer.z > 7 && Bir("g1")) cal("gicir", new Vector3(0, 2, 34), .8f); if (yer.z > 11.5f && Bir("t1")) { siluet = 0; cal("patla", new Vector3(0, 2.3f, 18.9f), .6f); efekt("kivilcim", new Vector3(0, 2.3f, 18.9f), Vector3.down); } if (siluet >= 0) Siluet(dt); if (silahVar && Bir("oda")) odaT = 0; if (odaT >= 0) Oda(dt); if (yer.z > 17 && Bir("g2")) cal("dev_miril", new Vector3(1.5f, 2, 40), .9f); if (yer.z > 25.2f && Bir("g3")) cal("dev_adim", new Vector3(4, 0, 46), .7f); if (silahVar && Bir("g4")) cal("tas", new Vector3(-6, 3, 40), .8f);
                     if (pencere >= 0) Pencere(dt); if (arka >= 0) Arkada(dt); else if (anaHedef > 0 && tekrar > 0 && !devVar && pencere > 2) { if (yer.z > 25 && yer.z < 31 && Bir("arka")) { arka = 0; arkaBak = 0; arkaGit = -1; } tekrar -= dt; if (tekrar <= 0) { cal("guc_gel", new Vector3(0, 4, 40), 1); } }
@@ -253,6 +253,14 @@ namespace Santral
         }
         bool tekrarOyun;
         void DevKur() { dev = new DevAkil(h, rs.Next(1, 9999)); dev.olay = DevOlay; dev.oyuncuyaVur = Vur; }
+        /// <summary>Yalnız deneme için: adresin sonunda #oda ya da #salon varsa oyun oradan başlar.</summary>
+        public string dene;
+        void Dene()
+        {
+            silahVar = true; sarjor = 8; yedek = 24; foreach (var a in new[] { "t1", "oda", "carpma" }) oldu.Add(a); foreach (var e in esyalar) if (e.tur == Tur.Tabanca || e.tur == Tur.Sigorta || (dene == "salon" && e.tur == Tur.Pano)) e.alindi = true;
+            if (dene == "oda") { sigortaVar = true; pencere = 60; yer = nokta["sigorta_kutu"] + new Vector3(-1f, 0, .1f); yer.y = 0; yon = Mathf.PI / 2; }
+            else if (dene == "salon") KapidanDevam();
+        }
         void KapidanDevam()
         {
             tekrarOyun = true; yer = nokta["salon_girisi"] + new Vector3(0, 0, .6f); yon = 0; egim = 0; can = 100; yaraIz = 0; egik = false; goz = 1.62f; dev = null; devVar = false; elektrik = 0; sarjor = 8; yedek = Mathf.Max(yedek, 24); tutulma = -1; yavasSure = 0; bulanik = camSu = flas = 0; VarilKur(); doldur = -1; hizV = itme = Vector3.zero; fenerAcik = true; foreach (var e in esyalar) { if (e.tur == Tur.Salter) { e.bekle = 0; e.kol = 0; } if (e.yer.z > 34 && e.tur != Tur.Salter) e.alindi = false; }
