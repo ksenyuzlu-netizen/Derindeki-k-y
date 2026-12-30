@@ -128,7 +128,7 @@ Kayıtlar kesildi, katmanlandı ve yeniden işlendi; oyuna ham hâliyle girmedi.
 
 ## Bu projede yapılanlar
 
-Yaratığın hareketleri, el feneri, türbinlerin şekli, mekân, ışık haritaları, gölgelendiriciler, müzik, sentez sesler, simgeler ve başlık yazısı bu projede kodla üretildi. Yazı tipi kullanılmadı.
+Son sahnedeki avlu, gece göğü, yağmur ve gök gürültüsü sesleri (`atolye/disari.py`), yaratığın hareketleri, el feneri, türbinlerin şekli, mekân, ışık haritaları, gölgelendiriciler, müzik, sentez sesler, simgeler ve başlık yazısı bu projede kodla üretildi. Yazı tipi kullanılmadı.
 
 ## Yaratık, eldivenler ve türbin boyasında kullanılan açık modeller
 

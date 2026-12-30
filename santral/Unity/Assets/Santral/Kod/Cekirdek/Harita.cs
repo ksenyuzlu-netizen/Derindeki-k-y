@@ -30,6 +30,10 @@ namespace Santral
         public int KutuEkle(Vector3 a, Vector3 b) { kutular.Add(new Kutu { a = a, b = b }); return kutular.Count - 1; }
         public void KutuAc(int i, bool acik) { var k = kutular[i]; k.acik = acik; kutular[i] = k; }
 
+        /// <summary>Yukarı açılan kapı: kutunun altı yükselir.</summary>
+        public void KutuYuk(int i, float alt) { var k = kutular[i]; k.a.y = alt; kutular[i] = k; }
+        public void Kaldir(Vector3 a) { for (int i = 0; i < kutular.Count; i++) if ((kutular[i].a - a).sqrMagnitude < .01f) KutuAc(i, true); }
+
         float HavuzIci(float x, float z) { return Mathf.Min(hx - Mathf.Abs(x), Mathf.Min(z - hz0, hz1 - z)); }
         public float Zemin(float x, float z)
         {

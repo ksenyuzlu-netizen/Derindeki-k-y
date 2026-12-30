@@ -44,8 +44,8 @@ namespace Santral
                 var v = veri.malzeme[i]; var m = Mal(v.tur, v.doku, new Vector4(v.renk[0], v.renk[1], v.renk[2], 1), new Vector4(v.ayar[0], v.ayar[1], v.ayar[2], v.ayar[3])); if (v.tur == "Mimari") { m.SetTexture("_IsikS", ls); m.SetTexture("_IsikA", la); m.SetTexture("_IsikC", lc); int sy = Array.IndexOf(SoyAd, v.ad); if (sy >= 0) { m.SetTexture("_Alt", Doku(SoyAlt[sy])); m.SetVector("_Soy", SoyAyar[sy]); } }
                 if (v.isima[3] > 0) m.SetVector("_Isima", new Vector4(v.isima[0], v.isima[1], v.isima[2], v.isima[3])); m.name = v.ad; mats[i] = m;
             }
-            malzemeler = mats; foreach (var v in veri.model) { var mt = new Material[v.malzeme.Length]; for (int i = 0; i < mt.Length; i++) mt[i] = mats[v.malzeme[i]]; var ns = Nesne(v.dosya, Okuyucu.Model("Model/" + v.dosya, true), mt, kok, v.dosya.StartsWith("salon") ? KatAyna : 0); if (v.dosya == "salon_e_cikis") cikisPanjur = ns.transform; if (v.dosya.StartsWith("tunel")) tunel.Add(ns); }
-            prob = Okuyucu.Bayt("Model/prob"); cila = new Material(Sh("Cila")); golgeSh = Sh("Golge"); pano = new Texture2D[7]; string[] pa = { "pano_salon_sabit", "pano_salon_ana", "pano_salon_acil", "pano_tunel_sabit", "pano_oda_sabit" }; for (int i = 0; i < 5; i++) { pano[i] = Doku(pa[i]); pano[i].wrapModeU = TextureWrapMode.Repeat; pano[i].wrapModeV = TextureWrapMode.Clamp; }
+            malzemeler = mats; foreach (var v in veri.model) { var mt = new Material[v.malzeme.Length]; for (int i = 0; i < mt.Length; i++) mt[i] = mats[v.malzeme[i]]; var ns = Nesne(v.dosya, Okuyucu.Model("Model/" + v.dosya, true), mt, kok, v.dosya.StartsWith("salon") ? KatAyna : 0); if (v.dosya == "salon_e_cikis") cikisPanjur = ns.transform; if (v.dosya.StartsWith("tunel")) tunel.Add(ns); else if (v.dosya.StartsWith("salon") && v.dosya != "salon_e_cikis") salonN.Add(ns); }
+            prob = Okuyucu.Bayt("Model/prob"); cila = new Material(Sh("Cila")); golgeSh = Sh("Golge"); pano = new Texture2D[7]; string[] pa = { "pano_salon_sabit", "pano_salon_ana", "pano_salon_acil", "pano_tunel_sabit", "pano_oda_sabit" }; pano[5] = Doku("pano_gok"); for (int i = 0; i < 5; i++) { pano[i] = Doku(pa[i]); pano[i].wrapModeU = TextureWrapMode.Repeat; pano[i].wrapModeV = TextureWrapMode.Clamp; }
             panoRT = new RenderTexture(512, 256, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear) { useMipMap = true, autoGenerateMips = true, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Repeat, name = "pano" }; panoRT.Create(); Shader.SetGlobalTexture("_SPano", panoRT);
             var iz = Doku("izler"); iz.wrapMode = TextureWrapMode.Clamp; izMal = new Material(Sh("Cikartma")); izMal.SetTexture("_MainTex", iz); Nesne("Izler", Okuyucu.Model("Model/izler", true), new[] { izMal }, kok, KatEfekt);
             GolgeKur(guclu ? 1536 : 768); SuKur(guclu); HuzmeKur();
@@ -75,7 +75,7 @@ namespace Santral
             huzmeAna = new Material(Sh("Huzme")); huzmeSabit = new Material(Sh("Huzme")); for (int i = 0; i + 7 < veri.lamba.Length; i += 8)
             {
                 int gr = (int)veri.lamba[i]; if (gr == 2) continue; var p = new Vector3(veri.lamba[i + 1], veri.lamba[i + 2], veri.lamba[i + 3]); bool cati = p.y > 9; float boy = cati ? 11f : p.y - .2f, r0 = cati ? .7f : p.y > 5 ? .28f : .12f, r1 = cati ? 2.6f : p.y > 5 ? 3.4f : 1.5f;
-                var r = Nesne("huzme", Koni(r0, r1, boy, 28), new[] { gr == 1 ? huzmeAna : huzmeSabit }, kok, KatEfekt); r.transform.position = p;
+                var r = Nesne("huzme", Koni(r0, r1, boy, 28), new[] { gr == 1 ? huzmeAna : huzmeSabit }, kok, KatEfekt); r.transform.position = p; huzmeler.Add(r.GetComponent<Renderer>());
             }
         }
         static Mesh Koni(float r0, float r1, float boy, int n)
@@ -87,10 +87,13 @@ namespace Santral
         public void Halka(Vector3 p, float guc) { if (!harita.Suda(p)) return; halka[halkaNo] = new Vector4(p.x, p.z, zaman, guc); halkaNo = (halkaNo + 1) % 8; }
         public float zaman;
 
+        // ---- dışarısı
+        public float disari, simsek; public Vector3 simsekYon = new Vector3(.3f, .6f, .75f); readonly List<GameObject> salonN = new List<GameObject>(); bool salonAcik = true; static readonly float[] GOK = { .7f, .45f, 1, .22f, .95f, .35f };
+        public void SalonAc(bool a) { if (a == salonAcik) return; salonAcik = a; foreach (var g in salonN) g.SetActive(a); suT.gameObject.SetActive(a); foreach (var r in huzmeler) r.gameObject.SetActive(a); }
         /// <summary>Bir noktadaki pişmiş ortam ışığı, altı yöne.</summary>
         public void Ortam(Vector3 p, Vector4[] c)
         {
-            for (int i = 0; i < 6; i++) c[i] = Vector4.zero; ProbVeri v = veri.prob[p.z < 24.15f ? 0 : p.z < 33.3f ? 1 : 2]; float kare = veri.probOlcek; float[] f = new float[3]; int[] a = new int[3];
+            if (p.z > 66.3f) { for (int i = 0; i < 6; i++) c[i] = new Vector4(.0125f, .0165f, .0215f, 0) * GOK[i] + new Vector4(.16f, .19f, .23f, 0) * (simsek * GOK[i]); return; } for (int i = 0; i < 6; i++) c[i] = Vector4.zero; ProbVeri v = veri.prob[p.z < 24.15f ? 0 : p.z < 33.3f ? 1 : 2]; float kare = veri.probOlcek; float[] f = new float[3]; int[] a = new int[3];
             for (int i = 0; i < 3; i++) { float q = v.adet[i] < 2 ? 0 : Mathf.Clamp((p[i] - v.bas[i]) / v.adim[i], 0, v.adet[i] - 1.001f); a[i] = (int)q; f[i] = q - a[i]; }
             for (int k = 0; k < 8; k++)
             {
@@ -102,15 +105,15 @@ namespace Santral
         public void Ciz(Camera kam, float dt, Vector3 fenerYer, Vector3 fenerYon, Vector3 fenerUst, float fenerGuc, Bounds dev, bool devVar)
         {
             zaman += dt; Shader.SetGlobalFloat("_SZaman", zaman); Shader.SetGlobalVector(sGuc, new Vector4(gucSabit, gucAna, gucAcil, 0) * veri.isikOlcek); Shader.SetGlobalVector("_SGucHam", new Vector4(gucSabit, gucAna, gucAcil, 0)); Shader.SetGlobalVectorArray("_SNokta", isikYer); Shader.SetGlobalVectorArray("_SNoktaRenk", isikRenk); Shader.SetGlobalVectorArray("_SHalka", halka); Shader.SetGlobalFloat("_SCarpik", carpik);
-            var ek = new Vector4(kam.pixelWidth, kam.pixelHeight, huzmeli ? 5 : 0, kare++ & 7); Shader.SetGlobalVector("_SEkran", ek); Shader.SetGlobalVector("_SDevYer", devAyak); Shader.SetGlobalVector("_SCekYer", cekirdekYer); Vector3 k = kam.transform.position; Color sc = sis * (.35f + gucAna * .9f) + new Color(.010f, .0012f, .0006f) * gucAcil; Shader.SetGlobalVector("_SSis", new Vector4(sc.r, sc.g, sc.b, sisYogun)); huzmeAna.SetVector("_Renk", new Vector4(1, .74f, .44f) * (.055f * gucAna)); huzmeSabit.SetVector("_Renk", new Vector4(.6f, .8f, 1) * (.030f * gucSabit));
+            var ek = new Vector4(kam.pixelWidth, kam.pixelHeight, huzmeli ? 5 : 0, kare++ & 7); Shader.SetGlobalVector("_SEkran", ek); Shader.SetGlobalVector("_SDevYer", devAyak); Shader.SetGlobalVector("_SCekYer", cekirdekYer); Vector3 k = kam.transform.position; Color sc = sis * (.35f + gucAna * .9f) + new Color(.010f, .0012f, .0006f) * gucAcil; sc = Color.Lerp(sc, new Color(.0068f, .0092f, .0122f) + new Color(.050f, .058f, .072f) * simsek, disari); Shader.SetGlobalVector("_SSis", new Vector4(sc.r, sc.g, sc.b, Mathf.Lerp(sisYogun, .034f, disari))); huzmeAna.SetVector("_Renk", new Vector4(1, .74f, .44f) * (.055f * gucAna)); huzmeSabit.SetVector("_Renk", new Vector4(.6f, .8f, 1) * (.030f * gucSabit));
             // yansıma panosu: bulunduğun yere ve yanan ışıklara göre
-            int bolge = k.z < 24.15f ? 0 : k.z < 33.3f ? 1 : 2; var pg = new Vector4(gucSabit, bolge == 2 ? gucAna : 0, bolge == 2 ? gucAcil : 0, 0); if (bolge != sonBolge || (pg - sonPano).sqrMagnitude > .0004f)
+            int bolge = k.z < 24.15f ? 0 : k.z < 33.3f ? 1 : k.z < 66.35f ? 2 : 3; var pg = new Vector4(bolge == 3 ? 1 : gucSabit, bolge == 2 ? gucAna : 0, bolge == 2 ? gucAcil : 0, 0); if (bolge != sonBolge || (pg - sonPano).sqrMagnitude > .0004f)
             {
-                sonBolge = bolge; sonPano = pg; cila.SetTexture("_PA", pano[1]); cila.SetTexture("_PC", pano[2]); cila.SetVector("_PGuc", pg); Graphics.Blit(pano[bolge == 0 ? 3 : bolge == 1 ? 4 : 0], panoRT, cila, 4);
+                sonBolge = bolge; sonPano = pg; cila.SetTexture("_PA", pano[1]); cila.SetTexture("_PC", pano[2]); cila.SetVector("_PGuc", pg); Graphics.Blit(pano[bolge == 0 ? 3 : bolge == 1 ? 4 : bolge == 3 ? 5 : 0], panoRT, cila, 4);
                 if (bolge == 0) { merkez = new Vector3(0, 1.6f, 12); kA = new Vector3(-1.7f, 0, 0); kB = new Vector3(1.7f, 3.1f, 24); } else if (bolge == 1) { merkez = new Vector3(0, 1.7f, 29.2f); kA = new Vector3(-4.5f, 0, 24.3f); kB = new Vector3(4.5f, 3.5f, 33); } else { merkez = new Vector3(3.8f, 1.9f, 47.2f); kA = new Vector3(-10, -.2f, 33.6f); kB = new Vector3(10, 11, 65.6f); }
                 Shader.SetGlobalVector("_SPanoMerkez", merkez); Shader.SetGlobalVector("_SPanoKutuA", kA); Shader.SetGlobalVector("_SPanoKutuB", kB);
             }
-            Shader.SetGlobalVector("_SPanoAyar", new Vector4(veri.panoOlcek, 1, 0, 0));
+            Shader.SetGlobalVector("_SPanoAyar", bolge == 3 ? new Vector4(.5f * (1.35f + 5 * simsek), 0, 0, 0) : new Vector4(veri.panoOlcek, 1, 0, 0));
             // fener
             const float menzil = 26; float ic = Mathf.Cos(9f * Mathf.Deg2Rad), dis = Mathf.Cos(40f * Mathf.Deg2Rad); Shader.SetGlobalFloat("_SInce", ince ? 1 : 0); Shader.SetGlobalVector("_SSek", new Vector4(sekYer.x, sekYer.y, sekYer.z, 1f / 196)); Shader.SetGlobalVector("_SSekRenk", new Vector4(sekRenk.x, sekRenk.y, sekRenk.z, 0)); Shader.SetGlobalVector("_SFener", new Vector4(fenerYer.x, fenerYer.y, fenerYer.z, 1f / (menzil * menzil))); Shader.SetGlobalVector("_SFenerYon", new Vector4(fenerYon.x, fenerYon.y, fenerYon.z, dis)); Shader.SetGlobalVector("_SFenerRenk", new Vector4(1f * fenerGuc, .93f * fenerGuc, .80f * fenerGuc, ic));
             bool g = golgeAcik && fenerGuc > .01f; Shader.SetGlobalVector("_SGolgeAyar", new Vector4(g ? 1 : 0, 1f / menzil, 1.6f / golgeRT.width, 0)); if (g)

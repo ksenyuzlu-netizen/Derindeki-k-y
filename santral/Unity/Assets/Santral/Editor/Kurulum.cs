@@ -35,7 +35,7 @@ namespace Santral.EditorAraclari
         public int callbackOrder { get { return -100; } }
         public void OnPreprocessBuild(BuildReport r)
         {
-            Kurulum.Ayarla(); foreach (var y in new[] { "bolum", "Model/yaratik", "Model/hareket", "Model/prob", "Doku/yaratik_r", "Doku/isik_ana", "Doku/arayuz", "Ses/ates1", "Model/izler", "Model/varil", "Doku/izler", "Ses/kap1", "Golgelendirici/Canli", "Golgelendirici/Cila", "Golgelendirici/Cikartma" }) if (Resources.Load(y) == null) throw new BuildFailedException("Eksik kaynak: " + y);
+            Kurulum.Ayarla(); foreach (var y in new[] { "bolum", "Model/yaratik", "Model/hareket", "Model/prob", "Doku/yaratik_r", "Doku/isik_ana", "Doku/arayuz", "Ses/ates1", "Model/izler", "Model/varil", "Doku/izler", "Ses/kap1", "Golgelendirici/Canli", "Golgelendirici/Cila", "Golgelendirici/Cikartma", "Golgelendirici/Avlu", "Golgelendirici/Gok", "Golgelendirici/Yagmur", "Model/disari", "Doku/pano_gok", "Ses/gok1" }) if (Resources.Load(y) == null) throw new BuildFailedException("Eksik kaynak: " + y);
             foreach (var g in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Santral" })) { var s = AssetDatabase.LoadAssetAtPath<Shader>(AssetDatabase.GUIDToAssetPath(g)); if (s != null && ShaderUtil.ShaderHasError(s)) throw new BuildFailedException("Golgelendirici hatasi: " + s.name); }
             foreach (var g in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Santral/Resources/Doku" })) { var i = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as TextureImporter; if (i != null && i.sRGBTexture != Iceri.Srgb(i.assetPath)) i.SaveAndReimport(); }
         }

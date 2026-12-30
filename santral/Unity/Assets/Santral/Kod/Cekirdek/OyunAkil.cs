@@ -7,13 +7,13 @@ namespace Santral
     /// <summary>Bir karede oyuncunun istediği şeyler. bakX/bakY derece.</summary>
     public struct Girdi { public float x, y, bakX, bakY; public bool ates, egil, fener, sarjor, kullan, dokun; }
     public enum Bolum { Baslik, Kesif, Salon, Uyanis, Dovus, Zafer, Final, Son, Olu }
-    public enum Tur { Tabanca, Mermi, Ilk, Sigorta, Pano, Salter }
+    public enum Tur { Tabanca, Mermi, Ilk, Sigorta, Pano, Salter, Kepenk }
     public class Esya { public string ad; public Tur tur; public Vector3 yer; public float yon, bekle, kol; public bool alindi; }
     public class Varil { public Vector3 yer; public float yon; public bool patladi; public int no; }
     public struct ElDurus { public Vector3 yer, aci; public float surgu; }
 
     /// <summary>Oyunun bütün kuralları: oyuncu, silah, eşyalar, akış, ışık, yaratığın görünen duruşu. Unity sahnesinden bağımsızdır, testte aynen çalışır.</summary>
-    public class OyunAkil
+    public partial class OyunAkil
     {
         // ---- dışarı haber
         public Action<string, Vector3, float> cal = (a, p, g) => { };          // ses: ad, yer (Yok = kafanın içi), güç
@@ -33,11 +33,11 @@ namespace Santral
         // ---- dünya
         public float gucSabit = 1, gucAna, gucAcil, carpik, karart = 1, kapi, cikisKapi, fenerGuc = 1; public float[] titre = new float[3]; public int kapiNo; float kapiHedef, cikisHedef; float anaHedef, acilHedef, titreme, elektrik, elektrikOyuncu; int muzikNo; public int Muzik { get { return muzikNo; } } public float ortamKis = 1; public bool SuElektrikli { get { return elektrik > 0; } }
         // ---- yaratığın görünen duruşu
-        public bool devVar; public Vector3 devYer; public float devYon, devYuk, devTers, devT, cekirdekGuc = 1; public string devKlip = "bekle"; public Vector3 devCekirdek, devBas; public bool devKemikli; float yuruT; readonly System.Random rs; float pencere = -1, uyanisT; Vector3 uyanisYer; bool uyandi; int final_; readonly HashSet<string> oldu = new HashSet<string>(); float tekrar;
+        public bool devVar; public Vector3 devYer; public float devYon, devYuk, devTers, devT, cekirdekGuc = 1; public string devKlip = "bekle"; public Vector3 devCekirdek, devBas; public bool devKemikli; float yuruT; readonly System.Random rs; float pencere = -1, uyanisT; Vector3 uyanisYer; bool uyandi; readonly HashSet<string> oldu = new HashSet<string>(); float tekrar;
 
         public OyunAkil(Harita h, Dictionary<string, Vector3> nokta, Dictionary<string, float> noktaYon, int tohum = 11)
         {
-            this.h = h; this.nokta = nokta; this.noktaYon = noktaYon; rs = new System.Random(tohum); kapiNo = h.KutuEkle(new Vector3(1.5f, 0, 33f), new Vector3(3.5f, 2.6f, 33.6f)); for (int i = 0; i < VARIL.Length; i += 2) { var v = new Varil { yer = new Vector3(VARIL[i], 0, VARIL[i + 1]), yon = i * 67 }; v.no = h.KutuEkle(v.yer - new Vector3(.27f, 0, .27f), v.yer + new Vector3(.27f, .9f, .27f)); variller.Add(v); } h.IzgaraKur(DevAkil.Yaricap, 2.4f); Sifirla();
+            this.h = h; this.nokta = nokta; this.noktaYon = noktaYon; rs = new System.Random(tohum); kapiNo = h.KutuEkle(new Vector3(1.5f, 0, 33f), new Vector3(3.5f, 2.6f, 33.6f)); for (int i = 0; i < VARIL.Length; i += 2) { var v = new Varil { yer = new Vector3(VARIL[i], 0, VARIL[i + 1]), yon = i * 67 }; v.no = h.KutuEkle(v.yer - new Vector3(.27f, 0, .27f), v.yer + new Vector3(.27f, .9f, .27f)); variller.Add(v); } AvluKur(); h.IzgaraKur(DevAkil.Yaricap, 2.4f); Sifirla();
         }
         float R(float a, float b) { return a + (float)rs.NextDouble() * (b - a); }
         public Vector3 Goz { get { return new Vector3(yer.x, h.YumusakZemin(yer.x, yer.z) + goz, yer.z); } }
@@ -49,7 +49,7 @@ namespace Santral
         void Sifirla()
         {
             esyalar.Clear(); foreach (var n in nokta) { Tur t; if (n.Key == "tabanca") t = Tur.Tabanca; else if (n.Key == "sigorta") t = Tur.Sigorta; else if (n.Key == "sigorta_kutu") t = Tur.Pano; else if (n.Key.StartsWith("mermi")) t = Tur.Mermi; else if (n.Key.StartsWith("ilk")) t = Tur.Ilk; else if (n.Key.StartsWith("salter")) t = Tur.Salter; else continue; esyalar.Add(new Esya { ad = n.Key, tur = t, yer = n.Value, yon = noktaYon[n.Key] }); }
-            yer = nokta["baslangic"]; yon = 0; egim = 0; can = 100; silahVar = sigortaVar = egik = false; sarjor = yedek = 0; fenerAcik = true; kapi = kapiHedef = 0; cikisKapi = cikisHedef = 0; anaHedef = acilHedef = gucAna = gucAcil = 0; gucSabit = 1; devVar = false; pencere = -1; tavanAd = boruP = -1; vurIsik = 0; arka = arkaGit = -1; uyandi = false; final_ = 0; oldu.Clear(); h.KutuAc(kapiNo, false); dev = null; muzikNo = 0; elektrik = 0; carpik = 0; yaraIz = 0; doldur = -1; hizV = itme = Vector3.zero; ortamKis = 1; goz = 1.62f; karart = 1; tutulma = -1; kurtul = 0; siluet = odaT = -1; korku = korkuEk = camSu = flas = bulanik = yavasSure = kapiSars = kapiSarsHiz = 0; zamanKat = 1; sabitZor = -1; cekirdekHedef = 1; VarilKur();
+            yer = nokta["baslangic"]; yon = 0; egim = 0; can = 100; silahVar = sigortaVar = egik = false; sarjor = yedek = 0; fenerAcik = true; kapi = kapiHedef = 0; cikisKapi = cikisHedef = 0; anaHedef = acilHedef = gucAna = gucAcil = 0; gucSabit = 1; devVar = false; pencere = -1; tavanAd = boruP = -1; vurIsik = 0; arka = arkaGit = -1; uyandi = false; KacisSifirla(); oldu.Clear(); h.KutuAc(kapiNo, false); dev = null; muzikNo = 0; elektrik = 0; carpik = 0; yaraIz = 0; doldur = -1; hizV = itme = Vector3.zero; ortamKis = 1; goz = 1.62f; karart = 1; tutulma = -1; kurtul = 0; siluet = odaT = -1; korku = korkuEk = camSu = flas = bulanik = yavasSure = kapiSars = kapiSarsHiz = 0; zamanKat = 1; sabitZor = -1; cekirdekHedef = 1; VarilKur();
         }
         void VarilKur() { foreach (var v in variller) { v.patladi = false; h.KutuAc(v.no, false); } }
         void Gec(Bolum b) { bolum = b; sure = 0; }
@@ -59,7 +59,7 @@ namespace Santral
         public void Guncelle(float dt, Girdi g)
         {
             float gercek = dt; yavasSure -= dt; zamanKat = yavasSure > 0 ? .26f : Mathf.MoveTowards(zamanKat, 1, dt * 2.2f); dt *= zamanKat; Hisler(gercek, g);
-            zaman += dt; sure += dt; bool oynar = bolum != Bolum.Baslik && bolum != Bolum.Son && bolum != Bolum.Olu && !(bolum == Bolum.Final && sure > 4.5f);
+            zaman += dt; sure += dt; bool oynar = bolum != Bolum.Baslik && bolum != Bolum.Son && bolum != Bolum.Olu && !(bolum == Bolum.Final && sonT > 6.5f);
             if (oynar) { Oyuncu(dt, g); Silah(dt, g); Etkilesim(g); } else hiz = 0;
             Tutulma(dt, g); Akis(dt, g); Isiklar(dt); Kapilar(dt); if (Dovuste || bolum == Bolum.Olu || bolum == Bolum.Zafer) DovusAdim(dt); DevDurus(dt);
             sarsinti = Mathf.Max(0, sarsinti - dt * 1.6f); yaraIz = Mathf.MoveTowards(yaraIz, can >= 100 ? 0 : Mathf.Clamp01(1.05f - can / 78f), dt * .5f); dokunulmaz -= dt; geriHiz += (-geri * 190 - geriHiz * 17) * dt; geri += geriHiz * dt;
@@ -69,10 +69,10 @@ namespace Santral
         void Hisler(float dt, Girdi g)
         {
             float bx = Mathf.Clamp(g.bakX / Mathf.Max(dt, .004f) / 260, -1, 1), by = Mathf.Clamp(g.bakY / Mathf.Max(dt, .004f) / 260, -1, 1); if (g.bakX != 0 || g.bakY != 0) { savX = Mathf.Lerp(savX, bx, 1 - Mathf.Exp(-dt * 11)); savY = Mathf.Lerp(savY, by, 1 - Mathf.Exp(-dt * 11)); } else { savX *= Mathf.Exp(-dt * 7); savY *= Mathf.Exp(-dt * 7); } yatik = Mathf.Lerp(yatik, Mathf.Clamp(Vector3.Dot(hizV, Sag) / 3, -1, 1), 1 - Mathf.Exp(-dt * 6));
-            float k = 0; if (bolum == Bolum.Kesif) k = pencere >= 0 && devVar ? .7f : silahVar ? .3f : oldu.Contains("t1") ? .26f : .1f; else if (bolum == Bolum.Salon) k = .3f; else if (bolum == Bolum.Uyanis) k = .5f; else if (bolum == Bolum.Final) k = .55f + .4f * Mathf.Clamp01(sure / 6);
+            float k = 0; if (bolum == Bolum.Kesif) k = pencere >= 0 && devVar ? .7f : silahVar ? .3f : oldu.Contains("t1") ? .26f : .1f; else if (bolum == Bolum.Salon) k = .3f; else if (bolum == Bolum.Uyanis) k = .5f; else if (bolum == Bolum.Zafer) k = Dirildi ? .95f : kacis >= 0 ? .7f : .12f; else if (bolum == Bolum.Final) k = sonT >= 0 ? .55f + .4f * Mathf.Clamp01(sonT / 5) : Mathf.Clamp01(.9f - sure * .11f);
             else if (bolum == Bolum.Dovus && dev != null) { float u = (dev.yer - yer).magnitude; k = Mathf.Clamp01(1.05f - u / 11f) * .8f + (dev.evre == Evre.Uc ? .2f : 0) + (can < 40 ? .2f : 0) + (dev.Tavanda && u < 4 ? .25f : 0); } if (tutulma >= 0) k = 1; k = Mathf.Clamp01(k + korkuEk); korkuEk = Mathf.MoveTowards(korkuEk, 0, dt * .35f); korku = Mathf.MoveTowards(korku, k, dt * (k > korku ? 1.6f : .3f));
             vurIsik = Mathf.MoveTowards(vurIsik, 0, dt * 5); camSu = Mathf.MoveTowards(camSu, 0, dt * .22f); flas = Mathf.MoveTowards(flas, 0, dt * 3.2f); bulanik = Mathf.MoveTowards(bulanik, tutulma >= 0 ? .13f + .07f * Mathf.Sin(zaman * 9) : 0, dt * 1.3f); kapiSarsHiz += (-kapiSars * 900 - kapiSarsHiz * 14) * Mathf.Min(dt, .02f); kapiSars = Mathf.Clamp(kapiSars + kapiSarsHiz * Mathf.Min(dt, .02f), -.09f, .09f);
-            bool canli = bolum == Bolum.Kesif || bolum == Bolum.Salon || Dovuste || bolum == Bolum.Final; if (canli && (nefesBek -= dt * (kosuyor || korku > .6f ? 2 : 1)) <= 0) { nefesBek = R(3.2f, 4.2f); efekt("nefes", Goz + Bak * .34f - Ust * .13f, Bak); }
+            bool canli = bolum == Bolum.Kesif || bolum == Bolum.Salon || Dovuste || bolum == Bolum.Final || Dirildi; if (canli && (nefesBek -= dt * (kosuyor || korku > .6f ? 2 : 1)) <= 0) { nefesBek = R(3.2f, 4.2f); efekt("nefes", Goz + Bak * .34f - Ust * .13f, Bak); }
         }
         void Yavas(float s) { yavasSure = Mathf.Max(yavasSure, s); }
         void KapiVur(float g) { kapiSarsHiz = 3.4f * g; cal("kapi_vur", new Vector3(2.5f, 1.4f, 33.4f), g); sarsinti = Mathf.Max(sarsinti, .5f * g); korkuEk = .5f; efekt("kapitoz", new Vector3(2.5f, 2.4f, 33.1f), Vector3.back); }
@@ -107,7 +107,7 @@ namespace Santral
             yon += g.bakX * yavas * Mathf.Deg2Rad; egim = Mathf.Clamp(egim + g.bakY * yavas * Mathf.Deg2Rad, -1.25f, 1.2f); yon = Mathf.Repeat(yon + Mathf.PI, 2 * Mathf.PI) - Mathf.PI;
             if (g.egil) { egik = !egik; cal("adim_b", yer, .12f); } float hg = egik ? 1.0f : 1.62f; goz = Mathf.MoveTowards(goz, hg, dt * 2.6f);
             Vector3 is_ = Sag * g.x + new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)) * g.y; float m = Mathf.Min(1, is_.magnitude); bool su = h.Suda(yer); kosuyor = m > .92f && g.y > .3f && !egik; if (kosuyor && g.y > .3f) { }
-            float v = m < .06f ? 0 : egik ? 1.0f * m : kosuyor ? 3.5f : 2.0f * Mathf.Clamp01(m * 1.15f); if (su) v *= .88f; if (doldur >= 0) v = Mathf.Min(v, 2.3f); if (bolum == Bolum.Final) v *= .55f;
+            float v = m < .06f ? 0 : egik ? 1.0f * m : kosuyor ? 3.5f : 2.0f * Mathf.Clamp01(m * 1.15f); if (su) v *= .88f; if (doldur >= 0) v = Mathf.Min(v, 2.3f); if (bolum == Bolum.Final) v *= sonT > 1.5f ? .4f : .7f;
             Vector3 hd = m < .06f ? Vector3.zero : is_ / is_.magnitude * v; hizV = Vector3.MoveTowards(hizV, hd, dt * 13); itme = Vector3.MoveTowards(itme, Vector3.zero, dt * 9); Vector3 once = yer; yer = h.Ilerle(yer, (hizV + itme) * dt, .3f, egik ? 1.1f : 1.7f);
             if (dev != null && dev.Uyanik && dev.yukseklik < 1.5f) { Vector3 u = yer - dev.yer; u.y = 0; if (u.magnitude < 1.05f && u.magnitude > .01f) yer = h.Ilerle(yer, u.normalized * (1.05f - u.magnitude), .3f, 1.7f); }
             Vector3 f = yer - once; f.y = 0; hiz = f.magnitude / Mathf.Max(dt, 1e-4f); float ad = egik ? .62f : kosuyor ? 1.15f : .78f; float eski = adimFaz; adimFaz += f.magnitude / ad; salla = Mathf.MoveTowards(salla, Mathf.Clamp01(hiz / 2.2f), dt * 5);
@@ -142,7 +142,7 @@ namespace Santral
             if (nisanVaril != null) { Patlat(nisanVaril); nisanVaril = null; }
             else if (nisan >= 0 && dev != null)
             {
-                Evre e = dev.evre; float d = dev.Vuruldu(nisan); if (d > 0) vurIsik = Mathf.Max(vurIsik, nisan == 2 ? 1 : .45f); efekt(nisan == 2 ? "cekirdek" : "etvur", vn, -Bak); cal(nisan == 0 ? "mermi_et" : nisan == 2 ? "mermi_metal" : "mermi_metal", vn, 1); if (pence) kurtul += .2f; if (nisan == 2 && d > 0) { cekirdekGuc = 3.2f; if (rs.NextDouble() < .55) cal("dev_aci", vn, .9f); }
+                Evre e = dev.evre; float d = dev.Vuruldu(nisan); if (d > 0 || Dirildi) vurIsik = Mathf.Max(vurIsik, nisan == 2 ? 1 : .45f); if (Dirildi) { kacYavas = Mathf.Max(kacYavas, nisan == 2 ? .8f : .35f); if (nisan == 2) cal("dev_aci", vn, .9f); } efekt(nisan == 2 ? "cekirdek" : "etvur", vn, -Bak); cal(nisan == 0 ? "mermi_et" : nisan == 2 ? "mermi_metal" : "mermi_metal", vn, 1); if (pence) kurtul += .2f; if (nisan == 2 && d > 0) { cekirdekGuc = 3.2f; if (rs.NextDouble() < .55) cal("dev_aci", vn, .9f); }
             }
             else { efekt("iz", vn, yz); cal(h.Suda(vn) && vn.y < -.05f ? "sicra" : Mathf.Abs(yz.y) > .5f || rs.NextDouble() < .6 ? "mermi_beton" : "mermi_metal", vn, .8f); }
         }
@@ -151,7 +151,7 @@ namespace Santral
         /// <summary>Bakışın vurduğu yer. -1 duvar, 0 gövde, 1 baş, 2 çekirdek.</summary>
         public int Nisan(out Vector3 vn, out Vector3 yuzey, out float uz)
         {
-            Vector3 o = Goz, d = Bak; uz = h.Isin(o, d, 60, out yuzey); vn = o + d * uz; if (!devVar || dev == null || !dev.Uyanik) return -1; float t; float u = (devYer + Vector3.up * (devYuk + 1.4f) - o).magnitude, yr = .05f + u * .022f; // ~1.3 derece yardım
+            Vector3 o = Goz, d = Bak; uz = h.Isin(o, d, 60, out yuzey); vn = o + d * uz; if (!devVar || dev == null || !(dev.Uyanik || Dirildi)) return -1; float t; float u = (devYer + Vector3.up * (devYuk + 1.4f) - o).magnitude, yr = .05f + u * .022f; // ~1.3 derece yardım
             Vector3 on = new Vector3(Mathf.Sin(devYon), 0, Mathf.Cos(devYon)); Vector3 bana = yer - devYer; bana.y = 0; bool yuzu = Vector3.Dot(on, bana.normalized) > .12f || devTers > .5f;
             if (yuzu && Kure(o, d, devCekirdek, .20f + yr, out t) && t < uz + .3f) { vn = o + d * (t - .15f); uz = t; return 2; }
             if (Kure(o, d, devBas, .23f + yr * .6f, out t) && t < uz + .3f) { vn = o + d * (t - .12f); uz = t; return 1; }
@@ -167,6 +167,7 @@ namespace Santral
                 if (e.alindi) continue; if (e.tur == Tur.Pano && !sigortaVar) continue; if (e.tur == Tur.Ilk && can >= 100) continue; if (e.tur == Tur.Salter && (!Dovuste || e.bekle > 0)) continue; Vector3 d = e.yer - o; Vector3 y = d; y.y = 0; float menzil = e.tur == Tur.Salter || e.tur == Tur.Pano ? 2.2f : 1.9f; if (y.magnitude > menzil) continue;
                 float a = Vector3.Dot(d.normalized, bak); float puan = a + (1 - y.magnitude / menzil) * .25f; if (y.magnitude < .8f) puan = Mathf.Max(puan, .6f); if (puan > en) { en = puan; hedef = e; }
             }
+            if (KepenkBekler) { Vector3 y = kepenk.yer - o; y.y = 0; if (y.magnitude < 1.7f && Vector3.Dot(y.normalized, new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon))) > .25f) hedef = kepenk; }
             if (!g.kullan || hedef == null) return; var s = hedef; hedef = null; switch (s.tur)
             {
                 case Tur.Tabanca: s.alindi = true; silahVar = true; sarjor = 8; yedek += 8; cal("mekanizma", Yok, .8f); atesBekle = .8f; break;
@@ -174,7 +175,7 @@ namespace Santral
                 case Tur.Ilk: s.alindi = true; can = Mathf.Min(100, can + 40); cal("al", Yok, .8f); cal("nefes_al", Yok, .6f); break;
                 case Tur.Sigorta: s.alindi = true; sigortaVar = true; cal("al", Yok, .8f); pencere = 0; break;
                 case Tur.Pano: s.alindi = true; sigortaVar = false; cal("sigorta_tak", s.yer, 1); efekt("kivilcim", s.yer, Vector3.left); tekrar = .9f; anaHedef = 1; break;
-                case Tur.Salter: SalterIndir(s); break;
+                case Tur.Salter: SalterIndir(s); break; case Tur.Kepenk: KepenkZorla(); break;
             }
         }
         void SalterIndir(Esya s)
@@ -198,15 +199,15 @@ namespace Santral
                 case Bolum.Uyanis: Uyanis(dt); break;
                 case Bolum.Dovus: karart = Mathf.MoveTowards(karart, 0, dt * .8f); MermiKalmadi(dt); break;
                 case Bolum.Olu:
-                    goz = Mathf.MoveTowards(goz, .28f, dt * 1.5f); karart = Mathf.MoveTowards(karart, sure > 1.1f ? 1 : 0, dt * .8f); if (sure > 3.4f) KapidanDevam(); break;
+                    goz = Mathf.MoveTowards(goz, .28f, dt * 1.5f); karart = Mathf.MoveTowards(karart, sure > 1.1f ? 1 : 0, dt * .8f); if (sure > 3.4f) { if (kacis >= 0) KacistanDevam(); else KapidanDevam(); } break;
                 case Bolum.Zafer:
-                    if (sure > 3.2f && Bir("zisik")) { acilHedef = 0; anaHedef = 1; cal("guc_gel", new Vector3(0, 5, 50), .9f); } if (sure > 6.5f && Bir("zkapi")) { cikisHedef = 1; cal("kepenk_ac", new Vector3(0, 1.4f, 65.6f), 1); } if (sure > 14 && Bir("zg")) cal("gicir", new Vector3(-7, 6, 44), .8f);
-                    if (sure > 9 && yer.z > 60.5f && Mathf.Abs(yer.x) < 3.4f && Bir("zyok")) { devVar = false; cal("sicra_buyuk", new Vector3(devYer.x, h.su, devYer.z), .5f); }   // arkada sessizce suya gömülür
-                    if (sure > 9 && (yer - nokta["cikis"]).magnitude < 1.9f) { Gec(Bolum.Final); final_ = 0; muzikNo = 0; devVar = false; } break;
+                    if (sure > 3.2f && Bir("zisik")) { acilHedef = 0; anaHedef = .5f; cal("guc_gel", new Vector3(0, 5, 50), .9f); } if (sure > 6.5f && Bir("zkapi")) { cikisHedef = SIKISIK; cal("kepenk_ac", new Vector3(0, 1.4f, 65.9f), 1); } if (cikisKapi >= SIKISIK - .001f && Bir("zsik")) { cal("gicir", new Vector3(0, .8f, 65.9f), 1); cal("kapi_vur", new Vector3(0, .8f, 65.9f), .7f); efekt("kivilcim", new Vector3(1.1f, .8f, 65.8f), Vector3.back); kapiSarsHiz = 2; sarsinti = Mathf.Max(sarsinti, .3f); titreme = .6f; } if (sure > 14 && Bir("zg")) cal("gicir", new Vector3(-7, 6, 44), .8f); karart = Mathf.MoveTowards(karart, 0, dt * .8f);
+                    if (kacis >= 0) Kacis(dt); else if (sure > 9.5f && cikisKapi >= SIKISIK - .001f && (yer.z > 57 || sure > 40)) { kacis = 0; kacSon = -1; } if (yer.z > 66.55f) { Gec(Bolum.Final); sonT = -1; muzikNo = 0; devVar = false; } break;
                 case Bolum.Final: Final(dt); break;
                 case Bolum.Son: karart = 1; if (sure > 3 && g.dokun) { Sifirla(); Gec(Bolum.Baslik); } break;
             }
             if (Dovuste || bolum == Bolum.Zafer) foreach (var e in esyalar) if (e.tur == Tur.Salter) { if (e.bekle > 0) { e.bekle -= dt; if (e.bekle <= 0) cal("mekanizma", e.yer, .8f); } e.kol = Mathf.MoveTowards(e.kol, e.bekle > 0 ? 1 : 0, dt * (e.bekle > 0 ? 7 : 1.5f)); }
+            Hava(dt);
         }
         void BaslikSiluet()
         {   // başlık ekranı: tünelin ucundaki ışık arada bir söner; yandığında orada biri vardır, sonra yoktur
@@ -268,38 +269,26 @@ namespace Santral
         public string dene;
         void Dene()
         {
-            silahVar = true; sarjor = 8; yedek = 24; foreach (var a in new[] { "t1", "oda", "carpma" }) oldu.Add(a); foreach (var e in esyalar) if (e.tur == Tur.Tabanca || e.tur == Tur.Sigorta || ((dene == "salon" || dene == "yara") && e.tur == Tur.Pano)) e.alindi = true;
+            silahVar = true; sarjor = 8; yedek = 24; foreach (var a in new[] { "t1", "oda", "carpma" }) oldu.Add(a); foreach (var e in esyalar) if (e.tur == Tur.Tabanca || e.tur == Tur.Sigorta || ((dene == "salon" || dene == "yara" || dene == "final") && e.tur == Tur.Pano)) e.alindi = true;
             if (dene == "oda") { sigortaVar = true; pencere = 60; yer = nokta["sigorta_kutu"] + new Vector3(-1f, 0, .1f); yer.y = 0; yon = Mathf.PI / 2; }
-            else if ((dene == "salon" || dene == "yara")) KapidanDevam();
+            else if ((dene == "salon" || dene == "yara")) KapidanDevam(); else if (dene == "final") { acilHedef = 0; anaHedef = gucAna = .5f; DevKur(); KacistanDevam(); }
         }
         void KapidanDevam()
         {
-            tekrarOyun = true; yer = nokta["salon_girisi"] + new Vector3(0, 0, .6f); yon = 0; egim = 0; can = 100; yaraIz = 0; egik = false; goz = 1.62f; dev = null; devVar = false; elektrik = 0; sarjor = 8; yedek = Mathf.Max(yedek, 24); tutulma = -1; yavasSure = 0; bulanik = camSu = flas = 0; VarilKur(); doldur = -1; hizV = itme = Vector3.zero; fenerAcik = true; foreach (var e in esyalar) { if (e.tur == Tur.Salter) { e.bekle = 0; e.kol = 0; } if (e.yer.z > 34 && e.tur != Tur.Salter) e.alindi = false; }
+            tekrarOyun = true; yer = nokta["salon_girisi"] + new Vector3(0, 0, .6f); yon = 0; egim = 0; can = 100; yaraIz = 0; egik = false; goz = 1.62f; dev = null; devVar = false; elektrik = 0; sarjor = 8; yedek = Mathf.Max(yedek, 24); tutulma = -1; KacisSifirla(); yavasSure = 0; bulanik = camSu = flas = 0; VarilKur(); doldur = -1; hizV = itme = Vector3.zero; fenerAcik = true; foreach (var e in esyalar) { if (e.tur == Tur.Salter) { e.bekle = 0; e.kol = 0; } if (e.yer.z > 34 && e.tur != Tur.Salter) e.alindi = false; }
             acilHedef = 0; anaHedef = 1; gucAna = 1; gucAcil = 0; kapi = kapiHedef = 0; h.KutuAc(kapiNo, false); oldu.Remove("u1"); oldu.Remove("u2"); oldu.Remove("u3"); Gec(Bolum.Uyanis); UyanisYeri(); karart = 1;
         }
         float camYak, durX = -.9f, bosSure; void MermiKalmadi(float dt)
         {   // mermi tamamen bitince uzaktaki bir kutu yeniden dolar: oyun kilitlenmesin
             if (sarjor + yedek > 0) { bosSure = 0; return; } foreach (var e in esyalar) if (e.tur == Tur.Mermi && !e.alindi && e.yer.z > 34) return; bosSure += dt; if (bosSure < 4) return; bosSure = 0; Esya s = null; float en = 0; foreach (var e in esyalar) if (e.tur == Tur.Mermi && e.yer.z > 34) { float u = (e.yer - yer).magnitude; if (u > en) { en = u; s = e; } } if (s != null) { s.alindi = false; cal("kovan", s.yer, 1); }
         }
-        void Final(float dt)
-        {
-            // ışıklar sıra sıra söner, fener ölür, karanlıkta nefes; fener açılınca tam karşında
-            if (final_ == 0 && sure > .3f) { final_ = 1; anaHedef = .55f; gucAna = .55f; cal("salter", new Vector3(0, 6, 40), .6f); cal("patla", new Vector3(-4.6f, 6.5f, 39), .6f); }
-            if (final_ == 1 && sure > 1.2f) { final_ = 2; anaHedef = gucAna = .22f; cal("salter", new Vector3(0, 6, 48), .8f); } if (final_ == 2 && sure > 2.0f) { final_ = 3; anaHedef = gucAna = 0; cal("salter", new Vector3(0, 6, 56), 1); ortamKis = 0; } if (final_ == 3 && sure > 2.7f) { final_ = 4; cal("fener", Yok, .8f); gucSabit = 0; }
-            if (final_ == 4 && sure > 3.6f) { final_ = 5; cal("dev_miril", Goz - Bak * 1.2f, 1); }
-            if (final_ == 5 && sure > 6.3f) { final_ = 6; devVar = true; Vector3 b = new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)); devYer = yer + b * 2.15f; devYer.y = h.YumusakZemin(devYer.x, devYer.z); devYuk = 0; devTers = 0; devYon = yon + Mathf.PI; devKlip = "tut"; cal("fener", Yok, .8f); egim = .05f; cekirdekGuc = .2f; cekirdekHedef = .2f; }
-            if (final_ == 6) { devT = sure < 7.05f ? .02f : (sure - 7.05f) * 1.7f + .3f; egim = Mathf.MoveTowards(egim, .05f, dt); Vector3 b = new Vector3(Mathf.Sin(yon), 0, Mathf.Cos(yon)); if (sure > 7.05f) { cekirdekHedef = 2.4f; devYer -= b * dt * .40f; if (Bir("fk")) { cal("korku", Yok, 1); cal("kap", Yok, 1); sarsinti = 1; bulanik = .8f; korkuEk = 1; } bulanik = Mathf.Max(bulanik, .35f); sarsinti = Mathf.Max(sarsinti, .7f); } if (sure > 8.1f) { final_ = 7; karart = 1; devVar = false; cal("vurus", Yok, 1); } }
-            if (final_ == 7 && sure > 9.3f && Bir("fn")) cal("dev_miril", Yok, .6f);
-            if (final_ == 7 && sure > 11.2f) Gec(Bolum.Son);
-        }
-
         // ================================================================ dövüş
         void DovusAdim(float dt)
         {
             if (dev == null) return; Evre once = dev.evre; dev.olumsuz = bolum != Bolum.Dovus; dev.Guncelle(dt, yer);
             if (bolum == Bolum.Dovus && dev.evre == Evre.Uc && (buharBek -= dt) <= 0) { buharBek = R(3.5f, 7f); float s = rs.NextDouble() < .5 ? -1 : 1; Vector3 b = new Vector3(s * 9.2f, R(1.2f, 2.8f), Mathf.Clamp(yer.z + R(-7, 7), 36, 63)); cal("buhar", b, .9f); efekt("buhar", b, new Vector3(-s, -.15f, 0)); }
             if (elektrik > 0) { elektrik -= dt; elektrikOyuncu -= dt; if (h.Suda(yer) && elektrikOyuncu <= 0 && bolum == Bolum.Dovus) { elektrikOyuncu = 9; dokunulmaz = 0; Vur(Mathf.Min(30, can - 1), yer); efekt("elektrik", yer, Vector3.up); } }
-            if (bolum == Bolum.Dovus && dev.evre == Evre.Oluyor) { muzikNo = 0; Gec(Bolum.Zafer); foreach (var k in new[] { "zisik", "zkapi", "zg", "zyok" }) oldu.Remove(k); }
+            if (bolum == Bolum.Dovus && dev.evre == Evre.Oluyor) { muzikNo = 0; Gec(Bolum.Zafer); foreach (var k in new[] { "zisik", "zkapi", "zg", "zsik" }) oldu.Remove(k); }
         }
         void DevOlay(Olay o, Vector3 p)
         {
@@ -329,21 +318,21 @@ namespace Santral
         // ================================================================ ışık ve kapı
         void Isiklar(float dt)
         {
-            titreme = Mathf.Max(0, titreme - dt); float bozuk = titreme > 0 && Mathf.Sin(zaman * 47) + Mathf.Sin(zaman * 31.7f) > -.2f ? .12f : 1; if (final_ < 4 || bolum != Bolum.Final) gucSabit = bozuk * (.94f + .06f * Mathf.Sin(zaman * 113) * Mathf.Sin(zaman * 7.3f)); if (sabitZor >= 0 && bolum != Bolum.Final) gucSabit = sabitZor;
-            if (anaHedef > gucAna) { if (tekrar <= 0) gucAna = Mathf.MoveTowards(gucAna, anaHedef, dt * (Mathf.Sin(zaman * 39) > .1f ? 1.1f : -.25f)); if (gucAna < 0) gucAna = 0; } else if (bolum != Bolum.Final) gucAna = Mathf.MoveTowards(gucAna, anaHedef, dt * 4); titre[1] = titreme > 0 && bolum != Bolum.Kesif ? bozuk : 1;
+            titreme = Mathf.Max(0, titreme - dt); float bozuk = titreme > 0 && Mathf.Sin(zaman * 47) + Mathf.Sin(zaman * 31.7f) > -.2f ? .12f : 1; gucSabit = bozuk * (.94f + .06f * Mathf.Sin(zaman * 113) * Mathf.Sin(zaman * 7.3f)); if (sabitZor >= 0) gucSabit = sabitZor;
+            if (anaHedef > gucAna) { if (tekrar <= 0) gucAna = Mathf.MoveTowards(gucAna, anaHedef, dt * (Mathf.Sin(zaman * 39) > .1f ? 1.1f : -.25f)); if (gucAna < 0) gucAna = 0; } else gucAna = Mathf.MoveTowards(gucAna, anaHedef, dt * 4); titre[1] = titreme > 0 && bolum != Bolum.Kesif ? bozuk : 1;
             float nabiz = .62f + .38f * Mathf.Sin(zaman * 3.6f); gucAcil = Mathf.MoveTowards(gucAcil, acilHedef * nabiz, dt * 2.2f); carpik = Mathf.MoveTowards(carpik, elektrik > 0 ? 1 : 0, dt * 6); cekirdekGuc = Mathf.MoveTowards(cekirdekGuc, cekirdekHedef, dt * 3.4f);
-            float fh = fenerAcik ? 1 : 0; if (arka >= 0) fh *= arkaGit >= 0 ? (arkaGit < .8f ? 0 : Mathf.Sin(zaman * 59) > 0 ? .9f : .15f) : arka < .4f ? .5f : 1; if (siluet >= 0 && siluet < 3.3f) fh *= siluet < .5f ? (Mathf.Sin(zaman * 67) > 0 ? .8f : .1f) : siluet < 1.25f ? 0 : .12f; if (tutulma >= 0) fh *= Mathf.Sin(zaman * 37) > -.55f ? 1 : .25f; if (bolum == Bolum.Final && final_ >= 4 && final_ < 6) fh = 0; if (bolum == Bolum.Final && final_ < 4 && sure > 2.1f) fh = Mathf.Sin(zaman * 53) > 0 ? .9f : .1f; if (bolum == Bolum.Olu) fh *= Mathf.Sin(zaman * 41) > -.3f ? 1 : .2f; if (Dovuste && dev != null && dev.Uyanik && (dev.yer - yer).magnitude < 4.5f && Mathf.Sin(zaman * 23) * Mathf.Sin(zaman * 5.1f) > .72f) fh *= .35f; fenerGuc = fh > fenerGuc ? Mathf.MoveTowards(fenerGuc, fh, dt * 14) : Mathf.MoveTowards(fenerGuc, fh, dt * 20);
+            float fh = fenerAcik ? 1 : 0; if (arka >= 0) fh *= arkaGit >= 0 ? (arkaGit < .8f ? 0 : Mathf.Sin(zaman * 59) > 0 ? .9f : .15f) : arka < .4f ? .5f : 1; if (siluet >= 0 && siluet < 3.3f) fh *= siluet < .5f ? (Mathf.Sin(zaman * 67) > 0 ? .8f : .1f) : siluet < 1.25f ? 0 : .12f; if (tutulma >= 0) fh *= Mathf.Sin(zaman * 37) > -.55f ? 1 : .25f; if (kacis > .9f && kacis < 1.6f) fh *= Mathf.Sin(zaman * 53) > 0 ? .8f : .1f; if (bolum == Bolum.Final && sonT >= 0) fh = sonT < 1.5f ? (Mathf.Sin(zaman * 53) > -.2f ? .9f : .1f) : sonT > 5.5f && sonT < 5.95f ? (Mathf.Sin(zaman * 71) > .3f ? .35f : 0) : sonT < SONAN ? 0 : 1; if (bolum == Bolum.Olu) fh *= Mathf.Sin(zaman * 41) > -.3f ? 1 : .2f; if (Dovuste && dev != null && dev.Uyanik && (dev.yer - yer).magnitude < 4.5f && Mathf.Sin(zaman * 23) * Mathf.Sin(zaman * 5.1f) > .72f) fh *= .35f; fenerGuc = fh > fenerGuc ? Mathf.MoveTowards(fenerGuc, fh, dt * 14) : Mathf.MoveTowards(fenerGuc, fh, dt * 20);
         }
         public float AnaGuc { get { return gucAna * titre[1]; } }
         void Kapilar(float dt)
         {
-            kapi = Mathf.MoveTowards(kapi, kapiHedef, dt * (kapiHedef > kapi ? .2f : 1.9f)); h.KutuAc(kapiNo, kapi > .72f); if (kapiHedef < .5f && kapi < .5f && yer.z > 32.4f && yer.z < 34 && Mathf.Abs(yer.x - 2.5f) < 1.3f) yer.z = bolum == Bolum.Kesif ? 32.6f : 34.05f; cikisKapi = Mathf.MoveTowards(cikisKapi, cikisHedef, dt * .2f);
+            CikisKapisi(dt); kapi = Mathf.MoveTowards(kapi, kapiHedef, dt * (kapiHedef > kapi ? .2f : 1.9f)); h.KutuAc(kapiNo, kapi > .72f); if (kapiHedef < .5f && kapi < .5f && yer.z > 32.4f && yer.z < 34 && Mathf.Abs(yer.x - 2.5f) < 1.3f) yer.z = bolum == Bolum.Kesif ? 32.6f : 34.05f;
         }
 
         // ================================================================ yaratığın duruşu
         void DevDurus(float dt)
         {
-            if (dev != null && dev.evre != Evre.Uyku && bolum != Bolum.Final && bolum != Bolum.Son && !(bolum == Bolum.Zafer && !devVar))
+            if (dev != null && dev.evre != Evre.Uyku && bolum != Bolum.Final && bolum != Bolum.Son && kacis < 0)
             {
                 devVar = true; devYer = dev.yer; devYon = dev.yon; devYuk = dev.yukseklik; float kz = dev.evre == Evre.Uc ? 1.18f : 1, t = dev.isSure; devTers = Mathf.MoveTowards(devTers, dev.isi == Is.Tavanda || (dev.isi == Is.Zipla && t > 1.05f) ? 1 : 0, dt * 5.5f);
                 switch (dev.isi)
