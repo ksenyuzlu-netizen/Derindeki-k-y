@@ -32,6 +32,20 @@ Lisans: https://polyhaven.com/license
 | utility_box_02 | James Ray Cock | https://polyhaven.com/a/utility_box_02 |
 | vintage_radio_transceiver | Mateusz Sadek | https://polyhaven.com/a/vintage_radio_transceiver |
 | worn_metal_rack | Luca B | https://polyhaven.com/a/worn_metal_rack |
+| metal_office_desk | Ulan Cabanilla | https://polyhaven.com/a/metal_office_desk |
+| painted_wooden_chair_02 | Kirill Sannikov | https://polyhaven.com/a/painted_wooden_chair_02 |
+| cardboard_box_01 | Rahul Chaudhary | https://polyhaven.com/a/cardboard_box_01 |
+| wooden_crate_01 | James Ray Cock | https://polyhaven.com/a/wooden_crate_01 |
+| old_tyre | MP | https://polyhaven.com/a/old_tyre |
+| metal_trash_can | GurJas Studios | https://polyhaven.com/a/metal_trash_can |
+| trashbag | Benny Weimer | https://polyhaven.com/a/trashbag |
+| cement_bag (üstündeki yazılar silindi, yeniden boyandı) | PierreB3D | https://polyhaven.com/a/cement_bag |
+| concrete_road_barrier_02 | Amal Kumar | https://polyhaven.com/a/concrete_road_barrier_02 |
+| metal_jerrycan_green | Ulan Cabanilla | https://polyhaven.com/a/metal_jerrycan_green |
+| hand_truck | Mutanzom3D | https://polyhaven.com/a/hand_truck |
+| binder_notebook | DaDrood | https://polyhaven.com/a/binder_notebook |
+| sledgehammer_01 | Dylan Guzman | https://polyhaven.com/a/sledgehammer_01 |
+| rubber_boots | L | https://polyhaven.com/a/rubber_boots |
 
 ## Dokular (Poly Haven, CC0)
 

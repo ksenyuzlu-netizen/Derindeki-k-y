@@ -24,7 +24,7 @@ Shader "Santral/Canli"
         float4 frag(F i) : SV_Target
         {
             float3 N = normalize(i.n), T = Guvenli(i.t.xyz), B = cross(N, T) * i.t.w; float4 d = tex2D(_MainTex, i.uv), arm = tex2D(_Arm, i.uv); float3 nt = NormalAc(tex2D(_Nor, i.uv), _Ayar.z);
-            Yuz s; s.renk = d.rgb * _Renk.rgb * lerp(1, 0.7, _Ayar.w); s.n = normalize(nt.x * T + nt.y * B + nt.z * N); float p = arm.g * _Ayar.x; s.puruz = lerp(p, p * 0.42 + 0.04, _Ayar.w); s.puruz = PuruzYumusat(s.puruz, s.n); s.metal = _Ayar.y; s.ao = arm.r * arm.r; s.isima = _Isima.rgb;
+            Yuz s; s.oz = 1; s.renk = d.rgb * _Renk.rgb * lerp(1, 0.7, _Ayar.w); s.n = normalize(nt.x * T + nt.y * B + nt.z * N); float p = arm.g * _Ayar.x; s.puruz = lerp(p, p * 0.42 + 0.04, _Ayar.w); s.puruz = PuruzYumusat(s.puruz, s.n); s.metal = _Ayar.y; s.ao = arm.r * arm.r; s.isima = _Isima.rgb;
             s.metal = max(s.metal, arm.b * step(0.001, _Cam));   // parilti dokunun rengini tasir, ayrinti ezilmez
             float goz = step(0.90, arm.b) * step(0.001, _Cam);
             if (goz > 0.5)

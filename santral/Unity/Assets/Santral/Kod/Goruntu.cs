@@ -7,7 +7,7 @@ namespace Santral
     public class Goruntu : MonoBehaviour
     {
         public Camera dunyaKam; Material cila; RenderTexture hdr; readonly RenderTexture[] b = new RenderTexture[5]; RenderTextureFormat bicim; int kademe, sw, sh; float ort = 16, bekle = 4, iyi; static readonly float[] OLCEK = { 1f, .85f, .72f, .6f, .5f };
-        public float karart, yara, zaman, bulanik, korku, camSu, flas; public bool Huzmeli { get { return kademe < 3; } } public Vector4 ton = new Vector4(1.02f, 1, .97f, .88f); public float poz = 4.8f; public float Olcek { get { return OLCEK[kademe]; } }
+        public float karart, yara, zaman, bulanik, korku, camSu, flas; public bool Ince { get { return kademe < 2; } } public bool Huzmeli { get { return kademe < 3; } } public Vector4 ton = new Vector4(1.02f, 1, .97f, .88f); public float poz = 4.8f; public float Olcek { get { return OLCEK[kademe]; } }
 
         public static Goruntu Kur(Transform ust, int kademe)
         {

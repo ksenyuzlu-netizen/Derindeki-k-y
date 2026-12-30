@@ -29,16 +29,20 @@ def isikyaz():
 PANO=8.
 def kisalt(n): return re.sub(r'[^a-z0-9]+','_',n.lower()).strip('_')
 DOKU={}
+doku_ad=lambda yol: kisalt(re.sub(r'_diff(_\dk)?\.(jpg|png)$','',os.path.basename(yol)))
 def doku(yol,boy):
     """yol: ..._diff[_1k].jpg -> uc dosya"""
     if yol in DOKU: return DOKU[yol][0]
     ad=kisalt(re.sub(r'_diff(_\dk)?\.(jpg|png)$','',os.path.basename(yol))); DOKU[yol]=(ad,boy); return ad
+YUK=dict(concrete_wall_007=.030,concrete_layers_02=.035,concrete_floor_damaged_01=.030,cracked_concrete_wall=.030,blue_plaster_weathered=.020)   # beton: ARM'nin mavi kanali yukseklik, metal yerine eksi derinlik
 def dokuyaz():
     for yol,(ad,boy) in DOKU.items():
         for k,e in(('diff','r'),('nor','n'),('arm','a')):
             d=os.path.dirname(yol); f=os.path.basename(yol); c=[f.replace('_diff',s) for s in({'diff':['_diff'],'nor':['_nor_gl','_nor'],'arm':['_arm']}[k])]; c=[q for q in c if os.path.exists(f'{d}/{q}')]
             if not c: print('EKSIK DOKU',yol,k); continue
-            im=Image.open(f'{d}/{c[0]}').convert('RGB'); im=im.resize((boy,boy),Image.LANCZOS) if im.size!=(boy,boy) else im; im.save(f'{OUT}/Doku/{ad}_{e}.jpg',quality=93,subsampling=0)
+            im=Image.open(f'{d}/{c[0]}').convert('RGB'); im=im.resize((boy,boy),Image.LANCZOS) if im.size!=(boy,boy) else im; im
+            if k=='arm' and ad in YUK: h=np.array(Image.open(f'{d}/{ad}_disp.jpg').convert('L').resize((boy,boy),Image.LANCZOS),float); lo,hi=np.percentile(h,[1,99]); im=np.array(im); im[:,:,2]=np.clip((h-lo)/(hi-lo)*255,0,255); im=Image.fromarray(im)
+            im.save(f'{OUT}/Doku/{ad}_{e}.jpg',quality=93,subsampling=0)
 MAL=[];MNO={}
 def malzeme(m,tur,ortY):
     n=m.name; t=m.node_tree; renk=[1.,1.,1.]; yol=''; ayar=[1.,1.,1.,1.]; isima=[0.,0.,0.,0.]
@@ -51,6 +55,11 @@ def malzeme(m,tur,ortY):
     if n.startswith('hanging_industrial_lamp_glass'): renk=[.35,.33,.3]; ayar=[.25,0,0,1.]; isima=[5.1,4.1,2.65,2.] if ortY>3 else isima
     if n.startswith('mounted_fluorescent_lights_glass'): isima=[2.0,2.4,2.6,1.]
     if n.startswith('security_light_glass') or n.startswith('security_light_bulb'): isima=[1.8,.09,.03,3.]
+    if tur=='Mimari' and yol and doku_ad(yol) in YUK: ayar[1]=-YUK[doku_ad(yol)]; ayar[2]=1.5
+    if n.startswith('yesil'): ayar[1]=.30
+    if n.startswith('moloz'): renk=[.50,.46,.39]
+    for on,c in dict(barrel_03=(.58,.62,.62),Barrel_01=(.80,.70,.66),portable_generator=(.62,.58,.52),cardboard=(.66,.60,.52),painted_wooden_chair=(.62,.62,.60),sledgehammer=(.6,.55,.5),utility_box_02=(.72,.70,.64),ladder=(.6,.58,.54),metal_office=(.75,.74,.70)).items():   # yeni gibi duran esyayi soldur
+        if n.startswith(on): renk=list(c)
     boy=2048 if n.startswith('turbin') else 1024 if tur=='Mimari' or n in('sac','yesil','pas','baklava') or 'portable_gen' in n or 'utility_box_02' in n else 512
     if n.startswith('rollershutter'): renk=[renk[0]*.38,renk[1]*.36,renk[2]*.33]   # kirli, boyasi solmus kepenk
     MAL.append(dict(ad=n,tur=tur,doku=doku(yol,boy) if yol else '',renk=renk,ayar=ayar,isima=isima)); return len(MAL)-1

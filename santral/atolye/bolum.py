@@ -90,6 +90,39 @@ def lamba(k,x,y,z,guc,renk,tip='SPOT',aci=140,yon=(0,-1,0),r=.12):
     o=bpy.data.objects.new('L_'+k,l); C.objects.link(o); o['grup']=k; o.location=b(x,y,z); o.rotation_euler=Vector(b(*yon)).to_track_quat('-Z','Y').to_euler(); ISIK.append([k,x,y,z,*renk]); return o
 def ampul(k,x,y,z,r,m,zone,sy=1.): 
     bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=14,v_segments=8,radius=r); bmesh.ops.scale(bm,vec=(1,1,sy),verts=bm.verts); bmesh.ops.translate(bm,vec=b(x,y,z),verts=bm.verts); o=nes('ampul',bm,m,zone); o['mimari']=0; o.data.uv_layers.new(name='UV'); return o
+# ---- kirik beton: parca, yigin, kenari dokulmus kolon (ayri rastgele dizi: eski yerlesim degismez)
+r2=np.random.default_rng(77)
+def tas(x,y,z,s,zone,m=None,ust=None):
+    """rastgele noktalarin dis kabugu: keskin kenarli beton parcasi"""
+    bm=bmesh.new() if ust is None else ust; q=r2.normal(size=(9,3)); q/=np.linalg.norm(q,axis=1)[:,None]; q*=s*r2.uniform(.55,1.,(9,1)); q*=r2.uniform((.7,.45,.7),(1.3,.85,1.2)); a=r2.uniform(0,6.283); c,k=math.cos(a),math.sin(a); q=np.stack([q[:,0]*c-q[:,2]*k,q[:,1],q[:,0]*k+q[:,2]*c],1)
+    V=[bm.verts.new(b(x+p[0],y+p[1],z+p[2])) for p in q]; h=bmesh.ops.convex_hull(bm,input=V); atik=list({g for g in h['geom_interior']+h['geom_unused'] if isinstance(g,bmesh.types.BMVert)}); bmesh.ops.delete(bm,geom=atik,context='VERTS') if atik else None
+    if ust is None: o=nes('tas',bm,m or KAYA,zone); kutuluv(o); o['mimari']=0; return o
+def yigin(x,z,r,h,n,zone,buyuk=.17,demir=3,y=0.):
+    bm=bmesh.new()
+    for i in range(n):
+        u=r*abs(r2.normal())*.62; a=r2.uniform(0,6.283); s=min(buyuk,.022+.06*r2.exponential()); s*=1 if u<r else .5; tas(x+u*math.cos(a),y+max(0,h*(1-(u/r)**1.3))*r2.uniform(.35,1)+s*.25,z+u*math.sin(a),s,zone,ust=bm)
+    o=nes('yigin',bm,KAYA,zone); kutuluv(o); o['mimari']=0
+    for i in range(demir): a=r2.uniform(0,6.283); L=r2.uniform(.4,1.); p=(x+r2.uniform(-.3,.3)*r,y+h*.4,z+r2.uniform(-.3,.3)*r); boru([p,(p[0]+math.cos(a)*L*.5,p[1]+.18*L+.05,p[2]+math.sin(a)*L*.5),(p[0]+math.cos(a+.5)*L,p[1]+r2.uniform(.1,.5)*L,p[2]+math.sin(a+.5)*L)],.008,PAS,zone,6)['mimari']=0
+def kolon(x0,x1,h,z0,z1,m,zone):
+    """kenarlari kirilmis kolon; derin kiriklarda demiri gorunur"""
+    Y=[0.]
+    while Y[-1]<3.4: Y.append(Y[-1]+r2.uniform(.05,.15))
+    Y+=[5.,7.5,h]; P=np.zeros((4,len(Y)))
+    for c in range(4):
+        P[c]=.018+np.abs(r2.normal(0,.007,len(Y)))
+        for _ in range(3): o,g,d=r2.uniform(.1,3.),r2.uniform(.08,.34),r2.uniform(.05,.15); P[c]+=d*np.clip(1-np.abs(np.array(Y)-o)/g,0,1)**.6*r2.uniform(.75,1.2,len(Y))
+        P[c,-3:]=.02
+    P=np.minimum(P,.19); K=((x0,z0,1,1),(x1,z0,-1,1),(x1,z1,-1,-1),(x0,z1,1,-1)); bm=bmesh.new(); H=[]
+    for i,y in enumerate(Y):
+        L=[]
+        for c,(x,z,sx,sz) in enumerate(K): p=P[c,i]; a,e=(x,z+sz*p*r2.uniform(.8,1.1)),(x+sx*p*r2.uniform(.8,1.1),z); L+=[a,e] if c in(0,2) else [e,a]
+        H.append([bm.verts.new(b(q[0],y,q[1])) for q in L])
+    for i in range(len(Y)-1):
+        for k in range(8): f=bm.faces.new((H[i][k],H[i][(k+1)%8],H[i+1][(k+1)%8],H[i+1][k])); f.material_index=1 if k%2==0 and max(P[k//2,i],P[k//2,i+1])>.05 else 0
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]); o=nes('kolon',bm,m,zone); o.data.materials.append(KAYA); kutuluv(o); kutu(x0,x1,0,h,z0,z1)
+    for c,(x,z,sx,sz) in enumerate(K):
+        g=np.array(Y)[P[c]>.085]
+        if len(g): boru([(x+sx*.035,g.min()-.12,z+sz*.035),(x+sx*.03,(g.min()+g.max())/2,z+sz*.028),(x+sx*.036,g.max()+.12,z+sz*.035)],.009,PAS,zone,6)['mimari']=0
 SICAK=(1,.74,.44);SOGUK=(.78,.93,1);KIRMIZI=(1,.055,.02)
 # ============ 1. TUNEL
 Z='tunel'; W=1.7; N=12
@@ -110,7 +143,7 @@ for j,z in enumerate((4.9,11.9,18.9)):
     if j!=1: lamba('sabit',0,2.36,z,46,SOGUK,aci=160,r=.2)
 esya('barrel_03',-1.22,0,8.6,30,.95,Z,carp=True); esya('Barrel_01',-1.18,0,9.35,100,.95,Z,ucgen=2000,carp=True); esya('ladder_sectioned_01',1.35,0,20.4,-90,1,Z,ucgen=3500,pitch=8)
 for i in range(26): 
-    x=rng.choice([-1,1])*rng.uniform(.9,1.55); s=rng.uniform(.03,.10); o=blok(x,x+s*1.5,-.01,s,(z:=rng.uniform(1,23.5)),z+s*1.2,KAYA,Z,s*.25,False); o['mimari']=0
+    x=rng.choice([-1,1])*rng.uniform(.9,1.55); s=rng.uniform(.03,.10); z=rng.uniform(1,23.5); tas(x,s*.3,z,s*.8,Z)
 # ============ 2. KONTROL ODASI  x -4.5..4.5  z 24.3..33  h 3.5
 Z='oda'; X=4.5;H=3.5;A=24.3;B_=33.
 def duvar_delikli(z,on,m,zone,x0,x1,h,delik,kal,alt=0.):
@@ -167,7 +200,7 @@ for no,zt in enumerate((44.5,50.,55.5)):   # turbin-jenerator (atolye/turbin.py)
     [kablo((.2*k,2.7,zt+.1),(3.5*k,8.1,zt+2.0),.5,Z,.026,12) for k in(-1,1)]
 for i in range(6):      # kolonlar ve vinc kirisi
     z=36.6+i*5.3
-    for s in(-1,1): blok(s*9.35,s*10,0,H,z-.35,z+.35,KALIP,Z,.03); blok(s*8.85,s*9.4,7.5,8.0,z-.25,z+.25,KALIP,Z,.02,False)
+    for s in(-1,1): kolon(min(s*9.35,s*10),max(s*9.35,s*10),H,z-.35,z+.35,KALIP,Z); blok(s*8.85,s*9.4,7.5,8.0,z-.25,z+.25,KALIP,Z,.02,False)
     blok(-X,X,H-.7,H,z-.22,z+.22,KALIP,Z,.02,False)
 for s in(-1,1):
     for y0,y1,w in((8.0,8.05,.17),(8.05,8.42,.02),(8.42,8.47,.17)): blok(s*9.1-w,s*9.1+w,y0,y1,A,B_,SAC,Z,.004,False)
@@ -183,7 +216,7 @@ esya('drill_press_01',8.7,0,38.6,-90,1.5,Z,ucgen=9000,carp=True); esya('utility_
 for i in range(3): o=blok(-8.6+i*.05,-7.0,.0+i*.09,.08+i*.09,51.6+i*.2,54.8,SAC,Z,.008,i==0)
 for zp in(46.8,53.4): esya('modular_industrial_pipes_01',8.9,3.9,zp,-90,1,Z,parca=('pipe01',),ucgen=1500)
 for i in range(70):
-    s=rng.uniform(.03,.16); x=rng.choice([-1,1])*rng.uniform(5.9,9.3); z=rng.uniform(34.5,65); o=blok(x,x+s*1.6,-.01,s*.8,z,z+s*1.3,KAYA,Z,s*.28,False); o.data.transform(Matrix.Translation(b(x,0,z))@Matrix.Rotation(rng.uniform(0,6),4,'Z')@Matrix.Translation(-Vector(b(x,0,z)))); o['mimari']=0
+    s=rng.uniform(.03,.16); x=rng.choice([-1,1])*rng.uniform(5.9,9.3); z=rng.uniform(34.5,65); rng.uniform(0,6); tas(x,s*.3,z,s*.8,Z)
 for x in(-4.6,4.6):
     for z in(39.2,47.3,55.4,63.0): esya('hanging_industrial_lamp',x,6.55,z,0,1.9,Z,ucgen=2600); ampul('ana',x,6.72,z,.20,LA,Z,.6); lamba('ana',x,6.5,z,900,SICAK,aci=128,r=.22)
 for x,z in((-9.55,39.2),(9.55,44.6),(-9.55,55.2),(9.55,60.6),(0,65.3),(-6,33.9)):
@@ -191,6 +224,21 @@ for x,z in((-9.55,39.2),(9.55,44.6),(-9.55,55.2),(9.55,60.6),(0,65.3),(-6,33.9))
 for x,z,e in((-5.5,43.,420),(4.8,53.5,520),(-2,61.5,260)):   # catidaki kirik havalandirmalardan gece isigi
     blok(x-.8,x+.8,H-.02,H+.01,z-.6,z+.6,LS,Z,0,False)['mimari']=0; lamba('sabit',x,H-.1,z,e,(.42,.62,1),aci=38,r=.5)
 esya('rollershutter_door',0,0,B_+1.12,180,1.22,Z,parca=('rollershutter_door',),ucgen=900); kutu(-1.4,1.4,0,3,B_+.95,B_+1.4)
+# ============ terk edilmisligin izleri
+Z='tunel'; yigin(-1.45,1.5,.45,.22,60,Z,.12,2); yigin(1.4,18.4,.5,.26,70,Z,.13,3); yigin(-1.5,22.9,.45,.30,60,Z,.14,2); yigin(-1.5,12.6,.3,.10,35,Z,.07,0)
+esya('cement_bag',-1.36,0,5.2,12,1,Z); esya('cement_bag',-1.33,.165,5.25,-20,1,Z); esya('cement_bag',-1.2,0,6.05,75,1,Z); esya('rubber_boots',-1.42,0,14.6,70,1,Z,parca=('rubber_boots_dirt_r','rubber_boots_dirty_l'),ucgen=4000); esya('hand_truck',-1.32,0,17.2,90,1,Z,ucgen=6000,pitch=6); esya('old_tyre',1.28,.0,21.9,90,1.1,Z,pitch=14); esya('metal_jerrycan_green',1.05,0,11.2,35,1,Z,ucgen=4500)
+Z='oda'; esya('metal_office_desk',-2.75,0,24.95,180,.92,Z,ucgen=6500,carp=True); esya('binder_notebook',-2.5,.73,24.95,205,1,Z,parca=('binder_notebook',),ucgen=3000); esya('binder_notebook',-3.2,.73,25.05,150,1,Z,parca=('binder_notebook_closed',),ucgen=2500); esya('painted_wooden_chair_02',-2.2,.30,26.3,40,.86,Z,pitch=-88)
+for x,y,z,a,s in((-4.05,.43,26.15,8,1),(-4.1,.43,27.0,-14,.9),(-4.08,.93,26.05,95,.85),(-4.1,1.4,27.5,-6,1),(-4.05,1.4,26.4,20,.8),(-4.15,0,24.75,15,1.1),(3.9,0,26.35,-10,1.15),(3.95,.39,26.4,22,.95),(-3.95,0,31.2,40,1.2)): esya('cardboard_box_01',x,y,z,a,s,Z,ucgen=1400)
+esya('metal_trash_can',1.25,0,24.8,20,.85,Z,parca=('metal_trash_can_rust','metal_trash_can_rust_handle_left','metal_trash_can_rust_handle_right'),ucgen=3500); esya('sledgehammer_01',-1.15,.0,24.42,0,1.05,Z,pitch=-10); yigin(4.2,30.2,.4,.12,45,Z,.09,1); yigin(-4.2,32.6,.4,.16,45,Z,.09,1); yigin(.75,32.7,.35,.07,30,Z,.05,0)
+for i in range(6): blok(-3.55+i*.625,-2.985+i*.625,.10,.70,31.872,31.90,YESIL,Z,.008,False); blok(-3.02+i*.625,-3.00+i*.625,.36,.48,31.852,31.875,SAC,Z,.004,False); [blok(-3.45+i*.625,-3.12+i*.625,.58+j*.028,.592+j*.028,31.862,31.874,SIYAH,Z,0,False) for j in range(3)]
+blok(-3.62,.22,0,.08,31.86,32.75,SIYAH,Z,.006,False); [kablo((-1.6+.5*i,3.2,28.6+.8*i),(-1.2+.7*i,2.55-.35*i,28.9+.8*i),-.12,Z,.011,7) for i in range(3)]
+Z='salon'
+for x,z,r,h,n in((-9.1,34.5,.8,.42,130),(9.2,34.4,.7,.36,110),(-6.0,65.0,.9,.40,130),(5.6,65.0,.8,.34,110),(9.2,61.2,.65,.32,90),(-9.3,53.0,.5,.25,70),(-4.9,34.1,.55,.2,60),(9.3,47.9,.4,.14,50),(-9.1,47.9,.45,.18,55)): yigin(x,z,r,h,n,Z,.20,4)
+for x,z,a in((-6.9,33.79,180),(3.3,65.41,0)): esya('concrete_road_barrier_02',x,0,z,a,.92,Z,ucgen=3500)   # carpisma yok: duvara yapisik, yaratik takilmasin
+for x,y,z,a,s in((-9.6,0,39.1,88,1.25),(-9.58,.40,39.15,98,1.1),(-9.62,0,40.2,93,1.2),(9.6,0,43.7,88,1.25),(9.58,.40,43.75,79,1.15),(9.62,0,60.2,86,1.2)): esya('wooden_crate_01',x,y,z,a,s,Z,ucgen=2600,carp=y==0)
+for x,y,z,a,p in((6.9,0,37.4,20,90),(6.93,.17,37.43,70,90),(-7.4,0,63.9,0,90),(9.1,0,55.6,90,12)): esya('old_tyre',x,y+(.09 if p==90 else 0),z,a,1.15,Z,pitch=p,ucgen=1800)
+for x,z,a in((-8.9,44.0,10),(-8.75,44.5,80),(8.9,52.2,30),(-3.4,64.9,0)): esya('trashbag',x,0,z,a,1.05,Z,ucgen=1500)
+esya('cement_bag',7.0,0,34.5,15,1,Z); esya('cement_bag',7.05,.165,34.45,-10,1,Z); esya('cement_bag',7.6,0,34.6,80,1,Z); esya('metal_jerrycan_green',7.6,0,58.2,-30,1,Z,ucgen=4500); esya('hand_truck',-9.2,0,56.3,90,1,Z,ucgen=6000,pitch=8); esya('painted_wooden_chair_02',-7.2,.30,49.2,110,.86,Z,pitch=-88)
 # ============ noktalar
 for n,v in dict(baslangic=(0,0,1.4,0),tabanca=(2.3,.77,27.05,0),mermi1=(2.95,.77,27.1,0),mermi2=(-4.05,.98,27.3,0),sigorta=(-1.7,.83,32.05,0),ilk1=(3.0,.77,26.8,0),sigorta_kutu=(4.2,1.55,27.9,90),oda_kapi=(2.5,0,33.3,0),cikis=(0,0,65.0,0),dev_pencere0=(-8,0,37.5,90),dev_pencere1=(8,0,37.5,90),dev_giris=(0,-.45,60.5,180),mermi3=(-8.3,0,45.0,0),mermi4=(8.2,0,55.0,0),mermi5=(7.4,0,40.4,0),mermi6=(-7.6,0,61.2,0),ilk2=(8.9,0,47.0,0),ilk3=(-8.7,0,60.2,0),salon_girisi=(2.5,0,35.2,0),vinc=(0,8.6,52.6,0)).items(): nokta(n,*v)
 json.dump(dict(kutu=[[round(float(v),4) for v in k] for k in KUTU],silindir=[[round(float(v),4) for v in k] for k in SIL],isik=[[i[0],*[round(float(v),4) for v in i[1:]]] for i in ISIK],nokta=NOKTA,havuz=[HX,H0,H1,D,-.18]),open(CJ,'w'))

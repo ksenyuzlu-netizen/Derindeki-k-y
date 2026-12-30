@@ -4,6 +4,7 @@ K=os.path.dirname(os.path.abspath(__file__)); D=K+'/../../Unity/Assets/Santral/R
 def dok(s):
     s=re.sub(r'sampler2D\s+([\w,\s]+);',lambda m:' '.join(f'Texture2D {n.strip()}; SamplerState {n.strip()}_s;' for n in m[1].split(',')),s)
     s=re.sub(r'tex2Dlod\((\w+), float4\(',r'\1.SampleLevel4(\1_s, float4(',s); s=re.sub(r'tex2D\((\w+),',r'\1.Sample(\1_s,',s)
+    s=re.sub(r'tex2Dgrad\((\w+),',r'\1.SampleGrad(\1_s,',s)
     return re.sub(r'SampleLevel4\((\w+), float4\(((?:[^()]|\([^()]*\))*), 0, ([^()]*)\)\)',r'SampleLevel(\1, \2, \3)',s)
 STUB='''float4x4 unity_ObjectToWorld; float4x4 unity_MatrixVP; float3 _WorldSpaceCameraPos;
 #define UNITY_MATRIX_VP unity_MatrixVP

@@ -18,6 +18,9 @@ namespace Santral
         public float gucSabit = 1, gucAna, gucAcil; public readonly Vector4[] isikYer = new Vector4[4], isikRenk = new Vector4[4]; public Color sis = new Color(.006f, .008f, .009f); public float sisYogun = .021f; public float carpik;
         public Texture2D gurultu; Texture2D[] pano; RenderTexture panoRT, golgeRT, aynaRT; Material cila, su; Camera golgeKam, aynaKam; Shader golgeSh; byte[] prob; Vector4[] halka = new Vector4[8]; int halkaNo; Vector4 sonPano = new Vector4(-1, 0, 0, 0); int sonBolge = -1; readonly List<Renderer> huzmeler = new List<Renderer>(); Material huzmeAna, huzmeSabit; Vector3 merkez, kA, kB;
         readonly Dictionary<string, Texture2D> dokular = new Dictionary<string, Texture2D>(); public Transform panjur, cikisPanjur;
+        // dökülen boya ve sıva: altta görünen katman; (miktar, alt ölçek, kenar derinliği, alt parlaklık)
+        static readonly string[] SoyAd = { "duvar", "boya", "siva", "kalip" }, SoyAlt = { "concrete_debris_r", "concrete_wall_007_r", "concrete_debris_r", "concrete_debris_r" };
+        static readonly Vector4[] SoyAyar = { new Vector4(.335f, .8f, .75f, .62f), new Vector4(.43f, .42f, .7f, .8f), new Vector4(.36f, .8f, 1, .62f), new Vector4(.31f, .8f, 1, .62f) };
         static readonly int sGuc = Shader.PropertyToID("_SGuc");
 
         public static Shader Sh(string n) { var s = Resources.Load<Shader>("Golgelendirici/" + n); if (s == null || !s.isSupported) throw new Exception("Golgelendirici calismiyor: " + n); return s; }
@@ -38,14 +41,14 @@ namespace Santral
             var mats = new Material[veri.malzeme.Length];
             for (int i = 0; i < mats.Length; i++)
             {
-                var v = veri.malzeme[i]; var m = Mal(v.tur, v.doku, new Vector4(v.renk[0], v.renk[1], v.renk[2], 1), new Vector4(v.ayar[0], v.ayar[1], v.ayar[2], v.ayar[3])); if (v.tur == "Mimari") { m.SetTexture("_IsikS", ls); m.SetTexture("_IsikA", la); m.SetTexture("_IsikC", lc); }
+                var v = veri.malzeme[i]; var m = Mal(v.tur, v.doku, new Vector4(v.renk[0], v.renk[1], v.renk[2], 1), new Vector4(v.ayar[0], v.ayar[1], v.ayar[2], v.ayar[3])); if (v.tur == "Mimari") { m.SetTexture("_IsikS", ls); m.SetTexture("_IsikA", la); m.SetTexture("_IsikC", lc); int sy = Array.IndexOf(SoyAd, v.ad); if (sy >= 0) { m.SetTexture("_Alt", Doku(SoyAlt[sy])); m.SetVector("_Soy", SoyAyar[sy]); } }
                 if (v.isima[3] > 0) m.SetVector("_Isima", new Vector4(v.isima[0], v.isima[1], v.isima[2], v.isima[3])); m.name = v.ad; mats[i] = m;
             }
             malzemeler = mats; foreach (var v in veri.model) { var mt = new Material[v.malzeme.Length]; for (int i = 0; i < mt.Length; i++) mt[i] = mats[v.malzeme[i]]; var ns = Nesne(v.dosya, Okuyucu.Model("Model/" + v.dosya, true), mt, kok); if (v.dosya == "salon_e_cikis") cikisPanjur = ns.transform; if (v.dosya.StartsWith("tunel")) tunel.Add(ns); }
             prob = Okuyucu.Bayt("Model/prob"); cila = new Material(Sh("Cila")); golgeSh = Sh("Golge"); pano = new Texture2D[7]; string[] pa = { "pano_salon_sabit", "pano_salon_ana", "pano_salon_acil", "pano_tunel_sabit", "pano_oda_sabit" }; for (int i = 0; i < 5; i++) { pano[i] = Doku(pa[i]); pano[i].wrapModeU = TextureWrapMode.Repeat; pano[i].wrapModeV = TextureWrapMode.Clamp; }
             panoRT = new RenderTexture(512, 256, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear) { useMipMap = true, autoGenerateMips = true, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Repeat, name = "pano" }; panoRT.Create(); Shader.SetGlobalTexture("_SPano", panoRT);
             var iz = Doku("izler"); iz.wrapMode = TextureWrapMode.Clamp; izMal = new Material(Sh("Cikartma")); izMal.SetTexture("_MainTex", iz); Nesne("Izler", Okuyucu.Model("Model/izler", true), new[] { izMal }, kok, KatEfekt);
-            GolgeKur(guclu ? 1024 : 512); SuKur(guclu); HuzmeKur();
+            GolgeKur(guclu ? 1536 : 768); SuKur(guclu); HuzmeKur();
             for (int i = 0; i < 8; i++) halka[i] = new Vector4(0, 0, -99, 0);
         }
         /// <summary>Sonradan oluşan yer izi (is, yağ). hucre: izler atlasındaki kare.</summary>
@@ -54,7 +57,7 @@ namespace Santral
             float u = (hucre % 4) * .25f + .004f, v = .75f - (hucre / 4) * .25f + .004f, e = .242f, c = Mathf.Cos(don) * boy / 2, s = Mathf.Sin(don) * boy / 2; Vector3 a = new Vector3(c, 0, s), b = new Vector3(-s, 0, c), m = y + Vector3.up * .008f; var g = new Mesh { name = "is" };
             g.vertices = new[] { m - a - b, m - a + b, m + a + b, m + a - b }; g.uv = new[] { new Vector2(u, v), new Vector2(u, v + e), new Vector2(u + e, v + e), new Vector2(u + e, v) }; g.triangles = new[] { 0, 1, 2, 0, 2, 3 }; g.RecalculateBounds(); return Nesne("Is", g, new[] { izMal }, kok, KatEfekt);
         }
-        Material izMal; public bool huzmeli = true; public Vector4 devAyak, cekirdekYer; int kare; public Material[] malzemeler; public readonly List<GameObject> tunel = new List<GameObject>(); Material lsM, laM, lcM;
+        Material izMal; public bool huzmeli = true, ince = true; public Vector3 sekYer, sekRenk; public Vector4 devAyak, cekirdekYer; int kare; public Material[] malzemeler; public readonly List<GameObject> tunel = new List<GameObject>(); Material lsM, laM, lcM;
 
         void GolgeKur(int b)
         {
@@ -109,10 +112,10 @@ namespace Santral
             }
             Shader.SetGlobalVector("_SPanoAyar", new Vector4(veri.panoOlcek, 1, 0, 0));
             // fener
-            const float menzil = 26; float ic = Mathf.Cos(9f * Mathf.Deg2Rad), dis = Mathf.Cos(29f * Mathf.Deg2Rad); Shader.SetGlobalVector("_SFener", new Vector4(fenerYer.x, fenerYer.y, fenerYer.z, 1f / (menzil * menzil))); Shader.SetGlobalVector("_SFenerYon", new Vector4(fenerYon.x, fenerYon.y, fenerYon.z, dis)); Shader.SetGlobalVector("_SFenerRenk", new Vector4(1f * fenerGuc, .93f * fenerGuc, .80f * fenerGuc, ic));
+            const float menzil = 26; float ic = Mathf.Cos(9f * Mathf.Deg2Rad), dis = Mathf.Cos(40f * Mathf.Deg2Rad); Shader.SetGlobalFloat("_SInce", ince ? 1 : 0); Shader.SetGlobalVector("_SSek", new Vector4(sekYer.x, sekYer.y, sekYer.z, 1f / 196)); Shader.SetGlobalVector("_SSekRenk", new Vector4(sekRenk.x, sekRenk.y, sekRenk.z, 0)); Shader.SetGlobalVector("_SFener", new Vector4(fenerYer.x, fenerYer.y, fenerYer.z, 1f / (menzil * menzil))); Shader.SetGlobalVector("_SFenerYon", new Vector4(fenerYon.x, fenerYon.y, fenerYon.z, dis)); Shader.SetGlobalVector("_SFenerRenk", new Vector4(1f * fenerGuc, .93f * fenerGuc, .80f * fenerGuc, ic));
             bool g = golgeAcik && fenerGuc > .01f; Shader.SetGlobalVector("_SGolgeAyar", new Vector4(g ? 1 : 0, 1f / menzil, 1.6f / golgeRT.width, 0)); if (g)
             {
-                golgeKam.transform.position = fenerYer; golgeKam.transform.rotation = Quaternion.LookRotation(fenerYon, fenerUst); golgeKam.fieldOfView = 60; golgeKam.aspect = 1; golgeKam.farClipPlane = menzil; Shader.SetGlobalMatrix("_SFenerVP", GL.GetGPUProjectionMatrix(golgeKam.projectionMatrix, true) * golgeKam.worldToCameraMatrix); golgeKam.RenderWithShader(golgeSh, "RenderType");
+                golgeKam.transform.position = fenerYer; golgeKam.transform.rotation = Quaternion.LookRotation(fenerYon, fenerUst); golgeKam.fieldOfView = 82; golgeKam.aspect = 1; golgeKam.farClipPlane = menzil; Shader.SetGlobalMatrix("_SFenerVP", GL.GetGPUProjectionMatrix(golgeKam.projectionMatrix, true) * golgeKam.worldToCameraMatrix); golgeKam.RenderWithShader(golgeSh, "RenderType");
                 // GetGPUProjectionMatrix doku yönünü (D3D/Metal'de ters V) kendisi hesaba katar
             }
             // suda yaratığın gerçek yansıması

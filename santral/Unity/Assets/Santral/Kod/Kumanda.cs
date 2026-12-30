@@ -15,7 +15,7 @@ namespace Santral
         public void Yerlestir()
         {
             float b = B, w = Screen.width, ic = Mathf.Max(4 * b, w * .06f); // çentik payı; düğmeler sağ alt köşede, bakış alanı boş kalır
-            Koy(Dugme.Ates, w - ic - 11 * b, 25 * b, 8.5f); Koy(Dugme.Kullan, w - ic - 32 * b, 29 * b, 7.2f); Koy(Dugme.Sarjor, w - ic - 25 * b, 9.5f * b, 4.8f); Koy(Dugme.Egil, w - ic - 5 * b, 8 * b, 4.8f); Koy(Dugme.Fener, w - ic - 4.6f * b, 77 * b, 4.4f);
+            Koy(Dugme.Ates, w - ic - 12.5f * b, 27 * b, 10.6f); Koy(Dugme.Kullan, w - ic - 35 * b, 31 * b, 7.2f); Koy(Dugme.Sarjor, w - ic - 28 * b, 9.5f * b, 4.8f); Koy(Dugme.Egil, w - ic - 5 * b, 8 * b, 4.8f); Koy(Dugme.Fener, w - ic - 4.6f * b, 77 * b, 4.4f);
         }
         void Koy(Dugme d, float x, float y, float r) { dugme[(int)d] = new Yer { o = new Vector2(x, y), r = r * B }; }
         int Bul(Vector2 p) { int en = -1; float ed = 1.3f; for (int i = 0; i < 5; i++) { if (!acik[i]) continue; float d = (p - dugme[i].o).magnitude / dugme[i].r * (i == (int)Dugme.Ates ? 1.15f : 1); if (d < ed) { ed = d; en = i; } } return en; }
