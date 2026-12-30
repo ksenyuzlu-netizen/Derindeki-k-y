@@ -80,7 +80,7 @@ namespace Santral
         }
 
         /// <summary>Yalnız deneme için: doğrudan avludan başlar.</summary>
-        void DisaridanBasla() { KacistanDevam(); kacis = 4; kepenkAcik = true; cikisKapi = YETER; yer = new Vector3(0, 0, 67.2f); yon = 0; Gec(Bolum.Final); sonT = -1; }
+        void DisaridanBasla() { KacistanDevam(); kacis = 4; kepenkAcik = true; cikisKapi = YETER; yer = new Vector3(0, 0, 67.2f); yon = 0; karart = 0; Gec(Bolum.Final); sonT = -1; }
 
         // ================================================================ dışarısı
         void CikisVur(float g) { kapiSarsHiz = 3.6f * g; cal("kapi_vur", new Vector3(0, 1.3f, 66.1f), g); sarsinti = Mathf.Max(sarsinti, .55f * g); korkuEk = .4f * g; kapiKor = 1; efekt("kapitoz", new Vector3(0, 2.2f, 66.5f), Vector3.forward); }
