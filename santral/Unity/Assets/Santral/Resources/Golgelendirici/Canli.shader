@@ -35,8 +35,17 @@ Shader "Santral/Canli"
             if (_Damar > 0.001)
             {   // cekirdekten yayilan sicak damarlar, islak deri ve sirt kenarindaki soluk cizgi
                 float u = distance(i.w, _SCekYer.xyz); float a = tex2D(_SGurultu, i.uv * 1.7).r, b = tex2D(_SGurultu, i.uv * 5.3 + 0.31).g; float dm = saturate(1 - abs(a - 0.5 + (b - 0.5) * 0.22) * 42.0); dm = dm * (0.25 + 0.75 * saturate((b - 0.35) * 3.0)); float dalga = 0.5 + 0.5 * sin(u * 8.0 - _SZaman * 5.2);
-                s.isima += float3(1.0, 0.17, 0.02) * (dm * exp(-u * 4.6) * dalga * _SCekYer.w * 3.2 * _Damar); float islak = saturate((a * 0.7 + b * 0.6 - 0.56) * 3.2); s.puruz = lerp(max(s.puruz, 0.38 * (1 - goz)), lerp(0.46, 0.08, goz), max(islak * 0.7, goz)); s.renk *= lerp(1, 0.6, islak);
-                float3 Vk = normalize(_WorldSpaceCameraPos - i.w); float kn = 1 - saturate(dot(s.n, Vk)); s.isima += Ortam(s.n) * (kn * kn * kn * 0.22 * arm.r);
+                s.isima += float3(1.0, 0.17, 0.02) * (dm * exp(-u * 4.6) * dalga * _SCekYer.w * 3.2 * _Damar); float islak = saturate((a * 0.7 + b * 0.6 - 0.56) * 3.2);
+                // cilali metal degil: kir baglamis, pullanmis, yer yer islak kabuk
+                float2 iu = i.uv * 13.0; float c0 = tex2D(_SGurultu, iu).b, cx = tex2D(_SGurultu, iu + float2(0.006, 0)).b, cy = tex2D(_SGurultu, iu + float2(0, 0.006)).b; float kab = (1 - goz) * saturate(2.2 - distance(i.w, _WorldSpaceCameraPos) * 0.18); s.n = normalize(s.n - (T * (cx - c0) + B * (cy - c0)) * (3.2 * kab));
+                float kirli = saturate((tex2D(_SGurultu, i.uv * 2.9 + 0.57).r * 0.75 + c0 * 0.55 - 0.42) * 3.4) * (1 - goz); float3 kum = lerp(float3(0.019, 0.015, 0.012), float3(0.050, 0.019, 0.008), saturate(b * 2.4 - 0.7)) * (0.22 + 0.85 * c0); s.renk = lerp(s.renk * (0.22 + 0.40 * c0), kum + d.rgb * 0.025, kirli); s.metal *= 1 - 0.38 * kirli; s.puruz = lerp(max(s.puruz, 0.50 * (1 - goz)), 0.88, kirli);
+                s.puruz = lerp(max(s.puruz, 0.38 * (1 - goz)), lerp(0.46, 0.08, goz), max(islak * 0.7, goz)); s.renk *= lerp(1, 0.6, islak);
+                float3 Vk = normalize(_WorldSpaceCameraPos - i.w); float kn = 1 - saturate(dot(s.n, Vk)); s.isima += Ortam(s.n) * (kn * kn * kn * 0.12 * arm.r);
+            }
+            if (_El > 0.5 && _Ayar.y < 0.5)
+            {   // eldiven burnunun dibinde: deri gozenegi, asinmis yerler
+                float2 eu = i.uv * 26.0; float e0 = tex2D(_SGurultu, eu).b, ex = tex2D(_SGurultu, eu + float2(0.005, 0)).b, ey = tex2D(_SGurultu, eu + float2(0, 0.005)).b, eb = tex2D(_SGurultu, i.uv * 1.9 + 0.2).r; 
+                s.n = normalize(s.n - (T * (ex - e0) + B * (ey - e0)) * 1.5); float asin = saturate((eb * 0.7 + e0 * 0.6 - 0.60) * 3.0); s.renk *= lerp(0.80 + 0.4 * e0, 1.35, asin); s.puruz = saturate(s.puruz + (e0 - 0.5) * 0.24 + asin * 0.12);
             }
             if (_Kivil > 0.001) { float ad = floor(_SZaman * 24.0) * 0.37; float g = tex2Dlod(_SGurultu, float4(i.w.xy * 0.31 + ad * float2(3.1, 5.7), 0, 3.5)).r - tex2Dlod(_SGurultu, float4(i.w.zy * 0.27 - ad * float2(4.3, 2.9), 0, 3.5)).g; float h = saturate(1 - abs(g) * 16.0); s.isima += float3(0.35, 0.65, 1.0) * ((h * h * h * 7.0 + 0.03) * _Kivil); }
             return float4(Aydinlat(s, IsikAc(Ortam(s.n)), i.w) * _Kisma, 1);

@@ -58,7 +58,7 @@ def malzeme(m,tur,ortY):
     if tur=='Mimari' and yol and doku_ad(yol) in YUK: ayar[1]=-YUK[doku_ad(yol)]; ayar[2]=1.5
     if n.startswith('yesil'): ayar[1]=.30
     if n.startswith('moloz'): renk=[.50,.46,.39]
-    for on,c in dict(barrel_03=(.58,.62,.62),Barrel_01=(.80,.70,.66),portable_generator=(.62,.58,.52),cardboard=(.66,.60,.52),painted_wooden_chair=(.62,.62,.60),sledgehammer=(.6,.55,.5),utility_box_02=(.72,.70,.64),ladder=(.6,.58,.54),metal_office=(.75,.74,.70)).items():   # yeni gibi duran esyayi soldur
+    for on,c in dict(barrel_03=(.58,.62,.62),Barrel_01=(.80,.70,.66),portable_generator=(.62,.58,.52),cardboard=(.66,.60,.52),painted_wooden_chair=(.62,.62,.60),sledgehammer=(.6,.55,.5),utility_box_02=(.72,.70,.64),ladder=(.6,.58,.54),metal_office=(.75,.74,.70),wooden_crate=(.42,.47,.48)).items():   # yeni gibi duran esyayi soldur
         if n.startswith(on): renk=list(c)
     boy=2048 if n.startswith('turbin') else 1024 if tur=='Mimari' or n in('sac','yesil','pas','baklava') or 'portable_gen' in n or 'utility_box_02' in n else 512
     if n.startswith('rollershutter'): renk=[renk[0]*.38,renk[1]*.36,renk[2]*.33]   # kirli, boyasi solmus kepenk

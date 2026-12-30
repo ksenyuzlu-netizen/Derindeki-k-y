@@ -49,12 +49,12 @@ float3 Huzme(float3 wp, float3 yon, float uz)
     float3 t = 0; float son = min(uz, 15.0);
     if (_SFenerRenk.r > 0.5 && _SEkran.z > 0.5)
     {
-        float4 q = mul(UNITY_MATRIX_VP, float4(wp, 1)); float2 px = (q.xy / q.w * 0.5 + 0.5) * _SEkran.xy; px = floor(px) + 0.5 + _SEkran.w * 5.588238; float g = frac(52.9829189 * frac(dot(px, float2(0.06711056, 0.00583715)))) * 0.6 + 0.2;   // duzenli serpme: kum gibi degil, ince sis gibi
+        float4 q = mul(UNITY_MATRIX_VP, float4(wp, 1)); float2 px = (q.xy / q.w * 0.5 + 0.5) * _SEkran.xy; px = floor(px) + 0.5 + _SEkran.w * 5.588238; float g = frac(52.9829189 * frac(dot(px, float2(0.06711056, 0.00583715)))) * 0.36 + 0.32;   // duzenli serpme: kum gibi degil, ince sis gibi
         float3 bas = _WorldSpaceCameraPos; float4 p0 = mul(_SFenerVP, float4(bas, 1)), p1 = mul(_SFenerVP, float4(bas + yon * son, 1)); float once = 0, top = 0;
         for (int i = 0; i < 5; i++)
         {
             float k = (i + g) * 0.2; k = k * k; float gen = ((i + 1) * (i + 1) - i * i) * 0.04 * son; float3 w = bas + yon * (son * k); float3 v = w - _SFener.xyz; float d2 = dot(v, v); float c = dot(v, _SFenerYon.xyz) * rsqrt(max(d2, 1e-4)); if (c < _SFenerYon.w) continue;
-            float4 p = lerp(p0, p1, k); float a = step(sqrt(d2) * _SGolgeAyar.y, tex2Dlod(_SGolge, float4(p.xy / max(p.w, 0.01) * 0.5 + 0.5, 0, 0)).r + (1 - _SGolgeAyar.x)); top += a * FenerSekil(c) / (d2 * 0.5 + 1.4) * gen;
+            float4 p = lerp(p0, p1, k); float a = saturate((tex2Dlod(_SGolge, float4(p.xy / max(p.w, 0.01) * 0.5 + 0.5, 0, 0)).r + (1 - _SGolgeAyar.x) - sqrt(d2) * _SGolgeAyar.y) * 40.0 + 0.5); top += a * FenerSekil(c) / (d2 * 0.5 + 1.4) * gen;
         }
         float duman = 0.55 + 0.9 * tex2Dlod(_SGurultu, float4(float2(wp.x + wp.z, wp.y) * 0.07 + _SZaman * float2(0.012, -0.008), 0, 2)).g; t += _SFenerRenk.rgb * (top * 0.0013 * duman);
     }
