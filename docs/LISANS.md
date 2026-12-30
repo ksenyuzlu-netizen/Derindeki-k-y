@@ -30,7 +30,6 @@ Lisans: https://polyhaven.com/license
 | service_pistol | Mateusz Sadek | https://polyhaven.com/a/service_pistol |
 | utility_box_01 | James Ray Cock | https://polyhaven.com/a/utility_box_01 |
 | utility_box_02 | James Ray Cock | https://polyhaven.com/a/utility_box_02 |
-| vintage_flashlight | Omar M. El-Safy | https://polyhaven.com/a/vintage_flashlight |
 | vintage_radio_transceiver | Mateusz Sadek | https://polyhaven.com/a/vintage_radio_transceiver |
 | worn_metal_rack | Luca B | https://polyhaven.com/a/worn_metal_rack |
 
@@ -115,11 +114,11 @@ Kayıtlar kesildi, katmanlandı ve yeniden işlendi; oyuna ham hâliyle girmedi.
 
 ## Bu projede yapılanlar
 
-Yaratığın hareketleri, eller, mekân, ışık haritaları, gölgelendiriciler, müzik, sentez sesler, simgeler ve başlık yazısı bu projede kodla üretildi. Yazı tipi kullanılmadı.
+Yaratığın hareketleri, el feneri, türbinlerin şekli, mekân, ışık haritaları, gölgelendiriciler, müzik, sentez sesler, simgeler ve başlık yazısı bu projede kodla üretildi. Yazı tipi kullanılmadı.
 
-## Yaratığın üretiminde kullanılan açık modeller
+## Yaratık, eldivenler ve türbin boyasında kullanılan açık modeller
 
-Yaratığın resmi, şekli ve boyası bu projede, aşağıdaki açık modeller bu makinede çalıştırılarak üretildi. Modellerin kendisi oyunun içinde ve depoda yok.
+Yaratığın ve eldivenlerin resmi, şekli ve boyası ile türbinlerin boyası bu projede, aşağıdaki açık modeller bu makinede çalıştırılarak üretildi. Modellerin kendisi oyunun içinde ve depoda yok.
 
 | Model | İş | Lisans | Kaynak |
 |---|---|---|---|

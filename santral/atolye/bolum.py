@@ -152,11 +152,18 @@ for i in range(3):   # havuza inen basamaklar
         for q in((-xi,xi,za,za+.32),(-xi,xi,zb-.32,zb),(-xi,-xo,za+.32,zb-.32),(xo,xi,za+.32,zb-.32)): yuzey([(q[0],y1,q[2]),(q[1],y1,q[2]),(q[1],y1,q[3]),(q[0],y1,q[3])],ZEMIN,Z,max(1,int((q[1]-q[0])/2)),max(1,int((q[3]-q[2])/2)))
 xi=HX-.64; yuzey([(-xi,D,H0+.64),(xi,D,H0+.64),(xi,D,H1-.64),(-xi,D,H1-.64)],ZEMIN,Z,6,12)
 kutu(-X-.5,-X,-1,H,A,B_); kutu(X,X+.5,-1,H,A,B_); kutu(-X,1.5,-1,H,33.6,33.61); kutu(3.5,X,-1,H,33.,33.6); kutu(-X,-1.4,-1,H,B_,B_+.5); kutu(1.4,X,-1,H,B_,B_+.5)
-for zt in(44.5,50.,55.5):   # turbin-jenerator
-    silindir(0,D,.10,zt,1.95,1.95,KALIP,Z,48); silindir(0,.10,1.55,zt,1.62,1.62,YESIL,Z,48); silindir(0,1.55,1.68,zt,1.74,1.74,PAS,Z,48); silindir(0,1.68,2.05,zt,1.45,1.15,YESIL,Z,48); silindir(0,2.05,2.60,zt,.62,.55,SAC,Z,32); silindir(0,2.60,2.75,zt,.70,.70,PAS,Z,32,False)
-    for k in range(16):
-        a=k*math.pi/8; c,s=math.cos(a),math.sin(a); o=blok(-.035,.035,.14,1.5,1.60,1.72,YESIL,Z,.008,False); o.data.transform(Matrix.Translation(b(0,0,zt))@Matrix.Rotation(-a,4,'Z')); silindir(1.68*c,1.68,1.73,zt+1.68*s,.028,.028,PAS,Z,6,False)
-    boru([(1.55,.8,zt),(2.35,.8,zt),(2.35,-.5,zt)],.16,PAS,Z,14); kutu(1.5,2.5,-.5,.95,zt-.18,zt+.18); boru([(-.3,2.7,zt),(-.3,3.4,zt),(-.3,3.4,zt+1.6),(-.3,8.2,zt+1.6)],.05,SAC,Z,8)
+for no,zt in enumerate((44.5,50.,55.5)):   # turbin-jenerator (atolye/turbin.py)
+    silindir(0,D,.10,zt,1.95,1.95,KALIP,Z,48); SIL.extend([[0,zt,1.62,.10,1.55],[0,zt,1.79,1.52,1.63],[0,zt,1.45,1.63,2.05],[0,zt,.72,2.05,2.76]])
+    esya('turbin',0,.10,zt,(25,-8,62)[no],1,Z); kutu(1.5,2.5,-.5,.95,zt-.18,zt+.18)
+    boru([(1.45,.8,zt),(2.35,.8,zt),(2.35,-.5,zt)],.16,PAS,Z,16); [boru([(x,.8,zt),(x+.05,.8,zt)],.225,PAS,Z,20) for x in(1.66,1.73,1.98)]; boru([(2.35,.42,zt),(2.35,.47,zt)],.225,PAS,Z,20); boru([(2.35,.34,zt),(2.35,.39,zt)],.225,PAS,Z,20)
+    # guverte korkulugu: bir yani kirik ve egik
+    n=14; Q=lambda k,y,r=1.70:(r*math.cos(k*2*math.pi/n+.2),y,zt+r*math.sin(k*2*math.pi/n+.2))
+    for k in range(n):
+        if (k+no*5)%n in(3,4): continue
+        eg=.16 if (k+no*5)%n in(2,5) else 0; boru([Q(k,1.60),Q(k,2.42-eg*.4,1.70+eg)],.017,SARI,Z,6)['mimari']=0
+        if (k+no*5)%n!=2:
+            e2=.16 if (k+1+no*5)%n in(2,5) else 0; [boru([Q(k,h-eg*.4,1.70+eg*w),Q(k+.5,h-(eg+e2)*.2,1.745+(eg+e2)*w/2),Q(k+1,h-e2*.4,1.70+e2*w)],.017,SARI,Z,6,.3).__setitem__('mimari',0) for h,w in((2.42,1),(2.02,.5))]
+    boru([(-.3,2.7,zt),(-.3,3.4,zt),(-.3,3.4,zt+1.6),(-.3,8.2,zt+1.6)],.05,SAC,Z,8)
     [kablo((.2*k,2.7,zt+.1),(3.5*k,8.1,zt+2.0),.5,Z,.026,12) for k in(-1,1)]
 for i in range(6):      # kolonlar ve vinc kirisi
     z=36.6+i*5.3

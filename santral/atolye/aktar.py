@@ -51,7 +51,7 @@ def malzeme(m,tur,ortY):
     if n.startswith('hanging_industrial_lamp_glass'): renk=[.35,.33,.3]; ayar=[.25,0,0,1.]; isima=[5.1,4.1,2.65,2.] if ortY>3 else isima
     if n.startswith('mounted_fluorescent_lights_glass'): isima=[2.0,2.4,2.6,1.]
     if n.startswith('security_light_glass') or n.startswith('security_light_bulb'): isima=[1.8,.09,.03,3.]
-    boy=1024 if tur=='Mimari' or n in('sac','yesil','pas','baklava') or 'portable_gen' in n or 'utility_box_02' in n else 512
+    boy=2048 if n.startswith('turbin') else 1024 if tur=='Mimari' or n in('sac','yesil','pas','baklava') or 'portable_gen' in n or 'utility_box_02' in n else 512
     if n.startswith('rollershutter'): renk=[renk[0]*.38,renk[1]*.36,renk[2]*.33]   # kirli, boyasi solmus kepenk
     MAL.append(dict(ad=n,tur=tur,doku=doku(yol,boy) if yol else '',renk=renk,ayar=ayar,isima=isima)); return len(MAL)-1
 def modeller():

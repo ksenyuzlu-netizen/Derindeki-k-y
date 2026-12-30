@@ -1,4 +1,4 @@
-"""Hareketli esyalar: tabanca, fener, mermi kutusu, ilk yardim, kapi, sigorta, salter kolu. python esya_aktar.py <kaynaklar> <Resources>"""
+"""Hareketli esyalar (fener: el_feneri.py): tabanca, mermi kutusu, ilk yardim, kapi, sigorta, salter kolu. python esya_aktar.py <kaynaklar> <Resources>"""
 import bpy, bmesh, sys, os, math, shutil, numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image
@@ -21,7 +21,6 @@ def dokular(n,on,ad,boy):
 R=Matrix.Rotation(-math.pi/2,4,'Z'); q=yukle('service_pistol'); g=lambda *a:[q['service_pistol_'+k] for k in a]
 W('tabanca',bicim.ayikla(birles(g('pistol_a','hammer_a','trigger_a'),R,9000))); W('surgu',bicim.ayikla(birles(g('slide_a'),R)))
 W('sarjor',bicim.ayikla(birles(g('magazine_loaded'),R@Matrix.Translation((.098,0,-.004)),2500))); dokular('service_pistol','service_pistol','tabanca',1024)
-q=yukle('vintage_flashlight'); o=birles(list(q.values())); d=bicim.ayikla(o); W('fener',d,[d['F'][d['mat']==i] for i in range(len(o.data.materials))]); print([m.name for m in o.data.materials]); v=d['P']; s=(v[:,1]>.095)&(v[:,2]>-.10)&(v[:,2]<.05); print('sap',v[s].min(0),v[s].max(0),'mercek z',v[:,2].max()); dokular('vintage_flashlight','vintage_flashlight','fener',1024)
 q=yukle('ammo_box'); W('mermi',bicim.ayikla(birles(list(q.values()),Matrix.Scale(.8,4)))); dokular('ammo_box','ammo_box','mermi',512)
 q=yukle('medical_box'); W('ilkyardim',bicim.ayikla(birles(list(q.values()),Matrix.Scale(.62,4)))); dokular('medical_box','medical_box','ilkyardim',512)
 q=yukle('rollershutter_door'); W('panjur',bicim.ayikla(birles([q['rollershutter_door']],Matrix.Diagonal((2.02/1.08,.5,2.66/2.4,1)))))
