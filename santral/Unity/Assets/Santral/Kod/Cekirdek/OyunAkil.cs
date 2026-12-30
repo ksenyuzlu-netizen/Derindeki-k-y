@@ -188,7 +188,7 @@ namespace Santral
         {
             switch (bolum)
             {
-                case Bolum.Baslik: karart = Mathf.MoveTowards(karart, .0f, dt * .5f); yer = nokta["baslangic"] + new Vector3(.35f, 0, 3.2f); BaslikSiluet(); yon = -.16f + Mathf.Sin(zaman * .21f) * .05f; egim = -.02f + Mathf.Sin(zaman * .33f) * .012f; fenerAcik = false; if (g.dokun && sure > .4f) { Sifirla(); Gec(Bolum.Kesif); cal("kepenk_kapan", yer + new Vector3(0, 1.4f, -1.6f), 1); } break;
+                case Bolum.Baslik: karart = Mathf.MoveTowards(karart, .0f, dt * .5f); yer = nokta["baslangic"] + new Vector3(.35f, 0, .8f); BaslikSiluet(); yon = -.16f + Mathf.Sin(zaman * .21f) * .05f; egim = -.02f + Mathf.Sin(zaman * .33f) * .012f; fenerAcik = false; if (g.dokun && sure > .4f) { Sifirla(); Gec(Bolum.Kesif); cal("kepenk_kapan", yer + new Vector3(0, 1.4f, -1.6f), 1); } break;
                 case Bolum.Kesif:
                     karart = Mathf.MoveTowards(karart, 0, dt * (sure < 1.2f ? 0 : .45f)); if (sure > 2.4f && Bir("carpma")) sarsinti = .8f; if (yer.z > 7 && Bir("g1")) cal("gicir", new Vector3(0, 2, 34), .8f); if (yer.z > 11.5f && Bir("t1")) { siluet = 0; cal("patla", new Vector3(0, 2.3f, 18.9f), .6f); efekt("kivilcim", new Vector3(0, 2.3f, 18.9f), Vector3.down); } if (siluet >= 0) Siluet(dt); if (silahVar && Bir("oda")) odaT = 0; if (odaT >= 0) Oda(dt); if (yer.z > 17 && Bir("g2")) cal("dev_miril", new Vector3(1.5f, 2, 40), .9f); if (yer.z > 25.2f && Bir("g3")) cal("dev_adim", new Vector3(4, 0, 46), .7f); if (silahVar && Bir("g4")) cal("tas", new Vector3(-6, 3, 40), .8f);
                     if (pencere >= 0) Pencere(dt); if (anaHedef > 0 && tekrar > 0 && !devVar && pencere > 2) { tekrar -= dt; if (tekrar <= 0) { cal("guc_gel", new Vector3(0, 4, 40), 1); } }
