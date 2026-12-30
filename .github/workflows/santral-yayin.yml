@@ -1,4 +1,4 @@
-# Santral'i yayimlar: santral/yayin.json icindeki Unity paylasim kimliginden derlemeyi alir, gh-pages/santral klasorune koyar.
+# Santral'i yayimlar: santral/yayin.json icindeki Unity paylasim kimliginden derlemeyi alir, gh-pages/santral-deneme klasorune koyar; denenince santral klasorune elle tasinir.
 # Gizli anahtar kullanmaz. Derindeki Koy dosyalarina dokunmaz.
 name: Santral yayin
 on:
@@ -32,7 +32,7 @@ jobs:
           set -euo pipefail
           kok=$(dirname "$(find oyun -name index.html | head -1)"); test -d "$kok/Build"
           test -z "$(find "$kok" -type f -size +99M)"
-          rm -rf site/santral; cp -r "$kok" site/santral; cp kaynak/santral/yayin.json site/santral/surum.json
-          cd site; test -z "$(git status --porcelain -- . ':!santral')"
+          rm -rf site/santral-deneme; cp -r "$kok" site/santral-deneme; cp kaynak/santral/yayin.json site/santral-deneme/surum.json
+          cd site; test -z "$(git status --porcelain -- . ':!santral-deneme')"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add santral; git commit -qm "Santral derleme $(jq -r .derleme santral/surum.json)"; git push -q origin gh-pages
+          git add santral-deneme; git commit -qm "Santral deneme $(jq -r .derleme santral-deneme/surum.json)"; git push -q origin gh-pages
