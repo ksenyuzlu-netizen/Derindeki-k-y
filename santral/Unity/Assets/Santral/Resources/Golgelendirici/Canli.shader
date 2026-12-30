@@ -1,15 +1,15 @@
 Shader "Santral/Canli"
 {
-    Properties { _MainTex ("Renk", 2D) = "gray" {} _Nor ("Normal", 2D) = "bump" {} _Arm ("ARM", 2D) = "white" {} _Renk ("Carpan", Vector) = (1,1,1,1) _Ayar ("puruz, metal, normal, islak", Vector) = (1,0,1,0) _Isima ("isima", Vector) = (0,0,0,0) _Kivil ("elektrik", Float) = 0 _Kisma ("yuzey kisma", Float) = 1 _El ("elde", Float) = 0 _Damar ("damar isigi", Float) = 0 _Cam ("goz cami", Float) = 0 }
+    Properties { _MainTex ("Renk", 2D) = "gray" {} _Nor ("Normal", 2D) = "bump" {} _Arm ("ARM", 2D) = "white" {} _Renk ("Carpan", Vector) = (1,1,1,1) _Ayar ("puruz, metal, normal, islak", Vector) = (1,0,1,0) _Isima ("isima", Vector) = (0,0,0,0) _Kivil ("elektrik", Float) = 0 _Kisma ("yuzey kisma", Float) = 1 _El ("elde", Float) = 0 _Damar ("damar isigi", Float) = 0 _Cam ("goz cami", Float) = 0 _Hasar ("yara", Float) = 0 _Vurus ("isabet", Float) = 0 }
     SubShader { Tags { "RenderType"="Opaque" "Queue"="Geometry" } Pass { Cull Back
         CGPROGRAM
         #pragma target 3.0
         #pragma vertex vert
         #pragma fragment frag
         #include "Santral.cginc"
-        sampler2D _MainTex, _Nor, _Arm; float4 _Renk, _Ayar, _Isima; float4 _Ortam[6]; float _Kivil, _Kisma, _El, _Damar, _Cam;
-        struct G { float4 v : POSITION; float3 n : NORMAL; float4 t : TANGENT; float2 uv : TEXCOORD0; };
-        struct F { float4 p : SV_POSITION; float2 uv : TEXCOORD0; float3 w : TEXCOORD1; float3 n : TEXCOORD2; float4 t : TEXCOORD3; };
+        sampler2D _MainTex, _Nor, _Arm; float4 _Renk, _Ayar, _Isima; float4 _Ortam[6]; float _Kivil, _Kisma, _El, _Damar, _Cam, _Hasar, _Vurus;
+        struct G { float4 v : POSITION; float3 n : NORMAL; float4 t : TANGENT; float2 uv : TEXCOORD0; float3 bag : TEXCOORD1; };
+        struct F { float4 p : SV_POSITION; float2 uv : TEXCOORD0; float3 w : TEXCOORD1; float3 n : TEXCOORD2; float4 t : TEXCOORD3; float3 bag : TEXCOORD4; };
         F vert(G i) { F o; o.p = UnityObjectToClipPos(i.v);
             if (_El > 0.5) {   // eldeki esya: kendi gorus acisi, derinligi one sikisik (duvara girmez)
                 o.p.xy *= _El;
@@ -19,7 +19,7 @@ Shader "Santral/Canli"
                 o.p.z = -o.p.w + (o.p.z + o.p.w) * 0.12;
             #endif
             }
-            o.uv = i.uv; o.w = mul(unity_ObjectToWorld, i.v).xyz; o.n = UnityObjectToWorldNormal(i.n); o.t = float4(mul((float3x3)unity_ObjectToWorld, i.t.xyz), i.t.w); return o; }
+            o.bag = i.bag; o.uv = i.uv; o.w = mul(unity_ObjectToWorld, i.v).xyz; o.n = UnityObjectToWorldNormal(i.n); o.t = float4(mul((float3x3)unity_ObjectToWorld, i.t.xyz), i.t.w); return o; }
         float3 Ortam(float3 n) { float3 k = n * n; float3 r = k.x * (n.x > 0 ? _Ortam[0].rgb : _Ortam[1].rgb); r += k.y * (n.y > 0 ? _Ortam[2].rgb : _Ortam[3].rgb); r += k.z * (n.z > 0 ? _Ortam[4].rgb : _Ortam[5].rgb); return r; }
         float4 frag(F i) : SV_Target
         {
@@ -40,6 +40,12 @@ Shader "Santral/Canli"
                 float2 iu = i.uv * 13.0; float c0 = tex2D(_SGurultu, iu).b, cx = tex2D(_SGurultu, iu + float2(0.006, 0)).b, cy = tex2D(_SGurultu, iu + float2(0, 0.006)).b; float kab = (1 - goz) * saturate(2.2 - distance(i.w, _WorldSpaceCameraPos) * 0.18); s.n = normalize(s.n - (T * (cx - c0) + B * (cy - c0)) * (3.2 * kab));
                 float kirli = saturate((tex2D(_SGurultu, i.uv * 2.9 + 0.57).r * 0.75 + c0 * 0.55 - 0.42) * 3.4) * (1 - goz); float3 kum = lerp(float3(0.019, 0.015, 0.012), float3(0.050, 0.019, 0.008), saturate(b * 2.4 - 0.7)) * (0.22 + 0.85 * c0); s.renk = lerp(s.renk * (0.22 + 0.40 * c0), kum + d.rgb * 0.025, kirli); s.metal *= 1 - 0.38 * kirli; s.puruz = lerp(max(s.puruz, 0.50 * (1 - goz)), 0.88, kirli);
                 s.puruz = lerp(max(s.puruz, 0.38 * (1 - goz)), lerp(0.46, 0.08, goz), max(islak * 0.7, goz)); s.renk *= lerp(1, 0.6, islak);
+                if (_Hasar + _Vurus > 0.01)
+                {   // vuruldukca kabuk catlar: catlagin ici kor, kenari komur
+                    float3 g = i.bag; float n0 = tex2Dlod(_SGurultu, float4(g.xy * 0.33 + 0.13, 0, 1)).r - tex2Dlod(_SGurultu, float4(g.zy * 0.39 + 0.57, 0, 1)).g, n1 = tex2Dlod(_SGurultu, float4(g.zy * 0.95 + 0.21, 0, 1)).r - tex2Dlod(_SGurultu, float4(g.xy * 0.88 + 0.73, 0, 1)).g, bol = tex2Dlod(_SGurultu, float4(g.xz * 0.47 + g.y * 0.31, 0, 2)).b;
+                    float yay = saturate((_Hasar * 1.35 - bol + 0.05) * 3.5) * (1 - goz); float uz = distance(i.w, _WorldSpaceCameraPos), jt = (c0 - 0.5) * 0.028 * saturate(1.6 - uz * 0.3); float cz = min(abs(n0 + jt), abs(n1 + jt) * 1.5 + 0.004 + uz * 0.0022); float gen = lerp(0.009, 0.026, _Hasar) * (1 + uz * 0.05), ic = saturate(1 - cz / gen) * yay, dis = saturate(1 - cz / (gen * 3.2)) * yay;
+                    s.renk *= 1 - 0.85 * dis; s.puruz = lerp(s.puruz, 0.9, dis); float at = 0.65 + 0.35 * sin(_SZaman * 3.1 + bol * 14.0); s.isima += lerp(float3(0.75, 0.07, 0.008), float3(1.0, 0.26, 0.04), ic * ic) * (ic * (0.95 + 1.6 * _Vurus) * at * min(_SCekYer.w + 0.25, 1.6)); s.isima += float3(1.0, 0.24, 0.04) * (_Vurus * exp(-u * 3.6) * 0.35 * (0.3 + c0));
+                }
                 float3 Vk = normalize(_WorldSpaceCameraPos - i.w); float kn = 1 - saturate(dot(s.n, Vk)); s.isima += Ortam(s.n) * (kn * kn * kn * 0.12 * arm.r);
             }
             if (_El > 0.5 && _Ayar.y < 0.5)

@@ -25,7 +25,7 @@ float FenerGolge(float3 wp, float nl)
     s += step(d, tex2Dlod(_SGolge, float4(uv + float2(-0.7, -0.35) * t, 0, 0)).r); s += step(d, tex2Dlod(_SGolge, float4(uv + float2(0.35, -0.7) * t, 0, 0)).r);
     s += step(d, tex2Dlod(_SGolge, float4(uv + float2(0.7, 0.35) * t, 0, 0)).r); s += step(d, tex2Dlod(_SGolge, float4(uv + float2(-0.35, 0.7) * t, 0, 0)).r);
     // mercegin kiri ve cizigi isik lekesinde gorunur
-    float2 m = uv - 0.5; float kir = tex2Dlod(_SGurultu, float4(uv * 0.55, 0, 1.0)).r; float halka = 0.5 + 0.5 * sin(length(m) * 74.0); return s * 0.25 * (0.66 + 0.62 * kir) * (0.90 + 0.10 * halka);
+    float2 m = uv - 0.5; float kir = tex2Dlod(_SGurultu, float4(uv * 0.55, 0, 1.0)).r; float halka = 0.5 + 0.5 * sin(length(m) * 74.0); float2 tel = float2(m.x * 0.86 + m.y * 0.5, m.y * 0.86 - m.x * 0.5); float iz = exp(-tel.x * tel.x * 2600.0 - tel.y * tel.y * 260.0); return s * 0.25 * (0.52 + 0.80 * kir) * (0.84 + 0.16 * halka) * (1.0 - 0.30 * iz);
 }
 float FenerSekil(float c)
 {   // sicak merkez, halka ve yumusak kenar

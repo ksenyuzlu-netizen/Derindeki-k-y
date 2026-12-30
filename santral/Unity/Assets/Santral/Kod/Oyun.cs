@@ -9,7 +9,7 @@ namespace Santral
     public class Oyun : MonoBehaviour
     {
         class EsyaG { public Esya e; public Transform t, kol; public Material[] m; public int no; }
-        public OyunAkil o; Dunya d; Parcaciklar p; Goruntu g; DevGorunum dv; Sesler ses; Kumanda k; Arayuz ar; Transform elSag, elSol, surgu, panjur, salKam; readonly List<EsyaG> esya = new List<EsyaG>(); Material[] elMal; Material fenerCam; readonly Vector4[] ortam = new Vector4[6], elOrtam = new Vector4[6]; bool basladi, hazir; float namluIsik, kivIsik, tozBek, sicraIsik; Vector3 kivYer, cikisYer; string hata, ariza; float kivBek; Vector3 sars; int kareNo; static Oyun ben; const float EL = 1.1887f; Vector3 fYer, fYon; float sekUz = 4; float patIsik, atesSure, alevBek; Vector3 patYer; readonly List<Transform> varil = new List<Transform>(); readonly List<GameObject> varilIz = new List<GameObject>(); Material varilMal;
+        public OyunAkil o; Dunya d; Parcaciklar p; Goruntu g; DevGorunum dv; Sesler ses; Kumanda k; Arayuz ar; Transform elSag, elSol, surgu, panjur, salKam; readonly List<EsyaG> esya = new List<EsyaG>(); Material[] elMal; Material fenerCam; readonly Vector4[] ortam = new Vector4[6], elOrtam = new Vector4[6]; bool basladi, hazir; float namluIsik, kivIsik, tozBek, sicraIsik; Vector3 kivYer, cikisYer; string hata, ariza; float kivBek; Vector3 sars; int kareNo; static Oyun ben; const float EL = 1.1887f; Vector3 fYer, fYon; float sekUz = 4, alisma = 1; Vector3 fSal = Vector3.forward, fHiz; float patIsik, atesSure, alevBek; Vector3 patYer; readonly List<Transform> varil = new List<Transform>(); readonly List<GameObject> varilIz = new List<GameObject>(); Material varilMal;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Basla() { if (ben != null) return; var g = new GameObject("Oyun"); DontDestroyOnLoad(g); ben = g.AddComponent<Oyun>(); }
@@ -24,7 +24,7 @@ namespace Santral
 
         void Kur()
         {
-            o = new OyunAkil(d.harita, d.nokta, d.noktaYon, Environment.TickCount & 0xffff); { string ad = Application.absoluteURL ?? ""; o.dene = ad.EndsWith("#oda") ? "oda" : ad.EndsWith("#salon") ? "salon" : null; } o.cal = (a, q, s) => { if (ses != null) ses.Cal(a, q, s); }; o.efekt = Efekt; p.damla = q => { if (UnityEngine.Random.value < .3f) d.Halka(q, .25f); };
+            o = new OyunAkil(d.harita, d.nokta, d.noktaYon, Environment.TickCount & 0xffff); { string ad = Application.absoluteURL ?? ""; o.dene = ad.EndsWith("#oda") ? "oda" : ad.EndsWith("#salon") ? "salon" : ad.EndsWith("#yara") ? "yara" : null; } o.cal = (a, q, s) => { if (ses != null) ses.Cal(a, q, s); }; o.efekt = Efekt; p.damla = q => { if (UnityEngine.Random.value < .3f) d.Halka(q, .25f); };
             Material E(string dk, Vector4 r, Vector4 a) => d.Mal("Canli", dk, r, a); var bir = Vector4.one; var doku = new Vector4(1, 1, 1, 0);
             var me = E("el", bir, new Vector4(1, 0, 1, 0)); var mt = E("tabanca", bir, doku); var mf = E("fener", bir, doku); fenerCam = E("", new Vector4(.1f, .1f, .1f, 1), new Vector4(.2f, 0, 0, 0)); elMal = new[] { me, mt, mf, fenerCam }; foreach (var m in elMal) m.SetFloat("_El", EL);
             salKam = new GameObject("Eller").transform; salKam.SetParent(d.kok, false); elSag = El("el_sag", new[] { me }, salKam); El("tabanca", new[] { mt }, elSag); surgu = El("surgu", new[] { mt }, elSag); elSol = El("el_sol", new[] { me }, salKam); El("fener", new[] { mf, fenerCam }, elSol);
@@ -43,6 +43,11 @@ namespace Santral
                     esya.Add(y); EsyaIsik(y);
                 }
             }; yenile();
+        }
+        Vector3 FenerYonu(Transform kam, float dt)
+        {   // fener elde durur: başı biraz geriden izler, el titrer; korkunca titreme artar
+            Vector3 he = (kam.forward + kam.right * .018f + kam.up * .012f).normalized; float s = Mathf.Min(dt, .033f); fHiz += ((he - fSal) * 210 - fHiz * 21) * s; fSal += fHiz * s; if ((fSal - he).sqrMagnitude > .09f || !(fSal.sqrMagnitude > .1f)) { fSal = he + Vector3.ClampMagnitude(fSal - he, .3f); if (!(fSal.sqrMagnitude > .1f)) { fSal = he; fHiz = Vector3.zero; } }
+            float z = o.zaman, k = .0035f + .011f * o.korku; return (fSal + kam.right * ((Mathf.Sin(z * 1.7f) + .5f * Mathf.Sin(z * 9.1f)) * k) + kam.up * ((Mathf.Sin(z * 2.3f + 1) + .5f * Mathf.Sin(z * 11.7f)) * k)).normalized;
         }
         void EsyaIsik(EsyaG x) { d.Ortam(x.t.position + Vector3.up * .15f, ortam); foreach (var m in x.m) m.SetVectorArray("_Ortam", ortam); }
         Transform El(string ad, Material[] m, Transform ust) { return d.Nesne(ad, Okuyucu.Model("Model/" + ad, true), m, ust, Dunya.KatEl).transform; }
@@ -67,9 +72,11 @@ namespace Santral
             // eller
             bool elGor = o.bolum != Bolum.Baslik && o.bolum != Bolum.Son; if (salKam.gameObject.activeSelf != elGor) salKam.gameObject.SetActive(elGor); salKam.position = kam.position; salKam.rotation = kam.rotation; var ta = o.Tabanca(); var fe = o.Fener(); if (elSag.gameObject.activeSelf != o.silahVar) elSag.gameObject.SetActive(o.silahVar); elSag.localPosition = ta.yer; elSag.localRotation = Quaternion.Euler(ta.aci); surgu.localPosition = new Vector3(0, 0, -.026f * ta.surgu); elSol.localPosition = fe.yer; elSol.localRotation = Quaternion.Euler(fe.aci);
             float fg = o.bolum == Bolum.Baslik ? 0 : 52 * o.fenerGuc; d.Ortam(kam.position, elOrtam); float ek = .12f + .88f * fg / 52, nam = namluIsik > 0 ? 3.5f : 0; float[] kt = { 1, .7f, 1.3f, .35f, 1.1f, .6f }; for (int i = 0; i < 6; i++) elOrtam[i] = elOrtam[i] * .8f + new Vector4(.045f, .042f, .037f, 0) * (kt[i] * ek) + new Vector4(.5f, .28f, .1f, 0) * (nam * kt[i] * .35f); foreach (var m in elMal) m.SetVectorArray("_Ortam", elOrtam); fenerCam.SetVector("_Isima", new Vector4(5, 4.6f, 3.9f, 0) * o.fenerGuc);
-            fYer = kam.position - kam.right * .26f - kam.up * .20f + kam.forward * .46f; fYon = (kam.forward + kam.right * .018f + kam.up * .012f).normalized; if (h_(kam.position, fYer)) fYer = kam.position + kam.forward * .12f;
+            fYer = kam.position - kam.right * .26f - kam.up * .20f + kam.forward * .46f; fYon = FenerYonu(kam, dt); if (h_(kam.position, fYer)) fYer = kam.position + kam.forward * .12f;
             // fenerin çarptığı yüzeyden odaya geri seken ışık
-            { Vector3 sn, sy = kam.position, tv = kam.forward; float su = Mathf.Min(14, d.harita.Isin(sy, tv, 14, out sn)); if (tv.y > .01f) su = Mathf.Min(su, ((kam.position.z < 24 ? 3.1f : kam.position.z < 33.3f ? 3.5f : 11) - sy.y) / tv.y); sekUz = Mathf.Lerp(sekUz, su, 1 - Mathf.Exp(-dt * 11)); float sk = fg * .0246f * (sekUz * sekUz + .8f) / (.45f * sekUz * sekUz + 5.5f); d.sekYer = sy + tv * Mathf.Max(.2f, sekUz - .45f); d.sekRenk = new Vector3(1, .9f, .74f) * sk; }
+            { Vector3 sn, sy = kam.position, tv = kam.forward; float su = Mathf.Min(14, d.harita.Isin(sy, tv, 14, out sn)); if (tv.y > .01f) su = Mathf.Min(su, ((kam.position.z < 24 ? 3.1f : kam.position.z < 33.3f ? 3.5f : 11) - sy.y) / tv.y); sekUz = Mathf.Lerp(sekUz, su, 1 - Mathf.Exp(-dt * 11)); float sk = fg * .0246f * (sekUz * sekUz + .8f) / (.45f * sekUz * sekUz + 5.5f); 
+              { float u2 = sekUz * sekUz, ay = .10f + .62f * (fg / 52) * 10 / (.45f * u2 + 5.5f + 9 / (u2 + .8f)) + (kam.position.z > 33.3f ? .15f * o.AnaGuc : .04f * o.gucSabit), he = .61f * Mathf.Pow(ay, -.4f); alisma = Mathf.Lerp(alisma, he, 1 - Mathf.Exp(-dt * (he < alisma ? 3.4f : .75f))); g.poz = 4.8f * alisma; }   // göz ışığa çabuk, karanlığa yavaş alışır
+              d.sekYer = sy + tv * Mathf.Max(.2f, sekUz - .45f); d.sekRenk = new Vector3(1, .9f, .74f) * sk; }
             // hareketli ışıklar: çekirdek, namlu, kıvılcım, elektrikli su
             NoktaIsik(0, o.devVar ? o.devCekirdek + new Vector3(Mathf.Sin(o.devYon), 0, Mathf.Cos(o.devYon)) * .28f : Vector3.zero, 6.5f, o.devVar ? new Vector3(.75f, .24f, .045f) * dv.Cg : Vector3.zero); namluIsik -= dt; bool yuz = o.tutulma >= 0 || o.bolum == Bolum.Final && o.devVar; if (namluIsik > 0 || !yuz) NoktaIsik(1, NamluYer(), 13, namluIsik > 0 ? new Vector3(17, 9.5f, 4.2f) : Vector3.zero); else NoktaIsik(1, kam.position + kam.right * .42f - kam.up * .22f + kam.forward * .1f, 5, new Vector3(1.5f, 1.35f, 1.1f) * (.25f + .75f * o.fenerGuc)); kivIsik = Mathf.Max(0, kivIsik - dt * 4); patIsik = Mathf.Max(0, patIsik - dt * 1.9f); atesSure -= dt; bool alev = patIsik > 0 || atesSure > 0; if (alev && !(kivIsik > .2f && patIsik < .2f)) { float tt = .72f + .5f * (Mathf.PerlinNoise(z * 9, 4) - .3f); NoktaIsik(2, patYer + Vector3.up * (.7f + .2f * tt), 15, new Vector3(30, 14, 4.5f) * (patIsik * patIsik * 1.6f + .055f * Mathf.Clamp01(atesSure * .35f) * tt)); } else NoktaIsik(2, kivYer, 7, new Vector3(4, 6, 10) * (kivIsik * (Mathf.Sin(z * 90) > 0 ? 1 : .4f)));
             if (atesSure > 0 && (alevBek -= dt) <= 0) { alevBek = .07f; p.Alev(patYer + new Vector3(UnityEngine.Random.Range(-.4f, .4f), -.35f, UnityEngine.Random.Range(-.4f, .4f)), .34f * Mathf.Clamp01(atesSure * .4f + .2f), 1); if (UnityEngine.Random.value < .3f) p.Duman(patYer + Vector3.up * .5f, Vector3.up * .9f, 1, .6f, 2.6f, new Color(.018f, .015f, .013f, .22f)); } NoktaIsik(3, new Vector3(Mathf.Sin(z * 13) * 4, .5f, Mathf.Clamp(o.yer.z + Mathf.Sin(z * 7) * 6, 41, 59)), 16, new Vector3(3, 7, 14) * (o.carpik * (Mathf.PerlinNoise(z * 23, 3) > .4f ? 1.5f : .3f)));
@@ -97,6 +104,8 @@ namespace Santral
                 case "adimsu": d.Halka(y, n.y); p.Sicra(y, .35f * n.y + .15f, 5); break;
                 case "devsu": d.Halka(y, 1.6f); p.Sicra(y, 1f, 16); break;
                 case "devtoz": p.Duman(y + Vector3.up * .06f, Vector3.up * .25f, 4, .4f, 1.3f, new Color(.03f, .028f, .025f, .13f)); break;
+                case "tozdok": p.Yagmur(y, .45f, 14); p.Duman(y, Vector3.down * .5f, 3, .5f, 2.2f, new Color(.016f, .015f, .013f, .10f)); break;
+                case "buharaz": p.Duman(y, n * 1.6f, 3, .42f, 1.3f, new Color(.022f, .023f, .025f, .06f)); break;
                 case "tavantoz": p.Yagmur(new Vector3(y.x, 10.4f, y.z), .6f, 10); break;
                 case "yagmur": p.Yagmur(new Vector3(y.x, 10.4f, y.z), 1.1f, 46); p.Kivilcim(new Vector3(y.x, 10.2f, y.z), Vector3.down, 14, 2); break;
                 case "yumruk": p.Catlak(y, 1.1f); p.Duman(y + Vector3.up * .1f, Vector3.up * .7f, 12, .7f, 1.9f, new Color(.05f, .046f, .04f, .22f)); p.Yagmur(new Vector3(y.x, .9f, y.z), .9f, 16); break;
